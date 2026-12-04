@@ -1,7 +1,7 @@
 'use server'
 
 import { readCalendarSource } from '@/lib/calendar-source'
-import { parseICS } from '@/lib/ics'
+import { parseCalendar } from '@/lib/ics'
 import type { AssignmentType, ClassLevel } from '@/lib/scoring'
 import { requireAppUser } from '@/lib/app-auth'
 import {
@@ -283,7 +283,13 @@ export async function importCalendarAction(formData: FormData): Promise<
     const appUser = await requireAppUser()
     if (!appUser) return { ok: false, error: 'Sign in to import a calendar.' }
     const calendar = await readCalendarSource(formData)
-    const events = parseICS(calendar.text)
+    const { events, truncated } = parseCalendar(calendar.text)
+    if (truncated)
+      return {
+        ok: false,
+        error:
+          'Calendar exceeds the 1,000 occurrence or 5,000 source-event limit. Export a smaller date range and try again.',
+      }
     if (!events.length) {
       return {
         ok: false,

@@ -251,11 +251,8 @@ describe('parseICS recurrence boundaries', () => {
   })
 })
 
-describe('parseICS known limitations — desired behavior', () => {
-  // Confirmed failures against the unchanged parser, not skipped tests or claims
-  // of supported behavior. Vitest's it.fails executes each assertion and fails
-  // on an unexpected pass, prompting removal of the marker after a reviewed fix.
-  it.fails('preserves an escaped literal backslash before the letter n', () => {
+describe('parseICS corrected integrity regressions', () => {
+  it('preserves an escaped literal backslash before the letter n', () => {
     const [parsed] = parseICS(
       calendar(
         event(
@@ -268,14 +265,14 @@ describe('parseICS known limitations — desired behavior', () => {
     expect(parsed.description).toBe('Path C:\\notes')
   })
 
-  it.fails("applies the event's TZID rather than the host timezone", () => {
+  it("applies the event's TZID rather than the host timezone", () => {
     const [parsed] = parseICS(
       calendar(event('SUMMARY:Tokyo meeting', 'DTSTART;TZID=Asia/Tokyo:20261207T090000')),
     )
     expect(parsed.start).toBe('2026-12-07T00:00:00.000Z')
   })
 
-  it.fails('honors RRULE INTERVAL when expanding daily events', () => {
+  it('honors RRULE INTERVAL when expanding daily events', () => {
     expect(
       parseICS(recurring('FREQ=DAILY;INTERVAL=2;COUNT=3')).map((item) => item.start),
     ).toEqual([
@@ -285,7 +282,7 @@ describe('parseICS known limitations — desired behavior', () => {
     ])
   })
 
-  it.fails('excludes recurrence dates listed in EXDATE', () => {
+  it('excludes recurrence dates listed in EXDATE', () => {
     expect(
       parseICS(recurring('FREQ=DAILY;COUNT=3', 'EXDATE:20261208T150000Z')).map(
         (item) => item.start,
@@ -293,11 +290,145 @@ describe('parseICS known limitations — desired behavior', () => {
     ).toEqual(['2026-12-07T15:00:00.000Z', '2026-12-09T15:00:00.000Z'])
   })
 
-  it.fails('rejects an impossible calendar date rather than normalizing it', () => {
+  it('rejects an impossible calendar date rather than normalizing it', () => {
     expect(
       parseICS(
         calendar(event('SUMMARY:Impossible February date', 'DTSTART:20260230T150000Z')),
       ),
     ).toEqual([])
+  })
+})
+
+describe('timezone, DST and recurrence integrity', () => {
+  it.each([
+    ['20260307T090000', '2026-03-07T14:00:00.000Z'],
+    ['20260308T090000', '2026-03-08T13:00:00.000Z'],
+    ['20261101T013000', '2026-11-01T05:30:00.000Z'],
+  ])('converts New York wall time %s', (start, expected) => {
+    expect(
+      parseICS(
+        calendar(event('SUMMARY:Exam', `DTSTART;TZID=America/New_York:${start}`)),
+      )[0].start,
+    ).toBe(expected)
+  })
+  it.each(['20260308T023000', '20260230T090000'])(
+    'rejects nonexistent wall time %s',
+    (start) => {
+      expect(
+        parseICS(
+          calendar(event('SUMMARY:Exam', `DTSTART;TZID=America/New_York:${start}`)),
+        ),
+      ).toEqual([])
+    },
+  )
+  it('rejects unknown TZID', () => {
+    expect(
+      parseICS(
+        calendar(event('SUMMARY:Exam', 'DTSTART;TZID=Unknown/Place:20260307T090000')),
+      ),
+    ).toEqual([])
+  })
+  it.each(['UTC', 'America/Los_Angeles'])(
+    'imports consistently under host zone %s',
+    (zone) => {
+      const previous = process.env.TZ
+      try {
+        process.env.TZ = zone
+        expect(
+          parseICS(calendar(event('SUMMARY:Floating', 'DTSTART:20260307T090000')))[0]
+            .start,
+        ).toBe('2026-03-07T09:00:00.000Z')
+        expect(
+          parseICS(
+            calendar(
+              event('SUMMARY:Midnight', 'DTSTART;TZID=Asia/Tokyo:20260307T003000'),
+            ),
+          )[0].start,
+        ).toBe('2026-03-06T15:30:00.000Z')
+      } finally {
+        process.env.TZ = previous
+      }
+    },
+  )
+  it('keeps recurring local wall time across DST', () => {
+    expect(
+      parseICS(
+        calendar(
+          event(
+            'SUMMARY:Class',
+            'DTSTART;TZID=America/New_York:20260307T090000',
+            'RRULE:FREQ=DAILY;COUNT=3',
+          ),
+        ),
+      ).map((e) => e.start),
+    ).toEqual([
+      '2026-03-07T14:00:00.000Z',
+      '2026-03-08T13:00:00.000Z',
+      '2026-03-09T13:00:00.000Z',
+    ])
+  })
+  it('uses weekly interval and BYDAY relative to week start', () => {
+    expect(
+      parseICS(recurring('FREQ=WEEKLY;BYDAY=MO,WE;INTERVAL=2;COUNT=4')).map(
+        (e) => e.start,
+      ),
+    ).toEqual([
+      '2026-12-07T15:00:00.000Z',
+      '2026-12-09T15:00:00.000Z',
+      '2026-12-21T15:00:00.000Z',
+      '2026-12-23T15:00:00.000Z',
+    ])
+  })
+  it('combines multiple EXDATE lines and timezone-specific exclusions without extending COUNT', () => {
+    expect(
+      parseICS(
+        calendar(
+          event(
+            'SUMMARY:Class',
+            'DTSTART;TZID=America/New_York:20260307T090000',
+            'RRULE:FREQ=DAILY;COUNT=4',
+            'EXDATE;TZID=America/New_York:20260308T090000,20260309T090000',
+            'EXDATE:20260310T130000Z',
+          ),
+        ),
+      ).map((e) => e.start),
+    ).toEqual(['2026-03-07T14:00:00.000Z'])
+  })
+  it.each([
+    '20261301T090000Z',
+    '20260100T090000Z',
+    '20260101T240000Z',
+    '20260101T096000Z',
+    '20260229',
+  ])('rejects impossible date %s', (start) => {
+    expect(parseICS(calendar(event('SUMMARY:Invalid', `DTSTART:${start}`)))).toEqual([])
+  })
+  it.each([
+    'FREQ=DAILY;INTERVAL=0',
+    'FREQ=DAILY;COUNT=NaN',
+    'FREQ=MONTHLY',
+    'FREQ=WEEKLY;BYDAY=BAD',
+  ])('reports malformed or unsupported recurrence %s', (rule) => {
+    expect(() => parseICS(recurring(rule))).toThrow()
+  })
+  it('deduplicates identical UID and start pairs while preserving series instances', () => {
+    const entry = event(
+      'UID:same',
+      'SUMMARY:Class',
+      'DTSTART:20261207T150000Z',
+      'RRULE:FREQ=DAILY;COUNT=3',
+    )
+    expect(parseICS(calendar(entry, entry))).toHaveLength(3)
+  })
+  it('bounds processing even if duplicate series consume the output budget slowly', () => {
+    const entry = event(
+      'UID:same',
+      'SUMMARY:Class',
+      'DTSTART:20261207T150000Z',
+      'RRULE:FREQ=DAILY;COUNT=100',
+    )
+    expect(() => parseICS(calendar(...Array.from({ length: 300 }, () => entry)))).toThrow(
+      'work limit',
+    )
   })
 })
