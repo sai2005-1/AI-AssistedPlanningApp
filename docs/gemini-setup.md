@@ -36,8 +36,8 @@ The SDK is instantiated only in `src/lib/gemini.ts`, protected by `server-only`.
 The server action uses the existing `requireAppUser()` authentication helper.
 After main's Firebase migration, that helper verifies the Firebase session cookie
 with revocation checking and resolves the Firestore user profile. The Gemini
-adapter and chat action do not query task/calendar records or perform database
-writes; authentication remains owned by the existing Firebase implementation.
+adapter and chat action do not query task/calendar records. The action writes only
+an account quota counter in Firestore before provider access; authentication remains owned by the existing Firebase implementation.
 See `docs/firestore-setup.md` for cloud/emulator configuration. Existing Payload
 CMS/admin configuration is preserved separately.
 
@@ -49,9 +49,14 @@ CMS/admin configuration is preserved separately.
 - Maximum reply: 6,000 characters; output budget: 1,500 tokens.
 - Application timeout: 20 seconds; SDK HTTP timeout: 20 seconds; no automatic
   retries. Aborting locally does not guarantee Google cancels processing/billing.
-- Ten authenticated requests per user per minute, with a bounded 1,000-user
-  process-local budget map. This is not a distributed quota/billing guarantee;
-  configure provider project quotas for any wider deployment.
+- Ten authenticated requests per account per 60-second window shared across
+  server instances through an atomic `advisorQuotas` Firestore transaction. Store
+  errors fail closed before Google is called. Each SHA-256 account-keyed document
+  contains only count, reset time, and expiry timestamp. Optional Firestore TTL
+  on `expiresAt` removes inactive counters after a day; expiry checks work without
+  TTL. Requests near a window boundary can consume two successive budgets. This
+  does not cap total project spending or account creation; operators must confirm
+  provider quotas, access, billing policy and retention before deployment.
 - Only completed plain-text replies are accepted. Optional text metadata such
   as `thoughtSignature`, `partMetadata`, and `speechMetadata` is accepted but
   discarded; only visible text is returned. Blocked, truncated, empty,

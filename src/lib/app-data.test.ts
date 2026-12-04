@@ -12,6 +12,7 @@ import {
   listUserEvents,
   listUserTasks,
   setUserEventCompleted,
+  setUserTaskCompleted,
   updateUserCourse,
 } from './app-data'
 
@@ -114,5 +115,45 @@ describe.skipIf(!emulatorAvailable)('Firestore app-data repository', () => {
     await clearOwnedRecords('tasks', ownerId)
     await deleteUserCourse(ownerId, course.id)
     expect(await listUserCourses(ownerId)).toHaveLength(0)
+  })
+  it('rejects foreign task/course mutations and foreign course association without changing records', async () => {
+    const [ownerId, otherId] = testUserIds
+    const course = await createUserCourse(ownerId, {
+      code: 'CS 3000',
+      name: 'Synthetic systems',
+      level: '3000',
+      color: 'blue',
+    })
+    const task = await createUserTask(ownerId, {
+      title: 'Owned task',
+      assignmentType: 'project',
+      classLevel: '3000',
+      courseId: course.id,
+      estimatedMinutes: 60,
+    })
+    await expect(setUserTaskCompleted(otherId, task.id, true)).rejects.toThrow(
+      'Task not found',
+    )
+    await expect(
+      updateUserCourse(otherId, course.id, {
+        name: 'Hijacked',
+        level: '1000',
+        color: 'gray',
+      }),
+    ).rejects.toThrow('Course not found')
+    await expect(deleteUserCourse(otherId, course.id)).rejects.toThrow('Course not found')
+    await expect(
+      createUserTask(otherId, {
+        title: 'Foreign course',
+        assignmentType: 'exam',
+        classLevel: '3000',
+        courseId: course.id,
+        estimatedMinutes: 60,
+      }),
+    ).rejects.toThrow()
+    expect((await listUserTasks(ownerId))[0].status).toBe('open')
+    expect((await listUserCourses(ownerId))[0].name).toBe('Synthetic systems')
+    expect(await listUserEvents(otherId, new Date(0).toISOString())).toEqual([])
+    expect(await listUserTasks(otherId)).toEqual([])
   })
 })

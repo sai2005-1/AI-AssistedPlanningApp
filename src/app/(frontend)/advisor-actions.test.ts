@@ -1,12 +1,23 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ auth: vi.fn(), generate: vi.fn() }))
+const mocks = vi.hoisted(() => ({ auth: vi.fn(), generate: vi.fn(), quota: vi.fn() }))
 vi.mock('../../lib/app-auth', () => ({ requireAppUser: mocks.auth }))
 vi.mock('../../lib/gemini', () => ({ generateAdvisorReply: mocks.generate }))
+vi.mock('../../lib/advisor-quota', () => ({ takeAdvisorQuota: mocks.quota }))
 import { advisorChatAction } from './advisor-actions'
 
 let userNumber = 0
 beforeEach(() => {
+  const windows = new Map<string, { count: number; resetAt: number }>()
+  mocks.quota.mockReset().mockImplementation(async (id: string) => {
+    const previous = windows.get(id)
+    const entry =
+      previous && previous.resetAt > Date.now()
+        ? previous
+        : { count: 0, resetAt: Date.now() + 60000 }
+    windows.set(id, entry)
+    return ++entry.count <= 10
+  })
   mocks.auth
     .mockReset()
     .mockResolvedValue({ id: `synthetic-${++userNumber}`, collection: 'users' })
@@ -143,4 +154,13 @@ describe('authenticated advisor action', () => {
       ok: true,
     })
   })
+})
+
+it('fails closed when shared quota storage is unavailable', async () => {
+  mocks.quota.mockRejectedValue(new Error('private quota diagnostic'))
+  expect(await advisorChatAction({ prompt: 'Help', history: [] })).toMatchObject({
+    ok: false,
+    code: 'service',
+  })
+  expect(mocks.generate).not.toHaveBeenCalled()
 })

@@ -1523,7 +1523,10 @@ export function AdvisorScreen({
         <p className="px-4 pb-2 text-xs leading-relaxed text-[var(--muted)]">
           In Gemini mode, your submitted prompts and recent AI conversation are processed
           by Google. Stored tasks and calendar records are not attached. Share only
-          details you choose. AI advice is not saved to your plan.
+          details you choose. Do not send passwords, student IDs, private calendar feed
+          links, health information, or other sensitive details. Clear chat removes local
+          history; it does not delete information already processed by Google. AI advice
+          is not saved to your plan.
         </p>
         <div className="chat-log" aria-live="polite">
           {messages.map((message) => (

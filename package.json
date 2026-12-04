@@ -12,7 +12,7 @@
     "format": "oxfmt",
     "test": "vitest run",
     "test:firestore": "firebase emulators:exec --project demo-signal --only firestore \"vitest run src/lib/app-data.test.ts\"",
-    "test:firebase": "firebase emulators:exec --project demo-signal --only auth,firestore \"vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts\"",
+    "test:firebase": "firebase emulators:exec --project demo-signal --only auth,firestore \"vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts src/lib/advisor-quota.test.ts src/lib/team-deliverables.test.ts\"",
     "emulators": "firebase emulators:start --project demo-signal --only auth,firestore,storage",
     "seed:emulator": "tsx scripts/seed-firestore.ts",
     "generate:importmap": "payload generate:importmap",

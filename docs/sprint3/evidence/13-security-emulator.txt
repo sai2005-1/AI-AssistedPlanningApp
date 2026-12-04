@@ -1,0 +1,15 @@
+Observed 2026-12-04 23:19:56 UTC. Parent 12c1a0a plus Work Package C working tree.
+Command: CI=1 FIREBASE_PROJECT_ID=demo-signal pnpm test:firebase
+Initial sandbox attempt: exit 2, localhost listen EPERM.
+Approved outside-sandbox retry: exit 0.
+4 files passed; 7 tests passed; duration 12.26 seconds.
+Scopes: app-data (3), Firebase Auth session (1), team repository role matrix (2), shared quota (1).
+Auth/Firestore emulators used demo-signal only and shut down normally.
+SDK emitted metadata lookup warnings ETIMEDOUT/ENOTFOUND, without assertion failures.
+No cloud data, real provider calls or student records were used.
+Quota test: two independent Firestore clients, 12 concurrent calls, exactly 10 admissions,
+account separation, shared refusal, and rollover after 60 seconds.
+Team tests: owner/assignee/peer/outsider matrix, cross-project writes/parents/assignees,
+cycle prevention, deadline equality and +1ms rejection, final deadline update rejection,
+and reloaded persisted member/parent/status fields.
+This is repository/emulator evidence, not browser acceptance, deployed client-rule or IAM evidence.
