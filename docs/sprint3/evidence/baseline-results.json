@@ -1,0 +1,44 @@
+[
+  {
+    "command": "pnpm test",
+    "exit_code": 0,
+    "log": "docs/sprint3/evidence/01-test.txt"
+  },
+  {
+    "command": "pnpm lint",
+    "exit_code": 0,
+    "log": "docs/sprint3/evidence/02-lint.txt"
+  },
+  {
+    "command": "pnpm format:check",
+    "exit_code": 0,
+    "log": "docs/sprint3/evidence/03-format.txt"
+  },
+  {
+    "command": "pnpm test:isolation",
+    "exit_code": 0,
+    "log": "docs/sprint3/evidence/04-isolation.txt"
+  },
+  {
+    "command": "pnpm exec tsc --noEmit --incremental false",
+    "exit_code": 0,
+    "log": "docs/sprint3/evidence/05-typecheck.txt"
+  },
+  {
+    "command": "git diff --check",
+    "exit_code": 0,
+    "log": "docs/sprint3/evidence/06-diff.txt"
+  },
+  {
+    "command": "CI=1 FIREBASE_PROJECT_ID=demo-signal pnpm test:firebase",
+    "exit_code": 1,
+    "log": "docs/sprint3/evidence/07-firebase.txt",
+    "context": "sandbox; localhost listen/configstore EPERM"
+  },
+  {
+    "command": "CI=1 FIREBASE_PROJECT_ID=demo-signal pnpm test:firebase",
+    "exit_code": 0,
+    "log": "docs/sprint3/evidence/08-firebase-retry.txt",
+    "context": "approved outside-sandbox retry; 3 passed, 2 files"
+  }
+]

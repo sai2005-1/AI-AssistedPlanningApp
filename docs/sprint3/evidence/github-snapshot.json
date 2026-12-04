@@ -1,0 +1,208 @@
+{
+  "observed_on": "2026-12-04",
+  "source": "Connected GitHub app; read-only audit",
+  "open_issues": [
+    {
+      "number": 27,
+      "title": "Testing-Report.md",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/27",
+      "state": "open",
+      "assignees": [],
+      "merged_at": null
+    },
+    {
+      "number": 26,
+      "title": "Sprint 2: verify five meaningful individual Git contributions (R07)",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/26",
+      "state": "open",
+      "assignees": [
+        "robertsjulian"
+      ],
+      "merged_at": null
+    },
+    {
+      "number": 25,
+      "title": "UI needs an x button for tabs",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/25",
+      "state": "open",
+      "assignees": [
+        "MichealNotAfton"
+      ],
+      "merged_at": null
+    },
+    {
+      "number": 19,
+      "title": "Have canvas ics import automatically determine what classes the user is taking and ensure quick add gives the ability to add created tasks to these classes",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+      "state": "open",
+      "assignees": [],
+      "merged_at": null
+    },
+    {
+      "number": 18,
+      "title": "Move quick add and score anatomy from designated tabs to popup windows",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/18",
+      "state": "open",
+      "assignees": [],
+      "merged_at": null
+    },
+    {
+      "number": 9,
+      "title": "Work on the UI/UX design of the application",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/9",
+      "state": "open",
+      "assignees": [],
+      "merged_at": null
+    },
+    {
+      "number": 4,
+      "title": "Team Deliverable Allocation & Sub-Task Delegation",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+      "state": "open",
+      "assignees": [],
+      "merged_at": null
+    },
+    {
+      "number": 3,
+      "title": "Conflict-Aware Focus Block Auto-Rescheduler",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
+      "state": "open",
+      "assignees": [],
+      "merged_at": null
+    },
+    {
+      "number": 2,
+      "title": "Spaced Repetition Exam Study Plan Generator",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
+      "state": "open",
+      "assignees": [],
+      "merged_at": null
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 28,
+      "title": "docs(sprint2): document ICS import end-to-end manual verification",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/28",
+      "state": "closed",
+      "assignees": [],
+      "merged_at": "2026-11-16T04:55:05Z"
+    },
+    {
+      "number": 24,
+      "title": "Added some pre-made themes",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/24",
+      "state": "closed",
+      "assignees": [],
+      "merged_at": "2026-11-16T03:23:18Z"
+    },
+    {
+      "number": 22,
+      "title": "Added ability to use firebase cloud for final deployment",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/22",
+      "state": "closed",
+      "assignees": [],
+      "merged_at": "2026-11-16T02:01:34Z"
+    },
+    {
+      "number": 21,
+      "title": "Updated database integration to ensure it meets rubric requirements",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/21",
+      "state": "closed",
+      "assignees": [],
+      "merged_at": "2026-11-16T01:20:06Z"
+    },
+    {
+      "number": 20,
+      "title": "Added full firestore coverage for database systems",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/20",
+      "state": "closed",
+      "assignees": [],
+      "merged_at": "2026-11-16T00:43:32Z"
+    },
+    {
+      "number": 17,
+      "title": "feat(ai): integrate Gemini-powered Signal planning advisor",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/17",
+      "state": "closed",
+      "assignees": [],
+      "merged_at": "2026-11-16T02:46:04Z"
+    },
+    {
+      "number": 16,
+      "title": "Added support for firebase auth, began working on full firestore cove…",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/16",
+      "state": "closed",
+      "assignees": [],
+      "merged_at": "2026-11-15T23:44:23Z"
+    },
+    {
+      "number": 14,
+      "title": "test(sprint2): add calendar classification and scoring coverage",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/14",
+      "state": "closed",
+      "assignees": [],
+      "merged_at": "2026-11-16T02:49:45Z"
+    },
+    {
+      "number": 13,
+      "title": "test(sprint2): expand deadline and ICS parser coverage",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/13",
+      "state": "closed",
+      "assignees": [],
+      "merged_at": "2026-11-16T02:49:00Z"
+    },
+    {
+      "number": 12,
+      "title": "docs(sprint2): correct UML diagrams and document design review",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/12",
+      "state": "closed",
+      "assignees": [],
+      "merged_at": "2026-11-15T21:32:30Z"
+    },
+    {
+      "number": 11,
+      "title": "docs: Sprint 2 AI-agent progress tracker and coordination",
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/11",
+      "state": "closed",
+      "assignees": [],
+      "merged_at": "2026-11-15T21:39:36Z"
+    }
+  ],
+  "branches": {
+    "branches": [
+      {
+        "branch": "Sprint2-Working-env.local"
+      },
+      {
+        "branch": "docs/sprint2-ai-agent-tracker"
+      },
+      {
+        "branch": "docs/sprint2-ics-manual-evidence"
+      },
+      {
+        "branch": "docs/sprint2-uml-design-review"
+      },
+      {
+        "branch": "feat/signal-gemini-integration"
+      },
+      {
+        "branch": "issue-15-firestore-migration"
+      },
+      {
+        "branch": "main"
+      },
+      {
+        "branch": "test/sprint2-calendar-scoring"
+      },
+      {
+        "branch": "test/sprint2-pure-logic"
+      }
+    ],
+    "cursor": "OQ"
+  },
+  "project_board": {
+    "status": "inaccessible",
+    "reason": "No Projects tools exposed; gh CLI absent; public /projects URL inaccessible through web tool."
+  }
+}

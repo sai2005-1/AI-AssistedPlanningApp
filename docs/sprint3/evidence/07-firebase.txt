@@ -1,0 +1,109 @@
+Command: CI=1 FIREBASE_PROJECT_ID=demo-signal pnpm test:firebase
+UTC: 2026-12-04T22:19:12.995208+00:00
+Exit: 2
+
+> figma-make-app@0.0.0 test:firebase <repo>
+> firebase emulators:exec --project demo-signal --only auth,firestore "vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts"
+
+[2026-12-04T22:19:11.000Z] ----------------------------------------------------------------------
+[2026-12-04T22:19:11.006Z] Command:       <user-home>/.nvm/versions/node/v24.21.0/bin/node <repo>/node_modules/.pnpm/firebase-tools@15.36.0_@types+node@22.20.5/node_modules/firebase-tools/lib/bin/firebase.js emulators:exec --project demo-signal --only auth,firestore vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts
+[2026-12-04T22:19:11.006Z] CLI Version:   15.36.0
+[2026-12-04T22:19:11.006Z] Platform:      darwin
+[2026-12-04T22:19:11.006Z] Node Version:  v24.21.0
+[2026-12-04T22:19:11.006Z] Detected Agent: codex_cli
+[2026-12-04T22:19:11.006Z] Time:          Fri Dec 04 2026 17:19:11 GMT-0500 (Eastern Standard Time)
+[2026-12-04T22:19:11.007Z] ----------------------------------------------------------------------
+
+[2026-12-04T22:19:12.079Z] java version "21.0.8" 2025-07-15 LTS
+
+[2026-12-04T22:19:12.079Z] Java(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)
+Java HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)
+
+[2026-12-04T22:19:12.092Z] Parsed Java major version: 21
+i  emulators: Starting emulators: auth, firestore {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: auth, firestore"}}
+i  emulators: Detected demo project ID "demo-signal", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail. {"metadata":{"emulator":{"name":"hub"},"message":"Detected demo project ID \"demo-signal\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail."}}
+⚠  hub: Error when trying to check port 4400 on 127.0.0.1: Error: listen EPERM: operation not permitted 127.0.0.1:4400 {"metadata":{"emulator":{"name":"hub"},"message":"Error when trying to check port 4400 on 127.0.0.1: Error: listen EPERM: operation not permitted 127.0.0.1:4400"}}
+⚠  logging: Error when trying to check port 4500 on 127.0.0.1: Error: listen EPERM: operation not permitted 127.0.0.1:4500 {"metadata":{"emulator":{"name":"logging"},"message":"Error when trying to check port 4500 on 127.0.0.1: Error: listen EPERM: operation not permitted 127.0.0.1:4500"}}
+⚠  auth: Error when trying to check port 9099 on 127.0.0.1: Error: listen EPERM: operation not permitted 127.0.0.1:9099 {"metadata":{"emulator":{"name":"auth"},"message":"Error when trying to check port 9099 on 127.0.0.1: Error: listen EPERM: operation not permitted 127.0.0.1:9099"}}
+⚠  firestore: Error when trying to check port 8080 on 127.0.0.1: Error: listen EPERM: operation not permitted 127.0.0.1:8080 {"metadata":{"emulator":{"name":"firestore"},"message":"Error when trying to check port 8080 on 127.0.0.1: Error: listen EPERM: operation not permitted 127.0.0.1:8080"}}
+⚠  firestore.websocket: Error when trying to check port 9150 on 127.0.0.1: Error: listen EPERM: operation not permitted 127.0.0.1:9150 {"metadata":{"emulator":{"name":"firestore"},"message":"Error when trying to check port 9150 on 127.0.0.1: Error: listen EPERM: operation not permitted 127.0.0.1:9150"}}
+⚠  hub: Error when trying to check port 4400 on ::1: Error: listen EPERM: operation not permitted ::1:4400 {"metadata":{"emulator":{"name":"hub"},"message":"Error when trying to check port 4400 on ::1: Error: listen EPERM: operation not permitted ::1:4400"}}
+⚠  hub: Port 4400 is not open on localhost (127.0.0.1,::1), could not start emulator hub. {"metadata":{"emulator":{"name":"hub"},"message":"Port 4400 is not open on localhost (127.0.0.1,::1), could not start emulator hub."}}
+⚠  hub: To select a different host/port, specify that host/port in a firebase.json config file:
+      {
+        // ...
+        "emulators": {
+          "hub": {
+            "host": "HOST",
+            "port": "PORT"
+          }
+        }
+      } {"metadata":{"emulator":{"name":"hub"},"message":"To select a different host/port, specify that host/port in a firebase.json config file:\n      {\n        // ...\n        \"emulators\": {\n          \"hub\": {\n            \"host\": \"HOST\",\n            \"port\": \"PORT\"\n          }\n        }\n      }"}}
+⚠  logging: Error when trying to check port 4500 on ::1: Error: listen EPERM: operation not permitted ::1:4500 {"metadata":{"emulator":{"name":"logging"},"message":"Error when trying to check port 4500 on ::1: Error: listen EPERM: operation not permitted ::1:4500"}}
+⚠  logging: Port 4500 is not open on localhost (127.0.0.1,::1), could not start Logging Emulator. {"metadata":{"emulator":{"name":"logging"},"message":"Port 4500 is not open on localhost (127.0.0.1,::1), could not start Logging Emulator."}}
+⚠  logging: To select a different host/port, specify that host/port in a firebase.json config file:
+      {
+        // ...
+        "emulators": {
+          "logging": {
+            "host": "HOST",
+            "port": "PORT"
+          }
+        }
+      } {"metadata":{"emulator":{"name":"logging"},"message":"To select a different host/port, specify that host/port in a firebase.json config file:\n      {\n        // ...\n        \"emulators\": {\n          \"logging\": {\n            \"host\": \"HOST\",\n            \"port\": \"PORT\"\n          }\n        }\n      }"}}
+⚠  auth: Error when trying to check port 9099 on ::1: Error: listen EPERM: operation not permitted ::1:9099 {"metadata":{"emulator":{"name":"auth"},"message":"Error when trying to check port 9099 on ::1: Error: listen EPERM: operation not permitted ::1:9099"}}
+⚠  auth: Port 9099 is not open on localhost (127.0.0.1,::1), could not start Authentication Emulator. {"metadata":{"emulator":{"name":"auth"},"message":"Port 9099 is not open on localhost (127.0.0.1,::1), could not start Authentication Emulator."}}
+⚠  auth: To select a different host/port, specify that host/port in a firebase.json config file:
+      {
+        // ...
+        "emulators": {
+          "auth": {
+            "host": "HOST",
+            "port": "PORT"
+          }
+        }
+      } {"metadata":{"emulator":{"name":"auth"},"message":"To select a different host/port, specify that host/port in a firebase.json config file:\n      {\n        // ...\n        \"emulators\": {\n          \"auth\": {\n            \"host\": \"HOST\",\n            \"port\": \"PORT\"\n          }\n        }\n      }"}}
+⚠  firestore: Error when trying to check port 8080 on ::1: Error: listen EPERM: operation not permitted ::1:8080 {"metadata":{"emulator":{"name":"firestore"},"message":"Error when trying to check port 8080 on ::1: Error: listen EPERM: operation not permitted ::1:8080"}}
+⚠  firestore: Port 8080 is not open on localhost (127.0.0.1,::1), could not start Firestore Emulator. {"metadata":{"emulator":{"name":"firestore"},"message":"Port 8080 is not open on localhost (127.0.0.1,::1), could not start Firestore Emulator."}}
+⚠  firestore: To select a different host/port, specify that host/port in a firebase.json config file:
+      {
+        // ...
+        "emulators": {
+          "firestore": {
+            "host": "HOST",
+            "port": "PORT"
+          }
+        }
+      } {"metadata":{"emulator":{"name":"firestore"},"message":"To select a different host/port, specify that host/port in a firebase.json config file:\n      {\n        // ...\n        \"emulators\": {\n          \"firestore\": {\n            \"host\": \"HOST\",\n            \"port\": \"PORT\"\n          }\n        }\n      }"}}
+⚠  firestore.websocket: Error when trying to check port 9150 on ::1: Error: listen EPERM: operation not permitted ::1:9150 {"metadata":{"emulator":{"name":"firestore"},"message":"Error when trying to check port 9150 on ::1: Error: listen EPERM: operation not permitted ::1:9150"}}
+⚠  firestore: Port 9150 is not open on localhost (127.0.0.1,::1), could not start websocket server for firestore. {"metadata":{"emulator":{"name":"firestore"},"message":"Port 9150 is not open on localhost (127.0.0.1,::1), could not start websocket server for firestore."}}
+⚠  firestore: To select a different port, specify that port in a firebase.json config file:
+      {
+        // ...
+        "emulators": {
+          "firestore": {
+            "host": "HOST",
+            ...
+            "websocketPort": "WEBSOCKET_PORT"
+          }
+        }
+      } {"metadata":{"emulator":{"name":"firestore"},"message":"To select a different port, specify that port in a firebase.json config file:\n      {\n        // ...\n        \"emulators\": {\n          \"firestore\": {\n            \"host\": \"HOST\",\n            ...\n            \"websocketPort\": \"WEBSOCKET_PORT\"\n          }\n        }\n      }"}}
+[2026-12-04T22:19:12.432Z] Could not find VSCode notification endpoint: TypeError: fetch failed. If you are not running the Firebase SQL Connect VSCode extension, this is expected and not an issue.
+i  emulators: Shutting down emulators. {"metadata":{"emulator":{"name":"hub"},"message":"Shutting down emulators."}}
+[2026-12-04T22:19:12.433Z] Could not find VSCode notification endpoint: TypeError: fetch failed. If you are not running the Firebase SQL Connect VSCode extension, this is expected and not an issue.
+
+Error: Could not start emulator hub, port taken.
+[2026-12-04T22:19:12.693Z] Error: EPERM: operation not permitted, open '<user-home>/.config/configstore/firebase-tools.json.1723649283'
+    at Object.openSync (node:fs:621:18)
+    at writeFile.writeFileSync [as sync] (<repo>/node_modules/.pnpm/write-file-atomic@3.0.3/node_modules/write-file-atomic/index.js:205:13)
+    at set all (<repo>/node_modules/.pnpm/configstore@5.0.1/node_modules/configstore/index.js:61:20)
+    at Configstore.delete (<repo>/node_modules/.pnpm/configstore@5.0.1/node_modules/configstore/index.js:101:12)
+    at process.<anonymous> (<repo>/node_modules/.pnpm/firebase-tools@15.36.0_@types+node@22.20.5/node_modules/firebase-tools/lib/bin/cli.js:95:45)
+    at process.emit (node:events:526:24)
+    at process.exit (node:internal/process/per_thread:236:15)
+    at Timeout._onTimeout (<repo>/node_modules/.pnpm/firebase-tools@15.36.0_@types+node@22.20.5/node_modules/firebase-tools/lib/errorOut.js:20:17)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7)
+
+Error: An unexpected error has occurred.
+ ELIFECYCLE  Command failed with exit code 2.

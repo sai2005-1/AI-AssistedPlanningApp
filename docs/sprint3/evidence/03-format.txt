@@ -1,0 +1,11 @@
+Command: pnpm format:check
+Started UTC: 2026-12-04T22:18:49.690439+00:00
+Exit: 0
+
+> figma-make-app@0.0.0 format:check <repo>
+> oxfmt --check "src/lib/**/*.{ts,tsx}" "src/app/(frontend)/*.{ts,tsx}" vitest.config.ts eslint.config.mjs scripts/check-test-isolation.mjs
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 35ms on 41 files using 8 threads.

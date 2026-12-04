@@ -1,0 +1,86 @@
+# Signal Sprint 3 — Stage 1 foundation
+
+Audit date: December 4, 2026 (America/New_York). Source baseline:
+`9dba86d07e956d5b8f11a1e4bde4b1337fc0e79d` (`main`). Planning branch:
+`sprint3/planning-and-security-audit`. Initial working tree was clean.
+
+Stage 1 creates an evidence-driven plan. It does not implement mitigations,
+complete existing user stories, certify production, or earn rubric points.
+Stage 2 requires a new user instruction. No push or remote issue/board changes
+were made during this audit. No new student commit is claimed.
+
+Start with [agent instructions](AGENT_INSTRUCTIONS.md), then
+[progress.json](progress.json), [baseline verification](baseline-verification.md),
+[security analysis](security-analysis.md), and [backlog](backlog.md).
+The tracker follows Sprint 2's rubric/task/evidence architecture with separate
+implementation and verification states. It contains 21 tasks mapped to all
+13 supplied criteria, totaling 100 possible points. Instructor-awarded points
+remain `null`; no criterion is marked verified.
+
+Current checks: **220 passed, 5 expected failures, 3 skipped** in the normal
+suite; **3 passed** in the separate Firebase emulator run. Lint, formatting,
+test isolation, TypeScript, and whitespace checks passed. The expected failures
+demonstrate parser defects, not successful functionality. See the baseline
+report for command outputs, retry context, coverage limits and stale documents.
+
+The proposed Stage 2 scope is **68 estimated hours**, split among five lanes.
+These are planning estimates, not elapsed work, approved capacity, or calendar
+commitments. All owners are unassigned. Dates and capacity need team input.
+[burndown.csv](burndown.csv) has exactly one observed starting row and zero
+verified implementation completions. A trend chart needs later observations;
+S3-16 owns that deliverable. Stage 1 documentation work is excluded from the
+implementation burndown and has no invented retrospective hours.
+
+Run from the repository root:
+
+```sh
+node scripts/validate-sprint3-progress.mjs
+```
+
+The validator checks exact weights, bidirectional mappings, dependency cycles,
+evidence paths, completion requirements and burndown arithmetic. It cannot
+verify that a human reviewed a claim or that a cited test truly proves it.
+
+Architecture decision: preserve **Firebase Auth + Firestore for application
+accounts and all personal/team records**, and **Figma-managed Payload Admins**
+for the control plane. Sprint 2's original hybrid description is historical;
+do not restore old app collections or migrate data to match that tracker.
+
+AI assistance: Codex performed source inspection, ran commands, and drafted
+this plan, tracker, validator and security analysis from the supplied request.
+The raw rubric source was a user attachment, not a committed course document.
+No Copilot/Figma MCP use, student authorship, team approval, or instructor
+acceptance is inferred. Preserve this disclosure in the PR and final report;
+the team must check the course's full AI-use/submission policy, which was not
+provided. Human review, individual contributions and final reflection remain
+future evidence tasks.
+
+Artifact verification passed: the valid tracker, ten malformed-tracker rejection
+cases, local Markdown link checks, lint, configured format check, test isolation
+and whitespace checks. See [validation output](evidence/09-stage1-validation.txt).
+A [network-free address helper check](evidence/10-address-helper-characterization.txt)
+corroborates S01's source finding without claiming a deployment exploit.
+
+## Changed-file manifest
+
+Existing file modified: [root AGENTS.md](../../AGENTS.md), adding only the
+Sprint 3 entry point. Added [validator](../../scripts/validate-sprint3-progress.mjs).
+All other additions are listed below; application source is unchanged.
+
+| Planning artifact | Supporting evidence |
+| --- | --- |
+| [README.md](README.md) | [01-test.txt](evidence/01-test.txt) |
+| [progress.json](progress.json) | [02-lint.txt](evidence/02-lint.txt) |
+| [AGENT_INSTRUCTIONS.md](AGENT_INSTRUCTIONS.md) | [03-format.txt](evidence/03-format.txt) |
+| [security-analysis.md](security-analysis.md) | [04-isolation.txt](evidence/04-isolation.txt) |
+| [baseline-verification.md](baseline-verification.md) | [05-typecheck.txt](evidence/05-typecheck.txt) |
+| [backlog.md](backlog.md) | [06-diff.txt](evidence/06-diff.txt) |
+| [burndown.csv](burndown.csv) | [07-firebase.txt](evidence/07-firebase.txt) |
+| | [08-firebase-retry.txt](evidence/08-firebase-retry.txt) |
+| | [09-stage1-validation.txt](evidence/09-stage1-validation.txt) |
+| | [10-address-helper-characterization.txt](evidence/10-address-helper-characterization.txt) |
+| | [baseline-results.json](evidence/baseline-results.json) |
+| | [github-snapshot.json](evidence/github-snapshot.json) |
+
+Outstanding decisions and the Stage 2 order are in the backlog. Stop here
+until Stage 2 is explicitly requested.

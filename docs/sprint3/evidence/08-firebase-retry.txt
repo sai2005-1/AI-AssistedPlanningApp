@@ -1,0 +1,84 @@
+
+> figma-make-app@0.0.0 test:firebase <repo>
+> firebase emulators:exec --project demo-signal --only auth,firestore "vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts"
+
+[2026-12-04T22:25:24.880Z] ----------------------------------------------------------------------
+[2026-12-04T22:25:24.885Z] Command:       <user-home>/.nvm/versions/node/v24.21.0/bin/node <repo>/node_modules/.pnpm/firebase-tools@15.36.0_@types+node@22.20.5/node_modules/firebase-tools/lib/bin/firebase.js emulators:exec --project demo-signal --only auth,firestore vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts
+[2026-12-04T22:25:24.886Z] CLI Version:   15.36.0
+[2026-12-04T22:25:24.886Z] Platform:      darwin
+[2026-12-04T22:25:24.886Z] Node Version:  v24.21.0
+[2026-12-04T22:25:24.886Z] Detected Agent: codex_cli
+[2026-12-04T22:25:24.886Z] Time:          Fri Dec 04 2026 17:25:24 GMT-0500 (Eastern Standard Time)
+[2026-12-04T22:25:24.886Z] ----------------------------------------------------------------------
+
+[2026-12-04T22:25:25.846Z] java version "21.0.8" 2025-07-15 LTS
+
+[2026-12-04T22:25:25.847Z] Java(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)
+Java HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)
+
+[2026-12-04T22:25:25.859Z] Parsed Java major version: 21
+i  emulators: Starting emulators: auth, firestore {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: auth, firestore"}}
+i  emulators: Detected demo project ID "demo-signal", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail. {"metadata":{"emulator":{"name":"hub"},"message":"Detected demo project ID \"demo-signal\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail."}}
+[2026-12-04T22:25:26.117Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[2026-12-04T22:25:26.117Z] [auth] Authentication Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[2026-12-04T22:25:26.117Z] [firestore] Firestore Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[2026-12-04T22:25:26.117Z] [firestore.websocket] websocket server for firestore only supports listening on one address (127.0.0.1). Not listening on ::1
+[2026-12-04T22:25:26.117Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"auth":[{"address":"127.0.0.1","family":"IPv4","port":9099}],"firestore":[{"address":"127.0.0.1","family":"IPv4","port":8080}],"firestore.websocket":[{"address":"127.0.0.1","family":"IPv4","port":9150}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[2026-12-04T22:25:26.121Z] Write emulator hub locator at /var/folders/47/8bdc_kds329ghkrdbzqt9r840000gn/T/hub-demo-signal.json
+[2026-12-04T22:25:26.126Z] Ignoring unsupported arg: auto_download {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: auto_download"}}
+[2026-12-04T22:25:26.127Z] Ignoring unsupported arg: single_project_mode_error {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: single_project_mode_error"}}
+[2026-12-04T22:25:26.127Z] Starting Firestore Emulator with command {"binary":"java","args":["-Dgoogle.cloud_firestore.debug_log_level=FINE","-Duser.language=en","-jar","<user-home>/.cache/firebase/emulators/cloud-firestore-emulator-v1.22.0.jar","--host","127.0.0.1","--port",8080,"--websocket_port",9150,"--database-edition","standard","--project_id","demo-signal","--rules","<repo>/firestore.rules","--single_project_mode",true],"optionalArgs":["port","webchannel_port","host","rules","websocket_port","database-edition","functions_emulator","seed_from_export","project_id","single_project_mode"],"joinArgs":false,"shell":false,"port":8080} {"metadata":{"emulator":{"name":"firestore"},"message":"Starting Firestore Emulator with command {\"binary\":\"java\",\"args\":[\"-Dgoogle.cloud_firestore.debug_log_level=FINE\",\"-Duser.language=en\",\"-jar\",\"<user-home>/.cache/firebase/emulators/cloud-firestore-emulator-v1.22.0.jar\",\"--host\",\"127.0.0.1\",\"--port\",8080,\"--websocket_port\",9150,\"--database-edition\",\"standard\",\"--project_id\",\"demo-signal\",\"--rules\",\"<repo>/firestore.rules\",\"--single_project_mode\",true],\"optionalArgs\":[\"port\",\"webchannel_port\",\"host\",\"rules\",\"websocket_port\",\"database-edition\",\"functions_emulator\",\"seed_from_export\",\"project_id\",\"single_project_mode\"],\"joinArgs\":false,\"shell\":false,\"port\":8080}"}}
+i  firestore: Firestore Emulator logging to firestore-debug.log {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator logging to firestore-debug.log"}}
+[2026-12-04T22:25:27.149Z] Dec 04, 2026 5:25:27 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start
+INFO: Started WebSocket server on ws://127.0.0.1:9150
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 04, 2026 5:25:27 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start\nINFO: Started WebSocket server on ws://127.0.0.1:9150\n"}}
+[2026-12-04T22:25:27.168Z] 
+API endpoint: http:// {"metadata":{"emulator":{"name":"firestore"},"message":"\nAPI endpoint: http://"}}
+[2026-12-04T22:25:27.168Z] 127.0.0.1:8080
+Database Edition: STANDARD
+Database Mode: CLOUD_FIRESTORE
+
+If you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:
+
+   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+
+If you are running a Firestore in Datastore Mode project, run:
+
+   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080
+
+Note: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.
+Dev App Server is now running.
+
+ {"metadata":{"emulator":{"name":"firestore"},"message":"127.0.0.1:8080\nDatabase Edition: STANDARD\nDatabase Mode: CLOUD_FIRESTORE\n\nIf you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:\n\n   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080\n\nIf you are running a Firestore in Datastore Mode project, run:\n\n   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080\n\nNote: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.\nDev App Server is now running.\n\n"}}
+✔  firestore: Firestore Emulator was started in standard edition. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator was started in standard edition."}}
+✔  firestore: Firestore Emulator UI websocket is running on 9150. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator UI websocket is running on 9150."}}
+[2026-12-04T22:25:27.644Z] Could not find VSCode notification endpoint: TypeError: fetch failed. If you are not running the Firebase SQL Connect VSCode extension, this is expected and not an issue.
+i  Running script: vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts 
+[2026-12-04T22:25:27.645Z] Running vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts with environment {"NVM_INC":"<user-home>/.nvm/versions/node/v24.21.0/include/node","CODEX_SANDBOX_NETWORK_DISABLED":"1","RUST_LOG":"warn","COREPACK_ROOT":"<user-home>/.nvm/versions/node/v24.21.0/lib/node_modules/corepack","VSCODE_CRASH_REPORTER_PROCESS_TYPE":"extensionHost","NODE":"<user-home>/.nvm/versions/node/v24.21.0/bin/node","NVM_CD_FLAGS":"-q","INIT_CWD":"<repo>","SHELL":"/bin/zsh","TERM":"dumb","TMPDIR":"/var/folders/47/8bdc_kds329ghkrdbzqt9r840000gn/T/","CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS":"1","npm_package_engines_pnpm":"^9 || ^10","npm_config_npm_globalconfig":"<user-home>/.nvm/versions/node/v24.21.0/etc/npmrc","npm_config_supported_architectures":"{\"os\":[\"current\",\"linux\"],\"cpu\":[\"current\",\"arm64\"],\"libc\":[\"current\",\"glibc\"]}","MallocNanoZone":"0","ORIGINAL_XDG_CURRENT_DESKTOP":"undefined","NO_COLOR":"1","npm_config_registry":"https://registry.npmjs.org/","LC_ALL":"C.UTF-8","BROWSER_USE_AVAILABLE_BACKENDS":"chrome,iab","NVM_DIR":"<user-home>/.nvm","USER":"julianroberts","COMMAND_MODE":"unix2003","npm_config_globalconfig":"<user-home>/Library/Preferences/pnpm/rc","PNPM_SCRIPT_SRC_DIR":"<repo>","SSH_AUTH_SOCK":"/var/run/com.apple.launchd.8o0Twj28rs/Listeners","CODEX_PERMISSION_PROFILE":":workspace","__CF_USER_TEXT_ENCODING":"0x1F5:0x0:0x0","npm_execpath":"<user-home>/.cache/node/corepack/v1/pnpm/10.34.3/bin/pnpm.cjs","PAGER":"cat","ELECTRON_RUN_AS_NODE":"1","FIREBASE_PROJECT_ID":"demo-signal","npm_config_frozen_lockfile":"","npm_config_verify_deps_before_run":"false","PATH":"<repo>/node_modules/.bin:<user-home>/.cache/node/corepack/v1/pnpm/10.34.3/dist/node-gyp-bin:<repo>/node_modules/.bin:<user-home>/.nvm/versions/node/v24.21.0/bin:/Library/Frameworks/Python.framework/Versions/3.13/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/X11/bin:/opt/homebrew/bin:<user-home>/.codex/tmp/arg0-macos/codex-arg0ZmsbKk:<user-home>/.nvm/versions/node/v24.21.0/bin:/Library/Frameworks/Python.framework/Versions/3.13/bin:<user-home>/.vscode/extensions/openai.chatgpt-26.1120.50957-darwin-arm64/bin/macos-aarch64","npm_package_json":"<repo>/package.json","CODEX_THREAD_ID":"01a24322-bc68-7f73-85fb-28b75250a184","__CFBundleIdentifier":"com.microsoft.VSCode","COREPACK_ENABLE_DOWNLOAD_PROMPT":"1","PWD":"<repo>","npm_command":"run-script","VSCODE_HANDLES_UNCAUGHT_ERRORS":"true","VSCODE_ESM_ENTRYPOINT":"vs/workbench/api/node/extensionHostProcess","npm_config__jsr_registry":"https://npm.jsr.io/","npm_lifecycle_event":"test:firebase","LANG":"C.UTF-8","LOCAL_GIT_DIRECTORY":"/Applications/GitHub Desktop.app/Contents/Resources/app/git","npm_package_name":"figma-make-app","npm_config_permissions":"{\"payload\":{\"skills\":true}}","NODE_PATH":"<repo>/node_modules/.pnpm/firebase-tools@15.36.0_@types+node@22.20.5/node_modules/firebase-tools/node_modules:<repo>/node_modules/.pnpm/firebase-tools@15.36.0_@types+node@22.20.5/node_modules:<repo>/node_modules/.pnpm/node_modules","CODEX_TOOL_CALL_ID":"exec-cbc2a4f7-c4ec-4bf4-a379-60623ddc2cff","XPC_FLAGS":"0x0","CODEX_CI":"1","MACH_PORT_RENDEZVOUS_PEER_VALDATION":"1","npm_package_engines_node":">=22.0.0","npm_config_node_gyp":"<user-home>/.cache/node/corepack/v1/pnpm/10.34.3/dist/node_modules/node-gyp/bin/node-gyp.js","XPC_SERVICE_NAME":"application.com.microsoft.VSCode.4796262.4796268","npm_package_version":"0.0.0","pnpm_config_verify_deps_before_run":"false","CODEX_VERSION":"0.171.0-alpha.13.2","HOME":"<user-home>","SHLVL":"1","VSCODE_NLS_CONFIG":"{\"userLocale\":\"en-us\",\"osLocale\":\"en-us\",\"resolvedLanguage\":\"en\",\"defaultMessagesFile\":\"/private/var/folders/47/8bdc_kds329ghkrdbzqt9r840000gn/T/AppTranslocation/02303516-AA3E-4EBD-9656-EC744CC0779D/d/Visual Studio Code.app/Contents/Resources/app/out/nls.messages.json\",\"locale\":\"en-us\",\"availableLanguages\":{}}","CI":"1","GH_PAGER":"cat","LOGNAME":"julianroberts","npm_lifecycle_script":"firebase emulators:exec --project demo-signal --only auth,firestore \"vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts\"","LC_CTYPE":"C.UTF-8","VSCODE_CODE_CACHE_PATH":"<user-home>/Library/Application Support/Code/CachedData/848b80aeb52026648a8ff9f7c45a9b0a80641e2e","VSCODE_IPC_HOOK":"<user-home>/Library/Application Support/Code/1.10-main.sock","NVM_BIN":"<user-home>/.nvm/versions/node/v24.21.0/bin","NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S":"5b74180ac40ca4cf726cad15c5ff886f159224f1c0306ea364ad9eea6a7e7ac2,6d25aa7656feac858f3a3bdaea5bcbab0dbfd426c9de8e6931ce90c399ee8e4f","VSCODE_PID":"70437","npm_config_user_agent":"pnpm/10.34.3 npm/? node/v24.21.0 darwin arm64","OSLogRateLimit":"64","CODEX_SESSION_ID":"01a24322-bc68-7f73-85fb-28b75250a184","GIT_PAGER":"cat","DEBUG":"release","NODE_REPL_TRUSTED_CODE_PATHS":"<user-home>/.codex","VSCODE_CWD":"/","VSCODE_L10N_BUNDLE_LOCATION":"","CODEX_INTERNAL_ORIGINATOR_OVERRIDE":"codex_vscode","COLORTERM":"","npm_node_execpath":"<user-home>/.nvm/versions/node/v24.21.0/bin/node","IS_FIREBASE_CLI":"true","GCLOUD_PROJECT":"demo-signal","FIREBASE_CONFIG":"{\"projectId\":\"demo-signal\",\"storageBucket\":\"demo-signal.appspot.com\",\"databaseURL\":\"https://demo-signal.firebaseio.com\"}","FIREBASE_EMULATOR_HUB":"127.0.0.1:4400","FIREBASE_AUTH_EMULATOR_HOST":"127.0.0.1:9099","FIRESTORE_EMULATOR_HOST":"127.0.0.1:8080","FIREBASE_FIRESTORE_EMULATOR_ADDRESS":"127.0.0.1:8080"}
+
+ RUN  v5.1.0 <repo>
+
+(node:71812) MetadataLookupWarning: received unexpected error = All promises were rejected code = ETIMEDOUT, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-04T22:25:31.791Z] Dec 04, 2026 5:25:31 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 04, 2026 5:25:31 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected HTTP/2 connection.\n"}}
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  22:25:28
+   Duration  4.67s (tests 89%, import 11%, transform 1%)
+
+✔  Script exited successfully (code 0) 
+i  emulators: Shutting down emulators. {"metadata":{"emulator":{"name":"hub"},"message":"Shutting down emulators."}}
+i  firestore: Stopping Firestore Emulator {"metadata":{"emulator":{"name":"firestore"},"message":"Stopping Firestore Emulator"}}
+[2026-12-04T22:25:33.311Z] *** shutting down gRPC server since JVM is shutting down
+ {"metadata":{"emulator":{"name":"firestore"},"message":"*** shutting down gRPC server since JVM is shutting down\n"}}
+[2026-12-04T22:25:33.314Z] *** server shut down
+ {"metadata":{"emulator":{"name":"firestore"},"message":"*** server shut down\n"}}
+i  auth: Stopping Authentication Emulator {"metadata":{"emulator":{"name":"auth"},"message":"Stopping Authentication Emulator"}}
+i  hub: Stopping emulator hub {"metadata":{"emulator":{"name":"hub"},"message":"Stopping emulator hub"}}
+i  logging: Stopping Logging Emulator {"metadata":{"emulator":{"name":"logging"},"message":"Stopping Logging Emulator"}}
+[2026-12-04T22:25:33.725Z] Could not find VSCode notification endpoint: TypeError: fetch failed. If you are not running the Firebase SQL Connect VSCode extension, this is expected and not an issue.
+[2026-12-04T22:25:33.746Z] Found emulator hub locator: {"version":"15.36.0","origins":["http://127.0.0.1:4400","http://[::1]:4400"],"pid":71752}
+[2026-12-04T22:25:33.746Z] Delete emulator hub locator file: /var/folders/47/8bdc_kds329ghkrdbzqt9r840000gn/T/hub-demo-signal.json

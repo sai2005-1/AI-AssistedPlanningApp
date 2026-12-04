@@ -1,5 +1,16 @@
 # figma-make-app
 
+## Sprint 3 entry point
+
+For Sprint 3, read `docs/sprint3/README.md`, `docs/sprint3/AGENT_INSTRUCTIONS.md`
+and `docs/sprint3/progress.json` before edits. Recheck current HEAD and the
+relevant Issue; claim an `S3-##` task and respect file ownership. Stage 1 is
+audit/planning only; begin Stage 2 only when explicitly requested. Current
+source uses Firebase Auth/Firestore for app data and Figma-managed Payload for
+Admins; Sprint 2's dated hybrid description is historical. Preserve both.
+Validate updates with `node scripts/validate-sprint3-progress.mjs`; require
+actual tests, commit/PR evidence and human review before marking work verified.
+
 ## Sprint 2 team coordination (GitHub / VS Code)
 
 Before making Sprint 2 changes, read `docs/sprint2/AGENT_INSTRUCTIONS.md` and `docs/sprint2/progress.json`, verify the current HEAD and relevant Issue, and select an assigned `T##` task. Respect existing file ownership, use reviewable feature branches and PRs, and record actual test/commit evidence before marking work verified. The tracker is a dated planning baseline, not proof of runtime behavior. Preserve the Figma-managed Payload configuration and existing Firestore team feature unless the team approves an architecture change.

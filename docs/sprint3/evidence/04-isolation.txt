@@ -1,0 +1,8 @@
+Command: pnpm test:isolation
+Started UTC: 2026-12-04T22:18:49.693118+00:00
+Exit: 0
+
+> figma-make-app@0.0.0 test:isolation <repo>
+> node scripts/check-test-isolation.mjs
+
+Test isolation passed: 11 dedicated test files; no embedded tests.

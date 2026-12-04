@@ -1,0 +1,124 @@
+# Sprint 3 backlog and Stage 2 sequence
+
+December 4, 2026 planning proposal at `9dba86d`. The JSON tracker is the
+actionable task/evidence index; GitHub remains the authority for remote work.
+No implementation task has been completed in this stage. All five lane owners
+are **unassigned**, and 68 hours are provisional estimates awaiting capacity.
+No sprint start/end date was supplied. Do not treat the audit date as an
+approved sprint kickoff or manufacture a submission deadline.
+
+## Five separable work lanes
+
+| Lane | Focus | Task sequence | Estimated hours | Main ownership boundary |
+| --- | --- | --- | --- | --- |
+| A | URL import security and bounds | S3-05 → S3-06 | 10 | Fetch module/actions; parser handoff after B finishes S3-08 |
+| B | Calendar correctness and course linkage | S3-07 → S3-08 → S3-13 | 17 | Parser first, then data/UI with C/D coordination |
+| C | Authorization and Team Deliverables | S3-09 → S3-10 | 12 | Team repo/actions/UI and emulator authorization tests |
+| D | Advisor budget and privacy | S3-11 → S3-12 | 8 | Advisor action/shared quota/UI; coordinate `signal-app.tsx` with B |
+| E | Sprint coordination and integration | S3-04/15/16/19 → S3-14/21 → S3-17/18/20 | 21 | Shared reports/tracker, code review, integration and production evidence |
+
+These lanes allow five distinct substantive contributions without a database or
+authentication rewrite. E's larger estimate spans the sprint; redistribute
+review/demo tasks when actual team capacity is known. Named members proposed
+in Sprint 2 (Sai, Julian, Cos, Chris, Tyler) are historical proposals, not
+confirmed Sprint 3 identities or assignments. #25's existing GitHub assignee
+must be respected if the team chooses that work.
+
+## Recommended order after Stage 2 is explicitly requested
+
+1. **S3-04 kickoff**: confirm five owners, capacity, sprint dates and core scope;
+   obtain Project board access; create/link Sprint 3 Issues with task acceptance
+   criteria. Claim tasks and branch before editing. Begin S3-15 contribution
+   evidence and S3-16 actual burndown observations immediately.
+2. **First implementation wave**: A fixes S01 URL enforcement (S3-05); B fixes
+   timezone/invalid dates (S3-07), then recurrence/escapes (S3-08); C adds the
+   ownership/team role matrix (S3-09); D adds shared advisor budgeting (S3-11).
+   These tasks have separate primary files and highest security/test value.
+3. **Finish existing stories**: C proves and repairs observed Team Deliverables
+   acceptance gaps (S3-10); D improves existing Gemini privacy notice (S3-12);
+   A adds streaming/global work bounds after B hands off parser (S3-06); B
+   completes import-to-course linkage and Quick Add association (#19, S3-13).
+   Keep sequential PRs for `ics.ts` and schedule nonoverlapping `signal-app.tsx`
+   edits. B's data-layer changes follow C's ownership tests.
+4. **Integrate and demonstrate**: run all regression/quality/emulator checks at
+   reviewed HEAD (S3-14), then authenticated/Make production delivery (S3-21).
+   Capture before/after behavior using synthetic records and actual screenshots.
+   A blocked platform gate must remain visibly blocked.
+5. **Close evidence honestly**: record engineering decisions/residual risks
+   (S3-17), obtain real team reflection (S3-18), reconcile contribution and
+   burndown evidence, and assemble rubric-linked submission (S3-20). Review
+   remaining tasks at kickoff and integration checkpoints (S3-19).
+
+## Existing story traceability and scope control
+
+| Issue | Current evidence | Sprint 3 treatment |
+| --- | --- | --- |
+| [#4 Team Deliverables](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4) | Open; source for collaborators/hierarchy/deadlines/lanes, but no team repository emulator suite | Core S3-09/10; use the actual Issue acceptance criteria |
+| [#19 imported courses + Quick Add](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19) | Open; manual course CRUD and task selection exist; automatic imported course linkage not established | Core S3-13; no duplicate persistence architecture |
+| [#5 import](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5) | Closed; five parser defects persist despite closed issue status | S3-05/06/07/08 need new Sprint 3 follow-up Issues linked to this history |
+| [#8 advisor](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/8) | Closed; integration and mock coverage exist | S3-11/12 are hardening improvements, not a newly invented chatbot |
+| [#2 exam plan](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2) | Open; deterministic generator lacks demonstrated full topic/micro-review contract | Defer broader rewrite; add acceptance work only after core scope and capacity review |
+| [#3 rescheduler](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3) | Open; existing replanner does not prove noon gate, collision trigger, current-week boundary or undo | Defer full rescheduler contract to a separately estimated task |
+| [#18 modals](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/18), [#25 close controls](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/25), [#9 UI](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/9) | Open; #25 has an assignee | Stretch only after security/parser/core acceptance; no unsolicited redesign |
+| [#26 contributions](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/26), [#27 testing report](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/27) | Historical Sprint 2 evidence and gaps | Link as history; collect new Sprint 3 evidence under S3-15/20 |
+
+Do not count expected-failure tests, closed Issues, old demos or existing source
+as newly completed Sprint 3 functionality. Core scope prioritizes safe calendar
+import, correct deadlines, real team acceptance and advisor hardening. Avoid
+adding a new backend, migrating Firebase accounts, reviving retired Payload
+collections or implementing an unrelated feature merely to inflate progress.
+
+## Backlog and board synchronization
+
+Local backlog infrastructure is prepared; remote synchronization is **pending**.
+The available connector supports Issues/PRs but no Projects operations; `gh` is
+absent and the public Projects URL could not be read. The audit made no remote
+writes. S3-04 must obtain the actual board URL/access, create focused follow-up
+Issues, retain existing assignees, and record the real board field values.
+Suggested workflow to map to those actual fields: ready → in progress → review
+→ verified, with blockers visible and linked to dependencies. Suggested values
+are not claims about current columns.
+
+Each new Issue should carry the tracker ID, user outcome, file scope, acceptance
+criteria, dependencies, priority, estimate and claimed owner. Link its PR and
+tested commit after implementation. Never auto-close the broad original story
+until all its acceptance criteria have evidence.
+
+## Burndown rules and grading coverage
+
+[burndown.csv](burndown.csv) begins with one December 4 observation: proposed
+scope 68h, verified completed 0h, remaining 68h. It is an initial baseline,
+not a downward trend or proof of a working sprint cadence. Append real dates
+and scope changes as described in the agent instructions; S3-16 generates a
+chart once progress observations exist. No future dates or ideal line were
+invented without a team-approved sprint duration.
+
+| Rubric category | Criteria | Possible points | Primary tasks |
+| --- | --- | --- | --- |
+| Security analysis | R01–R04: 6/6/4/4 | 20 | S3-02, mitigations S3-05/06/09/11/12, disposition S3-17 |
+| Implementation progress | R05–R07: 20/15/5 | 40 | S3-05–14, S3-15, S3-20/21 |
+| Sprint management | R08–R10: 10/5/5 | 20 | S3-03/04, S3-16/18/19/20 |
+| Sprint documentation | R11–R13: 8/7/5 | 20 | S3-01/02/03, S3-10/14/15/17/18/20/21 |
+
+The exact bidirectional mapping and per-task acceptance checks are in
+`progress.json`. Coverage totals 100; demonstrated completion is not implied.
+
+## Outstanding decisions and limitations
+
+- Confirm sprint dates, team capacity, five owners/identities and core scope.
+- Supply actual GitHub Project URL/access and approve Issue/board updates.
+- Confirm applicable Gemini provider tier/data handling and operational quota
+  policy; choose the shared-limit implementation during S3-11 design review.
+- Resolve #4's “precede” wording versus current inclusive `<= freeze` rule
+  before intentionally changing deadline semantics. Preserve existing meaning
+  unless the team decides otherwise.
+- Obtain the required Payload skill before Payload work and connected Make
+  runtime for production evidence; never request platform-owned secrets.
+- Confirm course submission format and AI-assistance policy. Human reflection,
+  independent contributions, teammate reviews and final rubric acceptance are
+  not supplied by an AI-drafted plan.
+
+Stage 1 completion review must validate tracker structure and inspect all new
+documentation for consistency. Leave Stage 1 task states partial until the
+planning artifacts are reviewed and committed; this avoids inventing acceptance
+or contribution evidence. Stop after Stage 1.
