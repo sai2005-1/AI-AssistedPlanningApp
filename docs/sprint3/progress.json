@@ -2,7 +2,7 @@
   "tracker_version": "1.0.0",
   "created_on": "2026-12-04",
   "last_updated_on": "2026-12-04",
-  "state": "stage1_planning_baseline_pending_team_review",
+  "state": "stage2_implementation_in_progress",
   "assignment": {
     "name": "ITSC 3155 Signal Sprint 3",
     "total_points": 100,
@@ -12,7 +12,7 @@
     "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp",
     "audited_head_sha": "9dba86d07e956d5b8f11a1e4bde4b1337fc0e79d",
     "audited_branch": "main",
-    "work_branch": "sprint3/planning-and-security-audit",
+    "work_branch": "sprint3/implementation-and-security",
     "audited_on": "2026-12-04",
     "initial_worktree": "clean",
     "current_architecture": "Firebase Auth and Firestore for app accounts/personal/team records; Figma-managed Payload registers Admins only."
@@ -73,7 +73,7 @@
     {
       "id": "R02",
       "category": "Security Analysis",
-      "criterion": "Apply McCumber’s Cube",
+      "criterion": "Apply McCumber\u2019s Cube",
       "max_points": 6,
       "points_awarded": null,
       "status": "partial",
@@ -81,7 +81,7 @@
         "S3-02"
       ],
       "acceptance_criteria": [
-        "Apply McCumber’s Cube with current Sprint 3 evidence and teammate review."
+        "Apply McCumber\u2019s Cube with current Sprint 3 evidence and teammate review."
       ],
       "evidence": [
         "docs/sprint3/security-analysis.md"
@@ -336,7 +336,9 @@
       ],
       "github_issues": [],
       "pull_requests": [],
-      "commits": [],
+      "commits": [
+        "ec9841e"
+      ],
       "last_updated_on": "2026-12-04"
     },
     {
@@ -371,7 +373,9 @@
       ],
       "github_issues": [],
       "pull_requests": [],
-      "commits": [],
+      "commits": [
+        "ec9841e"
+      ],
       "last_updated_on": "2026-12-04"
     },
     {
@@ -408,7 +412,9 @@
       ],
       "github_issues": [],
       "pull_requests": [],
-      "commits": [],
+      "commits": [
+        "ec9841e"
+      ],
       "last_updated_on": "2026-12-04"
     },
     {
@@ -466,7 +472,7 @@
         "S3-04"
       ],
       "estimated_hours": 6,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "A",
       "files": [
         "src/app/(frontend)/actions.ts",
@@ -474,13 +480,17 @@
         "src/lib/calendar-source.test.ts (new)"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
-      "verification_status": "not_run",
-      "evidence": [],
+      "implementation_status": "implemented",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/11-calendar-network.txt"
+      ],
       "github_issues": [],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security",
+      "blocker": "Human review/PR and deployment egress evidence pending; no remote push authorized."
     },
     {
       "id": "S3-06",
@@ -501,7 +511,7 @@
         "S3-08"
       ],
       "estimated_hours": 4,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "A",
       "files": [
         "src/lib/calendar-source.ts (new)",
@@ -510,13 +520,14 @@
         "src/lib/ics.test.ts"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
+      "implementation_status": "in_progress",
       "verification_status": "not_run",
       "evidence": [],
       "github_issues": [],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security"
     },
     {
       "id": "S3-07",
@@ -535,14 +546,14 @@
         "S3-04"
       ],
       "estimated_hours": 6,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "B",
       "files": [
         "src/lib/ics.ts",
         "src/lib/ics.test.ts"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
+      "implementation_status": "in_progress",
       "verification_status": "not_run",
       "evidence": [],
       "github_issues": [
@@ -550,7 +561,8 @@
       ],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security"
     },
     {
       "id": "S3-08",
@@ -569,14 +581,14 @@
         "S3-07"
       ],
       "estimated_hours": 5,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "B",
       "files": [
         "src/lib/ics.ts",
         "src/lib/ics.test.ts"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
+      "implementation_status": "in_progress",
       "verification_status": "not_run",
       "evidence": [],
       "github_issues": [
@@ -584,7 +596,8 @@
       ],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security"
     },
     {
       "id": "S3-09",
@@ -603,7 +616,7 @@
         "S3-04"
       ],
       "estimated_hours": 6,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "C",
       "files": [
         "src/lib/app-data.test.ts",
@@ -612,7 +625,7 @@
         "src/app/(frontend)/advisor-firebase-auth.test.ts"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
+      "implementation_status": "in_progress",
       "verification_status": "not_run",
       "evidence": [],
       "github_issues": [
@@ -622,7 +635,8 @@
       ],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security"
     },
     {
       "id": "S3-10",
@@ -643,7 +657,7 @@
         "S3-09"
       ],
       "estimated_hours": 6,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "C",
       "files": [
         "src/app/(frontend)/team-deliverables.tsx",
@@ -652,7 +666,7 @@
         "docs/sprint3/team-acceptance.md (new)"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
+      "implementation_status": "in_progress",
       "verification_status": "not_run",
       "evidence": [],
       "github_issues": [
@@ -660,7 +674,8 @@
       ],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security"
     },
     {
       "id": "S3-11",
@@ -680,7 +695,7 @@
         "S3-04"
       ],
       "estimated_hours": 5,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "D",
       "files": [
         "src/app/(frontend)/advisor-actions.ts",
@@ -690,13 +705,14 @@
         "docs/gemini-setup.md"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
+      "implementation_status": "in_progress",
       "verification_status": "not_run",
       "evidence": [],
       "github_issues": [],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security"
     },
     {
       "id": "S3-12",
@@ -717,7 +733,7 @@
         "S3-11"
       ],
       "estimated_hours": 3,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "D",
       "files": [
         "src/app/(frontend)/signal-app.tsx",
@@ -725,7 +741,7 @@
         "docs/gemini-setup.md"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
+      "implementation_status": "in_progress",
       "verification_status": "not_run",
       "evidence": [],
       "github_issues": [
@@ -733,7 +749,8 @@
       ],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security"
     },
     {
       "id": "S3-13",
@@ -744,7 +761,7 @@
       "description": "Complete import-to-course and Quick Add association for Issue #19",
       "acceptance_criteria": [
         "Extract course candidates from synthetic Canvas events and let the user confirm ambiguous names/codes.",
-        "Reimport is idempotent; created tasks link only to the authenticated owner’s courses; manually created tasks can choose those courses.",
+        "Reimport is idempotent; created tasks link only to the authenticated owner\u2019s courses; manually created tasks can choose those courses.",
         "Test malformed course levels with finite scoring and avoid silently changing existing data; coordinate data edits after C finishes S3-09."
       ],
       "priority": "P2",
@@ -753,7 +770,7 @@
         "S3-09"
       ],
       "estimated_hours": 6,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "B",
       "files": [
         "src/lib/app-data.ts",
@@ -762,7 +779,7 @@
         "src/app/(frontend)/signal-app.tsx"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
+      "implementation_status": "in_progress",
       "verification_status": "not_run",
       "evidence": [],
       "github_issues": [
@@ -770,7 +787,8 @@
       ],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security"
     },
     {
       "id": "S3-14",
@@ -792,20 +810,21 @@
         "S3-13"
       ],
       "estimated_hours": 4,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "E",
       "files": [
         "docs/sprint3/baseline-verification.md",
         "docs/sprint3/evidence/"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
+      "implementation_status": "in_progress",
       "verification_status": "not_run",
       "evidence": [],
       "github_issues": [],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security"
     },
     {
       "id": "S3-15",
@@ -891,20 +910,21 @@
         "S3-14"
       ],
       "estimated_hours": 2,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "E",
       "files": [
         "docs/sprint3/security-analysis.md",
         "docs/sprint3/decisions.md (new)"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
+      "implementation_status": "in_progress",
       "verification_status": "not_run",
       "evidence": [],
       "github_issues": [],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security"
     },
     {
       "id": "S3-18",
@@ -954,14 +974,14 @@
         "S3-04"
       ],
       "estimated_hours": 1,
-      "owner": "unassigned",
+      "owner": "Codex (AI assistance; human owner unassigned)",
       "proposed_lane": "E",
       "files": [
         "docs/sprint3/backlog.md",
         "docs/sprint3/progress.json"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
+      "implementation_status": "in_progress",
       "verification_status": "not_run",
       "evidence": [],
       "github_issues": [
@@ -972,7 +992,8 @@
       ],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "branch": "sprint3/implementation-and-security"
     },
     {
       "id": "S3-20",
@@ -1088,6 +1109,11 @@
         "docs/sprint3/evidence/baseline-results.json",
         "docs/sprint3/evidence/09-stage1-validation.txt"
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "author": "Codex",
+      "change": "User explicitly authorized Stage 2 and local commits only. Sequential AI implementation claims S3-05\u201314,17,19; no human assignments inferred. S3-04 team dates/board remains pending and does not block authorized local work."
     }
   ]
 }

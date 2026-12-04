@@ -1,6 +1,6 @@
 'use server'
 
-import { lookup } from 'node:dns/promises'
+import { readCalendarSource } from '@/lib/calendar-source'
 import { parseICS } from '@/lib/ics'
 import type { AssignmentType, ClassLevel } from '@/lib/scoring'
 import { requireAppUser } from '@/lib/app-auth'
@@ -50,7 +50,6 @@ const taskTypes = new Set([
 ])
 const classLevels = new Set(['1000', '2000', '3000', '4000', 'graduate', 'independent'])
 const courseColors = new Set(['blue', 'green', 'gray'])
-const MAX_CALENDAR_BYTES = 5_000_000
 
 function asNumber(value: unknown, fallback: number, min = 0, max = 100) {
   const number = Number(value)
@@ -270,85 +269,6 @@ export async function setTaskCompletedAction(
   } catch {
     return { ok: false, error: 'Signal could not update that task.' }
   }
-}
-
-function isPrivateAddress(address: string) {
-  return (
-    address === '::1' ||
-    address.startsWith('fc') ||
-    address.startsWith('fd') ||
-    address.startsWith('fe80:') ||
-    /^127\./.test(address) ||
-    /^10\./.test(address) ||
-    /^192\.168\./.test(address) ||
-    /^169\.254\./.test(address) ||
-    /^172\.(1[6-9]|2\d|3[01])\./.test(address)
-  )
-}
-
-async function readCalendarSource(formData: FormData) {
-  const file = formData.get('file')
-  const urlValue = String(formData.get('url') ?? '').trim()
-
-  if (file instanceof File && file.size > 0) {
-    if (file.size > MAX_CALENDAR_BYTES)
-      throw new Error('Choose an .ics file smaller than 5 MB.')
-    const text = await file.text()
-    return {
-      isCanvas: /canvas|instructure/i.test(`${file.name}\n${text.slice(0, 2000)}`),
-      source: 'ics-file' as const,
-      text,
-    }
-  }
-  if (!urlValue) throw new Error('Choose an .ics file or enter a calendar URL.')
-
-  let url = new URL(urlValue.replace(/^webcal:\/\//i, 'https://'))
-  const isCanvas =
-    /(^|\.)instructure\.com$/i.test(url.hostname) || /canvas/i.test(url.hostname)
-  if (!['http:', 'https:'].includes(url.protocol))
-    throw new Error('Use an HTTP or HTTPS calendar URL.')
-
-  let response: Response | undefined
-  for (let redirect = 0; redirect < 4; redirect += 1) {
-    if (url.hostname === 'localhost' || url.hostname.endsWith('.local')) {
-      throw new Error('Local network calendar URLs are not supported.')
-    }
-    const addresses = await lookup(url.hostname, { all: true })
-    if (addresses.some(({ address }) => isPrivateAddress(address))) {
-      throw new Error('Private network calendar URLs are not supported.')
-    }
-    response = await fetch(url, {
-      headers: {
-        Accept: 'text/calendar,text/plain;q=0.9',
-        'User-Agent': 'Signal Calendar Importer',
-      },
-      redirect: 'manual',
-      signal: AbortSignal.timeout(20_000),
-    })
-    if (![301, 302, 303, 307, 308].includes(response.status)) break
-    const location = response.headers.get('location')
-    if (!location) throw new Error('Calendar server returned an invalid redirect.')
-    url = new URL(location, url)
-  }
-  if (!response) throw new Error('Calendar server did not respond.')
-  if ([301, 302, 303, 307, 308].includes(response.status)) {
-    throw new Error('Calendar feed redirected too many times.')
-  }
-  if (!response.ok) throw new Error(`Calendar server returned ${response.status}.`)
-  const length = Number(response.headers.get('content-length') ?? 0)
-  if (length > MAX_CALENDAR_BYTES)
-    throw new Error('Calendar response is larger than 5 MB.')
-  const text = await response.text()
-  if (text.length > MAX_CALENDAR_BYTES)
-    throw new Error('Calendar response is larger than 5 MB.')
-  if (/<(?:!doctype\s+)?html/i.test(text)) {
-    throw new Error(
-      isCanvas
-        ? 'Canvas returned a web page instead of a calendar. Copy the Calendar Feed link from Canvas Calendar settings, not the browser page URL.'
-        : 'That URL returned a web page instead of an .ics calendar.',
-    )
-  }
-  return { isCanvas, source: 'ics-url' as const, text }
 }
 
 export async function importCalendarAction(formData: FormData): Promise<
