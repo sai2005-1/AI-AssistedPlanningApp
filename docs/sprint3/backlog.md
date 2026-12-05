@@ -1,5 +1,35 @@
 # Sprint 3 backlog and Stage 2 sequence
 
+## Stage 2 close checkpoint
+
+The explicitly authorized local work is committed through `91c79fb`. See the
+[completion report](stage2-report.md) for code, limitations and demonstration steps.
+No item is verified without human review and the required acceptance evidence.
+The original proposal below remains historical; this table is the current checkpoint.
+
+| Tasks | Current disposition | Next action / human owner |
+| --- | --- | --- |
+| S3-05–08 | Implemented and locally passing | Review socket policy/parser subset and prove deployment behavior; human owner unassigned |
+| S3-09 | Expanded authorization/rule coverage passes | Human review and deployed IAM/rule verification; unassigned |
+| S3-10 / #4 | Partial; allocation tests and new-account exact-username discovery implemented | Browser/Figma and retained-database restart demonstration; unassigned |
+| S3-11 | Shared Firestore quota implemented/tested | Confirm operational/provider budgets and optional TTL; unassigned |
+| S3-12 | UI/payload checks pass; policy incomplete | Confirm actual provider tier/data handling; unassigned |
+| S3-13 / #19 | Detection/confirmation/Quick Add implemented; local tests pass | Review heuristics and preserve legacy association migration as separate work; unassigned |
+| S3-19 / #2 | Configured topic/timezone exam preview and approved replacement implemented | Browser/Figma/grid acceptance and durable review-check decision; unassigned |
+| S3-19 / #3 | Partial; conflict move/noon/week/undo implemented | Browser/drag acceptance and retained-data demo; unassigned |
+| S3-14/17/20 | Local verification and technical report available | Human integration/risk/rubric review and actual PR/board evidence; unassigned |
+| S3-21 | Blocked; Verify production delivery pending | Connected Make runtime/browser/CLI; never substitute a dummy environment |
+| S3-04/15/16/18 | Team coordination/contribution/reflection evidence outstanding | Confirm five owners, dates/capacity, estimates and policy; record real observations only |
+
+Additional #2/#3 work was explicitly requested by the user and is recorded under
+S3-19; its effort is unestimated. The original 68-hour CSV describes estimated
+core scope only, with zero human-verified completions and one actual observation.
+Do not invent a trend or count pending-review work as verified hours. Nothing was
+pushed, deployed, or synchronized to a remote board. Keep SSRF egress assurance,
+provider policy, legacy data association and incomplete story acceptance open.
+
+
+
 December 4, 2026 planning proposal at `9dba86d`. The JSON tracker is the
 actionable task/evidence index; GitHub remains the authority for remote work.
 No implementation task has been completed in this stage. All five lane owners

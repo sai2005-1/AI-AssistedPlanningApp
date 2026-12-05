@@ -1,5 +1,12 @@
 # Signal Sprint 3 — Stage 1 foundation
 
+**Current checkpoint:** Stage 2 was explicitly authorized and local implementation
+is complete at `91c79fb`, pending human review and production delivery. Read the
+[Stage 2 report](stage2-report.md) and current tracker for status. Final results:
+324 ordinary passes, zero expected failures, and 13 emulator cases passing
+separately. The remainder of this README records the original Stage 1 baseline;
+its future-tense planning statements are historical. No push or deployment occurred.
+
 Audit date: December 4, 2026 (America/New_York). Source baseline:
 `9dba86d07e956d5b8f11a1e4bde4b1337fc0e79d` (`main`). Planning branch:
 `sprint3/planning-and-security-audit`. Initial working tree was clean.

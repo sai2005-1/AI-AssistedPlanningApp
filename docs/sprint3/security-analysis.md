@@ -1,5 +1,25 @@
 # Signal Sprint 3 security analysis
 
+## Stage 2 disposition (local evidence, review pending)
+
+The source findings below are the preserved Stage 1 analysis. Current mitigation
+results are in the [Stage 2 report](stage2-report.md), at tested source `91c79fb`.
+
+| Finding | Local result | Retained risk / next gate |
+| --- | --- | --- |
+| S01 | Per-hop URL/IP/DNS policy; pinned sockets; HTTPS identity retained; 40 mocked cases | Deployment egress/routing and human review remain unverified; no complete SSRF guarantee |
+| S02 | Five expected failures corrected; DST/recurrence/duplicate/invalid-input regressions pass | Bounded DAILY/WEEKLY subset; unsupported rules/custom VTIMEZONE/override semantics remain outside contract |
+| S03 | Atomic shared Firestore quota; independent-client concurrent test and fail-closed action behavior | Provider/project spending, account creation, Firestore cost, IAM and optional TTL decisions |
+| S04 | Specific sensitive-data notice, Clear chat limits and unchanged explicit mutation approval | User-provided sensitive text and unknown provider tier/retention policy |
+| S05 | Expanded owner/team/session matrix and direct authenticated client-rule denials pass | Deployed IAM/rules and full browser/cloud auth assurance; no bypass was demonstrated |
+| S06 | Stream bytes/deadline and parser source/property/recurrence/output budgets enforced | OS DNS lookup itself is not cancellable; deployment resource/egress limits unverified |
+
+No residual risk has a fabricated human acceptance. Mitigation source/test evidence
+is distinct from production verification. See S3-17/21 and the report for the
+actual build/browser/Make blockers and human decisions still required.
+
+
+
 Source review on December 4, 2026, at
 `9dba86d07e956d5b8f11a1e4bde4b1337fc0e79d`. Line numbers below refer to that
 unchanged source. This is a bounded source/local-test review, not a penetration
