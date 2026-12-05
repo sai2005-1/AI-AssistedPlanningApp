@@ -1,0 +1,30 @@
+2026-12-04T23:52:05.740974+00:00; parent 0a71d85 plus course working tree
+
+$ pnpm exec vitest run 'src/app/(frontend)/signal-course.test.tsx' src/lib/calendar-course.test.ts src/lib/calendar-task.test.ts
+
+ RUN  v5.1.0 <repo>
+
+
+ Test Files  3 passed (3)
+      Tests  44 passed (44)
+   Start at  23:52:06
+   Duration  615ms (environment 66%, import 16%, tests 10%, transform 6%, worker 2%)
+
+
+exit=0
+
+$ pnpm exec tsc --noEmit --incremental false
+
+exit=0
+
+$ pnpm lint
+
+> figma-make-app@0.0.0 lint <repo>
+> eslint src scripts *.mjs *.ts --max-warnings 0
+
+
+exit=0
+
+$ git diff --check
+
+exit=0

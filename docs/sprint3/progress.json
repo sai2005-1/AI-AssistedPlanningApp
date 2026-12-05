@@ -653,7 +653,9 @@
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/15"
       ],
       "pull_requests": [],
-      "commits": [],
+      "commits": [
+        "0a71d85"
+      ],
       "last_updated_on": "2026-12-04",
       "branch": "sprint3/implementation-and-security",
       "blocker": "Human review, authenticated browser, deployed rules/IAM and provider policy verification remain pending."
@@ -695,7 +697,9 @@
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4"
       ],
       "pull_requests": [],
-      "commits": [],
+      "commits": [
+        "0a71d85"
+      ],
       "last_updated_on": "2026-12-04",
       "branch": "sprint3/implementation-and-security",
       "blocker": "Existing allocation/deadline features proven at repository boundary; browser/Figma acceptance and human review pending. No duplicated feature implementation."
@@ -735,7 +739,9 @@
       ],
       "github_issues": [],
       "pull_requests": [],
-      "commits": [],
+      "commits": [
+        "0a71d85"
+      ],
       "last_updated_on": "2026-12-04",
       "branch": "sprint3/implementation-and-security",
       "blocker": "Human review, authenticated browser, deployed rules/IAM and provider policy verification remain pending."
@@ -776,7 +782,9 @@
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/8"
       ],
       "pull_requests": [],
-      "commits": [],
+      "commits": [
+        "0a71d85"
+      ],
       "last_updated_on": "2026-12-04",
       "branch": "sprint3/implementation-and-security",
       "blocker": "Human review, authenticated browser, deployed rules/IAM and provider policy verification remain pending."
@@ -808,16 +816,20 @@
         "src/app/(frontend)/signal-app.tsx"
       ],
       "stage": 2,
-      "implementation_status": "in_progress",
-      "verification_status": "not_run",
-      "evidence": [],
+      "implementation_status": "implemented",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/14-courses-emulator.txt",
+        "docs/sprint3/evidence/15-courses-quality.txt"
+      ],
       "github_issues": [
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19"
       ],
       "pull_requests": [],
       "commits": [],
       "last_updated_on": "2026-12-04",
-      "branch": "sprint3/implementation-and-security"
+      "branch": "sprint3/implementation-and-security",
+      "blocker": "Authenticated browser/Figma and human review pending. Course-code inference is conservative; old unlinked records are preserved, not silently migrated."
     },
     {
       "id": "S3-14",
@@ -1087,13 +1099,14 @@
         "docs/sprint3/evidence/"
       ],
       "stage": 2,
-      "implementation_status": "not_started",
-      "verification_status": "not_run",
+      "implementation_status": "blocked",
+      "verification_status": "blocked",
       "evidence": [],
       "github_issues": [],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-04"
+      "last_updated_on": "2026-12-04",
+      "blocker": "Verify production delivery remains pending. Browser runtime reports no available browsers; localhost:3000 connection refused inside and outside sandbox; figma make verify-deploy exits 127 (CLI absent). Requires connected Make runtime; no deployment authorized."
     }
   ],
   "blockers": [
@@ -1153,6 +1166,11 @@
       "date": "2026-12-04",
       "author": "Codex",
       "change": "S3-09/10/11 emulator role matrix and concurrent shared Firestore quota pass (7 tests). S3-12 adds sensitive-data examples and clear-chat limits. Human verification and provider policy remain pending."
+    },
+    {
+      "date": "2026-12-04",
+      "author": "Codex",
+      "change": "S3-13 adds owner-scoped course detection/confirmation and Quick Add levels; concurrent import and UI tests pass. S3-21 preview/production gate blocked by unavailable browser/runtime/CLI; no production claim."
     }
   ]
 }

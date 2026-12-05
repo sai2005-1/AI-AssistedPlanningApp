@@ -737,11 +737,13 @@ function ScoreScreen({ task }: { task?: TaskView }) {
   )
 }
 
-function CalendarScreen({
+export function CalendarScreen({
+  courses,
   events,
 
   onImported,
 }: {
+  courses: AppCourse[]
   events: CalendarEventView[]
 
   onImported: (message: string) => void
@@ -820,6 +822,24 @@ function CalendarScreen({
               placeholder="webcal://…instructure.com/feeds/…ics"
               type="text"
             />
+          </label>
+          <label className="my-3 grid gap-2 text-xs text-[var(--muted)]">
+            Course for events without a clear course code
+            <select
+              name="courseId"
+              className="rounded border border-[var(--line)] bg-[#0f1012] px-3 py-2 text-white"
+            >
+              <option value="">Leave unrecognized events unlinked</option>
+              {courses.map((course) => (
+                <option key={course.id} value={course.id}>
+                  {course.code} · {course.name}
+                </option>
+              ))}
+            </select>
+            <span>
+              Clear course codes are detected automatically. For ambiguous feeds, add the
+              course in Courses and select it here before importing.
+            </span>
           </label>
           <Button disabled={pending} tone="primary" type="submit">
             {pending ? 'Parsing schedule…' : 'Import calendar'}
@@ -1166,7 +1186,7 @@ function parseQuickTask(value: string) {
   }
 }
 
-function QuickAdd({
+export function QuickAdd({
   courses,
   onAdded,
 
@@ -1198,7 +1218,12 @@ function QuickAdd({
     startTransition(async () => {
       const result = await createTaskAction({
         ...parseQuickTask(value),
-        ...(courseId ? { courseId } : {}),
+        ...(courseId
+          ? {
+              courseId,
+              classLevel: courses.find((course) => course.id === courseId)!.level,
+            }
+          : {}),
       })
 
       setStatus(result.ok ? result.message : result.error)
@@ -1980,7 +2005,7 @@ export default function SignalApp({
             <ScoreScreen task={upcomingTasks[selected] ?? upcomingTasks[0]} />
           )}
           {screen === 'calendar' && (
-            <CalendarScreen events={events} onImported={refresh} />
+            <CalendarScreen courses={courses} events={events} onImported={refresh} />
           )}
           {screen === 'time' && (
             <TimeScreen events={events} onReplanned={refresh} tasks={tasks} />

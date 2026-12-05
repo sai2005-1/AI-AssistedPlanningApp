@@ -299,7 +299,18 @@ export async function importCalendarAction(formData: FormData): Promise<
       }
     }
 
-    const result = await importUserCalendar(appUser.id, events, calendar.source)
+    const courseIdValue = formData.get('courseId')
+    if (
+      courseIdValue &&
+      (typeof courseIdValue !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(courseIdValue))
+    )
+      return { ok: false, error: 'Choose a valid course.' }
+    const result = await importUserCalendar(
+      appUser.id,
+      events,
+      calendar.source,
+      typeof courseIdValue === 'string' ? courseIdValue : undefined,
+    )
     return {
       ok: true,
       data: {

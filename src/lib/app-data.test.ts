@@ -156,4 +156,72 @@ describe.skipIf(!emulatorAvailable)('Firestore app-data repository', () => {
     expect(await listUserEvents(otherId, new Date(0).toISOString())).toEqual([])
     expect(await listUserTasks(otherId)).toEqual([])
   })
+  it('detects imported courses and links both deadlines and quick tasks with repeat-safe identities', async () => {
+    const [ownerId, otherId] = testUserIds
+    const start = '2027-02-10T14:00:00.000Z'
+    const event = {
+      uid: 'assignment-course-fixture',
+      title: 'Lab due [ITSC 3155]',
+      description: '',
+      allDay: false,
+      completed: false,
+      kind: 'deadline' as const,
+      start,
+      end: '2027-02-10T15:00:00.000Z',
+    }
+    const results = await Promise.all([
+      importUserCalendar(ownerId, [event], 'ics-file'),
+      importUserCalendar(ownerId, [event], 'ics-file'),
+    ])
+    expect(results.reduce((sum, r) => sum + r.created, 0)).toBe(1)
+    const courses = await listUserCourses(ownerId)
+    expect(courses).toHaveLength(1)
+    expect(courses[0]).toMatchObject({ code: 'ITSC 3155', level: '3000' })
+    expect((await listUserEvents(ownerId, new Date(0).toISOString()))[0].courseId).toBe(
+      courses[0].id,
+    )
+    const importedTask = (await listUserTasks(ownerId))[0]
+    expect(importedTask).toMatchObject({ courseId: courses[0].id, classLevel: '3000' })
+    await setUserTaskCompleted(ownerId, importedTask.id, true)
+    await importUserCalendar(ownerId, [event], 'ics-file')
+    expect((await listUserTasks(ownerId))[0].status).toBe('done')
+    await createUserTask(ownerId, {
+      title: 'Quick course task',
+      courseId: courses[0].id,
+      classLevel: '1000',
+      assignmentType: 'project',
+      estimatedMinutes: 60,
+    })
+    expect(
+      (await listUserTasks(ownerId)).find((task) => task.title === 'Quick course task'),
+    ).toMatchObject({ courseId: courses[0].id, classLevel: '3000' })
+    expect(await listUserCourses(otherId)).toEqual([])
+  }, 30000)
+  it('lets an owner confirm ambiguous feed courses and rejects foreign confirmation', async () => {
+    const [ownerId, otherId] = testUserIds
+    const course = await createUserCourse(ownerId, {
+      code: 'MATH 1241',
+      name: 'Calculus',
+      color: 'green',
+      level: '1000',
+    })
+    const event = {
+      uid: 'ambiguous-assignment',
+      title: 'Homework due',
+      allDay: false,
+      completed: false,
+      kind: 'deadline' as const,
+      start: '2027-02-11T14:00:00.000Z',
+      end: '2027-02-11T15:00:00.000Z',
+    }
+    await expect(
+      importUserCalendar(otherId, [event], 'ics-file', course.id),
+    ).rejects.toThrow('Choose one of your courses')
+    expect(await listUserEvents(otherId, new Date(0).toISOString())).toEqual([])
+    await importUserCalendar(ownerId, [event], 'ics-file', course.id)
+    expect((await listUserTasks(ownerId))[0]).toMatchObject({
+      courseId: course.id,
+      classLevel: '1000',
+    })
+  })
 })

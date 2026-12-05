@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import type { WriteBatch } from 'firebase-admin/firestore'
 import { getTeamFirestore } from './firebase-admin'
 import { calculateScore, type ScoreInput } from './scoring'
+import { detectCalendarCourse, normalizedCourseCode } from './calendar-course'
 import { taskDataFromCalendarAssignment } from './calendar-task'
 import type { ParsedCalendarEvent } from './ics'
 import type { WorkflowPlan } from './workflow-planner'
@@ -238,6 +239,12 @@ export async function createUserTask(userId: string, input: AppTaskInput) {
     if (!course.exists || course.data()?.ownerId !== userId) {
       throw new Error('Choose one of your courses.')
     }
+    const level = course.data()!.level
+    if (!['1000', '2000', '3000', '4000', 'graduate', 'independent'].includes(level))
+      throw new Error(
+        'That course has an invalid level. Update the course before adding a task.',
+      )
+    input = { ...input, classLevel: level }
   }
   const reference = db.collection(TASKS).doc()
   const score = calculateScore(input)
@@ -335,25 +342,110 @@ async function syncAssignmentTasks(userId: string, events: AppCalendarEvent[]) {
       const task = taskDataFromCalendarAssignment(event)
       return { event, reference, taskData: task }
     })
-  await commitInBatches(writes, (batch, { event, reference, taskData }) => {
-    batch.set(reference, {
-      ...taskData,
-      ...calculateScore(taskData),
-      calendarEventId: event.id,
-      ownerId: userId,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+  let created = 0
+  for (const { event, reference, taskData } of writes) {
+    created += await db.runTransaction(async (transaction) => {
+      const existing = await transaction.get(reference)
+      if (existing.exists) return 0
+      let classLevel = taskData.classLevel
+      if (event.courseId) {
+        const course = await transaction.get(db.collection(COURSES).doc(event.courseId))
+        const level = course.data()?.level
+        if (
+          !course.exists ||
+          course.data()?.ownerId !== userId ||
+          !['1000', '2000', '3000', '4000', 'graduate', 'independent'].includes(level)
+        )
+          throw new Error('Choose a valid course before importing.')
+        classLevel = level
+      }
+      transaction.create(reference, {
+        ...taskData,
+        classLevel,
+        ...calculateScore({ ...taskData, classLevel }),
+        ...(event.courseId ? { courseId: event.courseId } : {}),
+        calendarEventId: event.id,
+        ownerId: userId,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      })
+      return 1
     })
-  })
-  return writes.length
+  }
+  return created
 }
 
 export async function importUserCalendar(
   userId: string,
   events: ParsedCalendarEvent[],
   source: 'ics-file' | 'ics-url',
+  fallbackCourseId?: string,
 ) {
   const db = getTeamFirestore()
+  let fallbackCourse: AppCourse | undefined
+  if (fallbackCourseId) {
+    const snapshot = await db.collection(COURSES).doc(fallbackCourseId).get()
+    const data = snapshot.data()
+    if (!snapshot.exists || data?.ownerId !== userId)
+      throw new Error('Choose one of your courses.')
+    fallbackCourse = {
+      id: snapshot.id,
+      code: data.code,
+      name: data.name,
+      color: data.color,
+      level: data.level,
+    }
+  }
+  const courses = await listUserCourses(userId)
+  const courseByCode = new Map(
+    courses.map((course) => [normalizedCourseCode(course.code), course]),
+  )
+  const courseForEvent = new Map<string, AppCourse>()
+  for (const event of events) {
+    const detected = detectCalendarCourse(event)
+    if (!detected) {
+      if (fallbackCourse)
+        courseForEvent.set(`${event.uid}:${event.start}`, fallbackCourse)
+      continue
+    }
+    let course = courseByCode.get(detected.code)
+    if (!course) {
+      const ref = db
+        .collection(COURSES)
+        .doc(`course_${deterministicId(userId, detected.code)}`)
+      course = await db.runTransaction(async (transaction) => {
+        const existing = await transaction.get(ref)
+        if (existing.exists) {
+          const data = existing.data()!
+          if (data.ownerId !== userId) throw new Error('Course not found.')
+          return {
+            id: ref.id,
+            code: data.code,
+            name: data.name,
+            color: data.color,
+            level: data.level,
+          } as AppCourse
+        }
+        const value: AppCourse = {
+          ...detected,
+          id: ref.id,
+          name: detected.code,
+          color: 'blue',
+        }
+        const { id: _id, ...document } = value
+        void _id
+        transaction.create(ref, {
+          ...document,
+          ownerId: userId,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        })
+        return value
+      })
+      courseByCode.set(detected.code, course)
+    }
+    courseForEvent.set(`${event.uid}:${event.start}`, course)
+  }
   const uniqueEvents = new Map(
     events.map((event) => [`${event.uid}:${event.start}`, event] as const),
   )
@@ -386,26 +478,35 @@ export async function importUserCalendar(
       .doc(`import_${deterministicId(userId, sourceKey)}`)
     return { event, reference, sourceKey }
   })
-  await commitInBatches(createdEvents, (batch, { event, reference, sourceKey }) => {
+  let created = 0
+  const imported = new Map(existingEvents)
+  for (const { event, reference, sourceKey } of createdEvents) {
+    const course = courseForEvent.get(sourceKey)
     const document: FirestoreCalendarEventDocument = {
       ...event,
+      ...(course ? { courseId: course.id } : {}),
       ownerId: userId,
       source,
       sourceKey,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }
-    batch.set(reference, document)
-  })
-
-  const imported = new Map(existingEvents)
-  for (const { event, reference, sourceKey } of createdEvents) {
-    imported.set(sourceKey, { ...event, id: reference.id, source })
+    const saved = await db.runTransaction(async (transaction) => {
+      const existing = await transaction.get(reference)
+      if (existing.exists) {
+        if (existing.data()?.ownerId !== userId) throw new Error('Event not found.')
+        return { created: 0, event: eventFromSnapshot(reference.id, existing.data()!) }
+      }
+      transaction.create(reference, document)
+      return { created: 1, event: eventFromSnapshot(reference.id, document) }
+    })
+    created += saved.created
+    imported.set(sourceKey, saved.event)
   }
   const tasksCreated = await syncAssignmentTasks(userId, [...imported.values()])
   return {
-    created: createdEvents.length,
-    duplicates: events.length - createdEvents.length,
+    created,
+    duplicates: events.length - created,
     tasksCreated,
   }
 }
