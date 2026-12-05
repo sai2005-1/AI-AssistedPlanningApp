@@ -2,8 +2,12 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, it, vi } from 'vitest'
-const mocks = vi.hoisted(() => ({ task: vi.fn() }))
-vi.mock('./actions', () => ({ createTaskAction: mocks.task }))
+const mocks = vi.hoisted(() => ({ task: vi.fn(), move: vi.fn(), undo: vi.fn() }))
+vi.mock('./actions', () => ({
+  createTaskAction: mocks.task,
+  rescheduleFocusAction: mocks.move,
+  undoFocusAction: mocks.undo,
+}))
 vi.mock('./auth-actions', () => ({ logoutAction: vi.fn() }))
 vi.mock('./team-deliverables', () => ({ default: () => null }))
 vi.mock('./advisor-actions', () => ({ advisorChatAction: vi.fn() }))
@@ -69,6 +73,61 @@ it('offers explicit course confirmation alongside calendar upload and URL import
     expect(host.textContent).toContain('ambiguous feeds')
     expect(host.querySelector('input[name=file]')).not.toBe(null)
     expect(host.querySelector('input[name=url]')).not.toBe(null)
+  } finally {
+    await act(async () => root.unmount())
+  }
+})
+
+it('shows a detected conflict and supports reschedule followed by undo', async () => {
+  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+  const host = document.createElement('div')
+  const root = createRoot(host)
+  const events = [
+    {
+      id: 'focus',
+      title: 'Study',
+      start: '2027-04-05T09:00:00Z',
+      end: '2027-04-05T11:00:00Z',
+      kind: 'study' as const,
+      allDay: false,
+      completed: false,
+    },
+    {
+      id: 'exam',
+      title: 'Exam',
+      start: '2027-04-05T10:00:00Z',
+      end: '2027-04-05T12:00:00Z',
+      kind: 'deadline' as const,
+      allDay: false,
+      completed: false,
+    },
+  ]
+  mocks.move.mockResolvedValue({
+    ok: true,
+    message: 'Moved focus',
+    data: { eventId: 'focus', token: 'synthetic-token' },
+  })
+  mocks.undo.mockResolvedValue({ ok: true, message: 'Restored focus' })
+  try {
+    await act(async () =>
+      root.render(
+        <CalendarScreen courses={courses} events={events} onImported={vi.fn()} />,
+      ),
+    )
+    expect(host.textContent).toContain('Calendar conflict')
+    await act(async () =>
+      [...host.querySelectorAll('button')]
+        .find((b) => b.textContent === 'Auto-reschedule')!
+        .click(),
+    )
+    expect(mocks.move).toHaveBeenCalledWith('focus')
+    await act(async () =>
+      [...host.querySelectorAll('button')]
+        .find((b) => b.textContent === 'Undo reschedule')!
+        .click(),
+    )
+    expect(mocks.undo).toHaveBeenCalledWith('focus', 'synthetic-token')
+    expect(host.textContent).toContain('Restored focus')
   } finally {
     await act(async () => root.unmount())
   }

@@ -55,6 +55,14 @@
         { "fieldPath": "ownerId", "order": "ASCENDING" },
         { "fieldPath": "code", "order": "ASCENDING" }
       ]
+    },
+    {
+      "collectionGroup": "calendarEvents",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "ownerId", "order": "ASCENDING" },
+        { "fieldPath": "end", "order": "ASCENDING" }
+      ]
     }
   ],
   "fieldOverrides": []

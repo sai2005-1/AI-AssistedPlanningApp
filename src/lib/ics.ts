@@ -1,3 +1,5 @@
+import { wallToDate } from './calendar-time'
+
 export type ParsedCalendarEvent = {
   allDay: boolean
   completed: boolean
@@ -5,6 +7,8 @@ export type ParsedCalendarEvent = {
   end: string
   kind: 'class' | 'lab' | 'office' | 'deadline' | 'study' | 'other'
   location?: string
+  microReviews?: string[]
+  timeZone?: string
   start: string
   title: string
   uid: string
@@ -30,46 +34,6 @@ const dayIndexes: Record<string, number> = {
 // Floating and DATE values use UTC as Signal's explicit import convention.
 // TZID values use IANA zones. Nonexistent DST wall times are rejected; repeated
 // wall times choose the first occurrence, as RFC 5545 specifies.
-function wallToDate(wall: Date, zone: string): Date | null {
-  try {
-    const formatter = new Intl.DateTimeFormat('en-US', {
-      timeZone: zone,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hourCycle: 'h23',
-    })
-    const wallAt = (instant: number) => {
-      const parts = Object.fromEntries(
-        formatter.formatToParts(instant).map((p) => [p.type, p.value]),
-      )
-      return Date.UTC(
-        +parts.year,
-        +parts.month - 1,
-        +parts.day,
-        +parts.hour,
-        +parts.minute,
-        +parts.second,
-      )
-    }
-    const target = wall.getTime()
-    const offsets = new Set(
-      [-36, 0, 36].map((hours) => {
-        const sample = target + hours * 3_600_000
-        return wallAt(sample) - sample
-      }),
-    )
-    const candidates = [...offsets]
-      .map((offset) => target - offset)
-      .filter((value) => wallAt(value) === target)
-    return candidates.length ? new Date(Math.min(...candidates)) : null
-  } catch {
-    return null
-  }
-}
 
 function parseDate(
   property?: RawProperty,
@@ -121,7 +85,7 @@ function inferKind(title: string): ParsedCalendarEvent['kind'] {
 
 function expandEvent(
   raw: RawEvent,
-  budget: { remaining: number },
+  budget: { remaining: number; truncated: boolean },
 ): ParsedCalendarEvent[] {
   const parsedStart = parseDate(raw.DTSTART)
   const summary = clean(raw.SUMMARY?.value)
@@ -147,6 +111,7 @@ function expandEvent(
   const uid = clean(raw.UID?.value) || `signal-${parsedStart.date.getTime()}-${summary}`
   const base = {
     allDay: parsedStart.allDay,
+    ...(raw.DTSTART.params.TZID ? { timeZone: parsedStart.zone } : {}),
     completed:
       raw.STATUS?.value.toUpperCase() === 'COMPLETED' ||
       raw['X-CANVAS-COMPLETED']?.value.toUpperCase() === 'TRUE',
@@ -209,6 +174,7 @@ function expandEvent(
   ) {
     throw new Error('Calendar recurrence COUNT or INTERVAL is invalid.')
   }
+  if (countValue > 100) budget.truncated = true
   const count = Math.min(countValue, 100)
   const until = rule.UNTIL
     ? parseDate({ params: raw.DTSTART.params, value: rule.UNTIL })?.date
@@ -262,13 +228,16 @@ export function parseCalendar(source: string): {
   const events: ParsedCalendarEvent[] = []
   let current: RawEvent | null = null
   let rawEvents = 0
+  let exclusionIndex = 0
+  let properties = 0
   const seen = new Set<string>()
-  const budget = { remaining: 20_000 }
+  const budget = { remaining: 20_000, truncated: false }
 
   for (const rawLine of lines) {
     const line = rawLine.trimEnd()
     if (line.toUpperCase() === 'BEGIN:VEVENT') {
       if (++rawEvents > 5000) return { events, truncated: true }
+      exclusionIndex = 0
       current = Object.create(null) as RawEvent
       continue
     }
@@ -296,14 +265,13 @@ export function parseCalendar(source: string): {
         return [name.toUpperCase(), parts.join('=').replace(/^"|"$/g, '')]
       }),
     )
-    const storedKey =
-      key === 'EXDATE'
-        ? `EXDATE${Object.keys(current).filter((key) => key.startsWith('EXDATE')).length}`
-        : key
+    if (++properties > 20_000)
+      throw new Error('Calendar property limit exceeded. Export a smaller calendar.')
+    const storedKey = key === 'EXDATE' ? `EXDATE${exclusionIndex++}` : key
     current[storedKey] = { params, value: line.slice(separator + 1) }
   }
 
-  return { events, truncated: false }
+  return { events, truncated: budget.truncated }
 }
 
 export function parseICS(source: string): ParsedCalendarEvent[] {

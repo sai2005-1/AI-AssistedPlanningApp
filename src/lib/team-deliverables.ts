@@ -212,6 +212,30 @@ async function assertParentChain(
   }
 }
 
+// Exact usernames can be found immediately after signup, before the teammate
+// has visited Team Deliverables and populated the optional prefix directory.
+// Return only the public collaboration fields, never the full auth profile.
+async function registeredUsername(
+  db: Firestore,
+  value: string,
+): Promise<DirectoryEntry | undefined> {
+  const username = normalized(value)
+  if (!/^[a-z0-9_-]{3,32}$/.test(username)) return undefined
+  const index = await db.collection('usernames').doc(username).get()
+  const profileId = index.data()?.profileId
+  if (typeof profileId !== 'string') return undefined
+  const profile = await db.collection('users').doc(profileId).get()
+  const data = profile.data()
+  if (
+    !profile.exists ||
+    typeof data?.name !== 'string' ||
+    typeof data.username !== 'string' ||
+    normalized(data.username) !== username
+  )
+    return undefined
+  return { id: profile.id, name: data.name, username: data.username }
+}
+
 export async function searchDirectory(
   user: AppUser,
   searchText: string,
@@ -269,6 +293,8 @@ export async function searchDirectory(
   ])
 
   const matches = new Map<string, DirectoryEntry>()
+  const exact = await registeredUsername(db, query)
+  if (exact && exact.id !== user.id) matches.set(exact.id, exact)
 
   for (const snapshot of [...byName.docs, ...byUsername.docs]) {
     const entry = directoryFromData(snapshot.id, snapshot.data())
@@ -519,14 +545,13 @@ export async function addProjectMember(
 
     .get()
 
-  if (matches.empty) {
-    throw new TeamDataError('No matching teammate is in the collaborator directory yet.')
-  }
-
   if (matches.size > 1)
     throw new TeamDataError('That username is ambiguous; contact an administrator.')
-
-  const teammate = directoryFromData(matches.docs[0].id, matches.docs[0].data())
+  const teammate = matches.empty
+    ? await registeredUsername(db, username)
+    : directoryFromData(matches.docs[0].id, matches.docs[0].data())
+  if (!teammate)
+    throw new TeamDataError('No matching teammate is registered with that username.')
 
   if (teammate.id === user.id)
     throw new TeamDataError('You are already the project owner.')

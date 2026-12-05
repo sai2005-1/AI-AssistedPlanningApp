@@ -94,8 +94,8 @@ async function send(text: string) {
     input.dispatchEvent(new Event('input', { bubbles: true }))
   })
   await act(async () =>
-    host
-      .querySelector('form')!
+    input
+      .closest('form')!
       .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })),
   )
 }

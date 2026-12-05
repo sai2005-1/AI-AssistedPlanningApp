@@ -7,6 +7,11 @@ import { calculateScore, type ScoreInput } from './scoring'
 import { detectCalendarCourse, normalizedCourseCode } from './calendar-course'
 import { taskDataFromCalendarAssignment } from './calendar-task'
 import type { ParsedCalendarEvent } from './ics'
+import {
+  endOfPlanningWeek,
+  rescheduleFocusBlock,
+  PlanningError,
+} from './focus-rescheduler'
 import type { WorkflowPlan } from './workflow-planner'
 import type {
   FirestoreCalendarEventDocument,
@@ -64,11 +69,19 @@ function eventFromSnapshot(
 ): AppCalendarEvent {
   return {
     allDay: Boolean(data.allDay),
+    ...(typeof data.timeZone === 'string' ? { timeZone: data.timeZone } : {}),
     completed: Boolean(data.completed),
     description: typeof data.description === 'string' ? data.description : undefined,
     end: String(data.end ?? ''),
     id,
     kind: data.kind ?? 'other',
+    ...(Array.isArray(data.microReviews)
+      ? {
+          microReviews: data.microReviews.filter(
+            (item: unknown): item is string => typeof item === 'string',
+          ),
+        }
+      : {}),
     location: typeof data.location === 'string' ? data.location : undefined,
     source: data.source,
     start: String(data.start ?? ''),
@@ -271,8 +284,73 @@ export async function createUserTask(userId: string, input: AppTaskInput) {
   return taskFromSnapshot(reference.id, taskData)
 }
 
-export async function createWorkflow(userId: string, plan: WorkflowPlan) {
+export async function createWorkflow(
+  userId: string,
+  plan: WorkflowPlan,
+  replaceExisting = false,
+) {
   const db = getTeamFirestore()
+  if (plan.key) {
+    if (plan.events.length + plan.tasks.length > 100)
+      throw new PlanningError('The plan is too large.')
+    const marker = db
+      .collection('planningWorkflows')
+      .doc(deterministicId(userId, plan.key))
+    return db.runTransaction(async (transaction) => {
+      const existing = await transaction.get(marker)
+      if (existing.exists && !replaceExisting)
+        throw new PlanningError(
+          'This exam already has a saved plan. Review the replacement option in the exam planner to regenerate it.',
+        )
+      const old = existing.data()
+      if (old && old.ownerId !== userId) throw new PlanningError('Plan not found.')
+      const oldRefs = [
+        ...(Array.isArray(old?.eventIds)
+          ? old.eventIds.map((id: string) => db.collection(EVENTS).doc(id))
+          : []),
+        ...(Array.isArray(old?.taskIds)
+          ? old.taskIds.map((id: string) => db.collection(TASKS).doc(id))
+          : []),
+      ]
+      if (oldRefs.length > 100) throw new PlanningError('Stored plan is too large.')
+      const snapshots = oldRefs.length ? await transaction.getAll(...oldRefs) : []
+      for (const snapshot of snapshots)
+        if (snapshot.exists && snapshot.data()?.ownerId !== userId)
+          throw new PlanningError('Plan not found.')
+      const now = new Date().toISOString()
+      const eventRefs = plan.events.map(() => db.collection(EVENTS).doc())
+      const taskRefs = plan.tasks.map(() => db.collection(TASKS).doc())
+      for (const ref of oldRefs) transaction.delete(ref)
+      for (const [index, event] of plan.events.entries())
+        transaction.create(eventRefs[index], {
+          ...event,
+          completed: false,
+          ownerId: userId,
+          source: 'manual',
+          sourceKey: `workflow:${eventRefs[index].id}`,
+          uid: `workflow-${eventRefs[index].id}`,
+          createdAt: now,
+          updatedAt: now,
+        })
+      for (const [index, task] of plan.tasks.entries())
+        transaction.create(taskRefs[index], {
+          ...task,
+          ...calculateScore(task),
+          ...(eventRefs[index] ? { calendarEventId: eventRefs[index].id } : {}),
+          ownerId: userId,
+          status: 'open',
+          createdAt: now,
+          updatedAt: now,
+        })
+      transaction.set(marker, {
+        ownerId: userId,
+        eventIds: eventRefs.map((ref) => ref.id),
+        taskIds: taskRefs.map((ref) => ref.id),
+        updatedAt: now,
+      })
+      return { eventsCreated: eventRefs.length, tasksCreated: taskRefs.length }
+    })
+  }
   const eventRefs = plan.events.map(() => db.collection(EVENTS).doc())
   const taskRefs = plan.tasks.map(() => db.collection(TASKS).doc())
   const now = new Date().toISOString()
@@ -573,35 +651,43 @@ export async function setUserEventCompleted(
 export async function replanUserTasks(
   userId: string,
   window: 'fortnight' | 'week' = 'fortnight',
+  now = new Date(),
 ) {
   const db = getTeamFirestore()
-  const now = new Date()
-  const horizon = new Date(now)
-  horizon.setDate(horizon.getDate() + (window === 'week' ? 7 : 14))
+  const horizon =
+    window === 'week' ? endOfPlanningWeek(now) : new Date(now.getTime() + 14 * 86_400_000)
   const [eventResult, taskResult] = await Promise.all([
     db
       .collection(EVENTS)
       .where('ownerId', '==', userId)
-      .where('start', '>=', now.toISOString())
-      .where('start', '<=', horizon.toISOString())
-      .orderBy('start', 'asc')
-      .limit(500)
+      .where('end', '>', now.toISOString())
+      .orderBy('end', 'asc')
+      .limit(501)
       .get(),
-    db.collection(TASKS).where('ownerId', '==', userId).limit(500).get(),
+    db.collection(TASKS).where('ownerId', '==', userId).limit(501).get(),
   ])
+  if (eventResult.size > 500 || taskResult.size > 500)
+    throw new Error('Too many records to safely replan. Use a smaller workload.')
   const events = eventResult.docs.map((snapshot) =>
     eventFromSnapshot(snapshot.id, snapshot.data()),
   )
+  const focusIds = new Set(
+    events.filter((event) => event.kind === 'study').map((event) => event.id),
+  )
   const tasks = taskResult.docs
     .map((snapshot) => taskFromSnapshot(snapshot.id, snapshot.data()))
-    .filter((task) => task.status !== 'done')
+    .filter(
+      (task) =>
+        task.status !== 'done' &&
+        !(task.calendarEventId && focusIds.has(task.calendarEventId)),
+    )
     .sort((left, right) => {
       if (!left.dueDate) return right.dueDate ? 1 : right.score - left.score
       if (!right.dueDate) return -1
       return left.dueDate.localeCompare(right.dueDate) || right.score - left.score
     })
   const busy = events
-    .filter((event) => event.kind !== 'deadline' && !event.completed)
+    .filter((event) => !(event.kind === 'study' && event.completed))
     .map((event) => [Date.parse(event.start), Date.parse(event.end)] as [number, number])
     .filter(
       ([start, end]) => Number.isFinite(start) && Number.isFinite(end) && end > start,
@@ -648,4 +734,97 @@ export async function replanUserTasks(
     })
   })
   return starts
+}
+
+export async function rescheduleUserFocus(
+  userId: string,
+  eventId: string,
+  now = new Date(),
+) {
+  const db = getTeamFirestore()
+  const ref = db.collection(EVENTS).doc(eventId)
+  const query = db
+    .collection(EVENTS)
+    .where('ownerId', '==', userId)
+    .where('end', '>', now.toISOString())
+    .orderBy('end', 'asc')
+    .limit(501)
+  return db.runTransaction(async (transaction) => {
+    const [snapshot, calendars, tasks] = await Promise.all([
+      transaction.get(ref),
+      transaction.get(query),
+      transaction.get(
+        db
+          .collection(TASKS)
+          .where('ownerId', '==', userId)
+          .where('calendarEventId', '==', eventId)
+          .limit(101),
+      ),
+    ])
+    if (!snapshot.exists || snapshot.data()?.ownerId !== userId)
+      throw new PlanningError('Study block not found.')
+    if (calendars.size > 500 || tasks.size > 100)
+      throw new PlanningError('Too many records to safely reschedule.')
+    const target = eventFromSnapshot(snapshot.id, snapshot.data()!)
+    const move = rescheduleFocusBlock(
+      target,
+      calendars.docs.map((doc) => eventFromSnapshot(doc.id, doc.data())),
+      now,
+    )
+    const token = crypto.randomUUID()
+    const undo = {
+      token,
+      previousStart: target.start,
+      previousEnd: target.end,
+      start: move.start,
+      end: move.end,
+    }
+    transaction.update(ref, { ...move, focusMove: undo, updatedAt: now.toISOString() })
+    for (const task of tasks.docs)
+      transaction.update(task.ref, {
+        plannedStart: move.start,
+        updatedAt: now.toISOString(),
+      })
+    return { eventId, token, previousStart: target.start, start: move.start }
+  })
+}
+
+export async function undoUserFocus(userId: string, eventId: string, token: string) {
+  const db = getTeamFirestore()
+  const ref = db.collection(EVENTS).doc(eventId)
+  await db.runTransaction(async (transaction) => {
+    const [snapshot, tasks] = await Promise.all([
+      transaction.get(ref),
+      transaction.get(
+        db
+          .collection(TASKS)
+          .where('ownerId', '==', userId)
+          .where('calendarEventId', '==', eventId)
+          .limit(101),
+      ),
+    ])
+    if (!snapshot.exists || snapshot.data()?.ownerId !== userId)
+      throw new PlanningError('Study block not found.')
+    const data = snapshot.data()!,
+      undo = data.focusMove
+    if (
+      !undo ||
+      undo.token !== token ||
+      data.start !== undo.start ||
+      data.end !== undo.end
+    )
+      throw new PlanningError('That reschedule can no longer be undone.')
+    if (tasks.size > 100) throw new PlanningError('Too many linked tasks.')
+    transaction.update(ref, {
+      start: undo.previousStart,
+      end: undo.previousEnd,
+      focusMove: null,
+      updatedAt: new Date().toISOString(),
+    })
+    for (const task of tasks.docs)
+      transaction.update(task.ref, {
+        plannedStart: undo.previousStart,
+        updatedAt: new Date().toISOString(),
+      })
+  })
 }

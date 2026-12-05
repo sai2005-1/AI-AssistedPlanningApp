@@ -20,6 +20,8 @@ import {
   createWorkflowAction,
   importCalendarAction,
   replanTasksAction,
+  rescheduleFocusAction,
+  undoFocusAction,
   setCalendarEventCompletedAction,
   setTaskCompletedAction,
   updateCourseAction,
@@ -35,6 +37,8 @@ import {
 } from '../../lib/advisor-chat'
 
 import TeamDeliverables from './team-deliverables'
+import ExamPlanner from './exam-planner'
+import { overlaps } from '@/lib/focus-rescheduler'
 
 import type { AssignmentType, ClassLevel } from '@/lib/scoring'
 
@@ -75,6 +79,7 @@ export type TaskView = {
 }
 
 export type CalendarEventView = {
+  microReviews?: string[]
   allDay: boolean
   completed: boolean
   end: string
@@ -750,6 +755,7 @@ export function CalendarScreen({
 }) {
   const [pending, startTransition] = useTransition()
 
+  const [undo, setUndo] = useState<{ eventId: string; token: string }>()
   const [completingId, setCompletingId] = useState<string>()
 
   const [status, setStatus] = useState(
@@ -772,6 +778,38 @@ export function CalendarScreen({
         setStatus(
           'The import connection was interrupted. Retry once; existing events will be skipped.',
         )
+      }
+    })
+  }
+
+  function moveFocus(id: string) {
+    startTransition(async () => {
+      try {
+        const result = await rescheduleFocusAction(id)
+        setStatus(result.ok ? result.message : result.error)
+        if (result.ok) {
+          setUndo(result.data)
+          onImported(result.message)
+        }
+      } catch {
+        setStatus(
+          'The reschedule could not be completed. Refresh and check your calendar.',
+        )
+      }
+    })
+  }
+  function undoFocus() {
+    if (!undo) return
+    startTransition(async () => {
+      try {
+        const result = await undoFocusAction(undo.eventId, undo.token)
+        setStatus(result.ok ? result.message : result.error)
+        if (result.ok) {
+          setUndo(undefined)
+          onImported(result.message)
+        }
+      } catch {
+        setStatus('Undo could not be completed. Refresh and check your calendar.')
       }
     })
   }
@@ -845,6 +883,16 @@ export function CalendarScreen({
             {pending ? 'Parsing schedule…' : 'Import calendar'}
           </Button>
         </form>
+        {undo && (
+          <button
+            type="button"
+            disabled={pending}
+            onClick={undoFocus}
+            className="mt-3 rounded border border-[var(--line)] px-3 py-2 text-sm"
+          >
+            Undo reschedule
+          </button>
+        )}
         <div className="import-status">
           <div>
             <i>SYS</i>
@@ -890,7 +938,41 @@ export function CalendarScreen({
                     </small>
                     <strong>{event.title}</strong>
                     {event.location && <span>{event.location}</span>}
+                    {event.microReviews?.length ? (
+                      <details className="mt-2 text-xs">
+                        <summary>Micro-review goals</summary>
+                        <ul className="list-inside list-disc">
+                          {event.microReviews.map((item) => (
+                            <li key={item}>
+                              <label>
+                                <input type="checkbox" className="mr-2" />
+                                {item}
+                              </label>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : null}
                   </div>
+                  {event.kind === 'study' &&
+                    events.some(
+                      (other) =>
+                        other.id !== event.id &&
+                        !(other.kind === 'study' && other.completed) &&
+                        overlaps(event, other),
+                    ) && (
+                      <div className="grid gap-1 text-xs text-[var(--red)]">
+                        <span>Calendar conflict · reschedule before noon</span>
+                        <button
+                          type="button"
+                          disabled={pending}
+                          onClick={() => moveFocus(event.id)}
+                          className="rounded border border-[var(--line)] px-2 py-1"
+                        >
+                          Auto-reschedule
+                        </button>
+                      </div>
+                    )}
                   {event.kind === 'deadline' ? (
                     <button
                       className="complete-toggle"
@@ -1553,6 +1635,7 @@ export function AdvisorScreen({
           history; it does not delete information already processed by Google. AI advice
           is not saved to your plan.
         </p>
+        <ExamPlanner onSaved={onChanged} />
         <div className="chat-log" aria-live="polite">
           {messages.map((message) => (
             <div className={`chat-bubble chat-bubble--${message.role}`} key={message.id}>

@@ -10,6 +10,14 @@ import {
   deleteApp as deleteAdminApp,
   initializeApp as initializeAdmin,
 } from 'firebase-admin/app'
+import {
+  connectFirestoreEmulator,
+  doc,
+  getDoc,
+  getFirestore as getClientFirestore,
+  setDoc,
+  terminate,
+} from 'firebase/firestore'
 import { getAuth as getAdminAuth } from 'firebase-admin/auth'
 
 const emulatorHost = process.env.FIREBASE_AUTH_EMULATOR_HOST
@@ -31,7 +39,7 @@ afterEach(async () => {
 })
 
 describe.skipIf(!emulatorAvailable)('Firebase Auth session migration', () => {
-  it('creates an account and verifies the ID token and server session cookie', async () => {
+  it('verifies account/token/session primitives and denies direct client reads and writes', async () => {
     clientApp = initializeApp(
       {
         apiKey: 'emulator-api-key',
@@ -65,5 +73,26 @@ describe.skipIf(!emulatorAvailable)('Firebase Auth session migration', () => {
 
     expect(decodedToken.uid).toBe(credential.user.uid)
     expect(decodedSession.uid).toBe(credential.user.uid)
+    // Exercise the loaded deny-all client rules as an authenticated app user.
+    const db = getClientFirestore(clientApp)
+    const [firestoreHost, firestorePort] = process.env.FIRESTORE_EMULATOR_HOST!.split(':')
+    connectFirestoreEmulator(db, firestoreHost, Number(firestorePort))
+    try {
+      for (const collection of [
+        'tasks',
+        'calendarEvents',
+        'teamProjects',
+        'advisorQuotas',
+        'planningWorkflows',
+      ]) {
+        const ref = doc(db, collection, `synthetic-${credential.user.uid}`)
+        await expect(getDoc(ref)).rejects.toMatchObject({ code: 'permission-denied' })
+        await expect(setDoc(ref, { ownerId: credential.user.uid })).rejects.toMatchObject(
+          { code: 'permission-denied' },
+        )
+      }
+    } finally {
+      await terminate(db)
+    }
   })
 })

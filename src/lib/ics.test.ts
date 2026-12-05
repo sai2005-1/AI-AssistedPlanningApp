@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseICS } from './ics'
+import { readFileSync } from 'node:fs'
+import { parseICS, parseCalendar } from './ics'
 
 // Synthetic calendars only. UTC DTSTART values keep ordinary fixtures independent
 // of the host clock/timezone; run with TZ=UTC for reproducible recurrence checks.
@@ -431,4 +432,31 @@ describe('timezone, DST and recurrence integrity', () => {
       'work limit',
     )
   })
+})
+
+it('reports series truncation and rejects excessive property work without partial saving', () => {
+  expect(parseCalendar(recurring('FREQ=DAILY;COUNT=101')).truncated).toBe(true)
+  expect(() =>
+    parseICS(
+      calendar(
+        event(
+          'SUMMARY:Meeting',
+          'DTSTART:20261207T150000Z',
+          ...Array.from({ length: 20001 }, () => 'EXDATE:20261208T150000Z'),
+        ),
+      ),
+    ),
+  ).toThrow('property limit')
+})
+it('imports the synthetic Canvas fixture with DST, exclusions and literal text intact', () => {
+  const text = readFileSync(
+    new URL('../../docs/sprint3/fixtures/canvas-synthetic.ics', import.meta.url),
+    'utf8',
+  )
+  const events = parseICS(text)
+  expect(events.map((e) => e.start)).toEqual([
+    '2027-03-13T14:00:00.000Z',
+    '2027-03-17T13:00:00.000Z',
+  ])
+  expect(events[0].description).toBe('Path C:\\notes\nSynthetic calendar only')
 })

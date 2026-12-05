@@ -47,6 +47,7 @@ export default async function HomePage() {
     id: String(event.id),
     kind: event.kind ?? 'other',
     location: event.location ?? undefined,
+    microReviews: event.microReviews,
     start: event.start,
     title: event.title,
   }))

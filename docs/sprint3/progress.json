@@ -23,7 +23,10 @@
     "scope_approved": false,
     "effort_unit": "estimated hours; provisional planning estimates, not actual time spent",
     "initial_remaining_hours": 68,
-    "burndown_path": "docs/sprint3/burndown.csv"
+    "burndown_path": "docs/sprint3/burndown.csv",
+    "unestimated_scope_additions": [
+      "User-authorized Issue #2 exam configuration/topic/mock-review and Issue #3 conflict/undo follow-ups; effort not estimated by team. Existing 68h burndown is estimated core scope only."
+    ]
   },
   "lanes": [
     {
@@ -685,7 +688,9 @@
         "src/app/(frontend)/team-deliverables.tsx",
         "src/app/(frontend)/team-actions.ts",
         "src/lib/team-deliverables.ts",
-        "docs/sprint3/team-acceptance.md (new)"
+        "docs/sprint3/team-acceptance.md (new)",
+        "src/lib/team-deliverables.ts",
+        "src/lib/team-deliverables.test.ts"
       ],
       "stage": 2,
       "implementation_status": "partial",
@@ -826,7 +831,9 @@
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19"
       ],
       "pull_requests": [],
-      "commits": [],
+      "commits": [
+        "88dd74a"
+      ],
       "last_updated_on": "2026-12-04",
       "branch": "sprint3/implementation-and-security",
       "blocker": "Authenticated browser/Figma and human review pending. Course-code inference is conservative; old unlinked records are preserved, not silently migrated."
@@ -1005,7 +1012,7 @@
         "R08",
         "R10"
       ],
-      "description": "Review remaining work and protect scope",
+      "description": "Review remaining work and implement explicitly authorized bounded Issue #2/#3 follow-ups",
       "acceptance_criteria": [
         "Review priorities at kickoff and integration checkpoints using risk, rubric coverage and capacity.",
         "Explicitly defer broader syllabus, exam-plan, rescheduler and modal rewrites unless core tasks finish and owners accept additional scope."
@@ -1019,12 +1026,22 @@
       "proposed_lane": "E",
       "files": [
         "docs/sprint3/backlog.md",
-        "docs/sprint3/progress.json"
+        "docs/sprint3/progress.json",
+        "src/lib/workflow-planner.ts",
+        "src/lib/app-data.ts",
+        "src/lib/focus-rescheduler.ts",
+        "src/app/(frontend)/exam-planner.tsx",
+        "src/app/(frontend)/signal-app.tsx",
+        "src/app/(frontend)/actions.ts",
+        "firestore.indexes.json"
       ],
       "stage": 2,
-      "implementation_status": "in_progress",
-      "verification_status": "not_run",
-      "evidence": [],
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/18-story-quality.txt",
+        "docs/sprint3/evidence/17-final-emulator.txt"
+      ],
       "github_issues": [
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
@@ -1034,7 +1051,21 @@
       "pull_requests": [],
       "commits": [],
       "last_updated_on": "2026-12-04",
-      "branch": "sprint3/implementation-and-security"
+      "branch": "sprint3/implementation-and-security",
+      "user_authorization": "Stage 2 user request explicitly prioritizes Issues #2 and #3. Local implementation follows core security, parser, authorization and course packages; no team capacity or extra estimate inferred.",
+      "blocker": "Browser/Figma acceptance, calendar grid/drag interaction and team review pending. Micro-review check state is temporary. Added effort remains unestimated.",
+      "user_story_followups": [
+        {
+          "issue": 2,
+          "status": "implemented_local_review_pending",
+          "behavior": "Configured topic/hour/timezone preview; ten study days plus final two mock reviews; explicit atomic replacement approval; persisted expandable goals."
+        },
+        {
+          "issue": 3,
+          "status": "partial",
+          "behavior": "Conflict alert/button, earliest complete current-week slot, block-zone noon gate, hard-event preservation, transactional undo and no-slot feedback. Drag interaction and browser demo pending."
+        }
+      ]
     },
     {
       "id": "S3-20",
@@ -1171,6 +1202,11 @@
       "date": "2026-12-04",
       "author": "Codex",
       "change": "S3-13 adds owner-scoped course detection/confirmation and Quick Add levels; concurrent import and UI tests pass. S3-21 preview/production gate blocked by unavailable browser/runtime/CLI; no production claim."
+    },
+    {
+      "date": "2026-12-04",
+      "author": "Codex",
+      "change": "Explicit Stage 2 scope extends S3-19 to bounded #2/#3 follow-ups, with unestimated added scope recorded separately from the 68h baseline. Adds configured exam preview/replacement and focus conflict/undo. S3-10 exact username lookup fixes new-account directory discovery without changing auth or exposing private profiles. Final verification pending source commit."
     }
   ]
 }

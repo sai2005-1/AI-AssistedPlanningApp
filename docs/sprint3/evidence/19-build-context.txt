@@ -1,0 +1,16 @@
+
+> figma-make-app@0.0.0 build <repo>
+> payload build
+
+Error: Environment ID could not be resolved. Set FIGMA_EID or initialize the project.
+    at buildFigmaConfig (file://<repo>/node_modules/.pnpm/@payloadcms+figma@1.0.0-beta.1_@payloadcms+plugin-cloud-storage@4.0.0-beta.3_@types+rea_4260985c1afcec85a4e60d8f90b25bca/node_modules/@payloadcms/figma/dist/plugin/build-config.js?tsx-namespace=08ec78b8-aa2f-4671-acc8-63d6f682a864:368:15)
+    at <anonymous> (<repo>/src/payload.config.ts:11:16)
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async <anonymous> (<repo>/node_modules/.pnpm/payload@4.0.0-beta.3_graphql@16.14.2_typescript@5.9.3/node_modules/payload/dist/cli/runtime/createRuntime.js:17:36)
+    at async loadCLICommands (<repo>/node_modules/.pnpm/payload@4.0.0-beta.3_graphql@16.14.2_typescript@5.9.3/node_modules/payload/src/cli/program/loadCommands.ts:18:18)
+    at async createCLI (<repo>/node_modules/.pnpm/payload@4.0.0-beta.3_graphql@16.14.2_typescript@5.9.3/node_modules/payload/src/cli/index.ts:98:20)
+    at async runCLI (<repo>/node_modules/.pnpm/payload@4.0.0-beta.3_graphql@16.14.2_typescript@5.9.3/node_modules/payload/src/cli/index.ts:40:15)
+    at async withCLIOutputMode (<repo>/node_modules/.pnpm/payload@4.0.0-beta.3_graphql@16.14.2_typescript@5.9.3/node_modules/payload/src/cli/runtime/output.ts:81:12)
+ ELIFECYCLE  Command failed with exit code 1.

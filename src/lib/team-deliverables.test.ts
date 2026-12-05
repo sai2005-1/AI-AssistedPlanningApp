@@ -4,6 +4,7 @@ import type { AppUser } from './app-auth'
 import { getTeamFirestore } from './firebase-admin'
 import {
   addProjectMember,
+  searchDirectory,
   createProjectDeliverable,
   createTeamProject,
   loadTeamProjectBoard,
@@ -13,6 +14,7 @@ import {
   updateTeamProject,
 } from './team-deliverables'
 const users: AppUser[] = []
+const canonicalUsers: AppUser[] = []
 const projects: string[] = []
 function user(): AppUser {
   const id = crypto.randomUUID()
@@ -36,6 +38,10 @@ afterEach(async () => {
     await db.recursiveDelete(
       db.collection('teamUserDirectory').doc(encodeURIComponent(u.id)),
     )
+  for (const u of canonicalUsers.splice(0)) {
+    await db.collection('users').doc(u.id).delete()
+    await db.collection('usernames').doc(u.username).delete()
+  }
 })
 const projectInput = {
   title: 'Synthetic proposal',
@@ -161,6 +167,34 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)(
       expect(board.deliverables).toHaveLength(1)
       expect(board.project.finalDeadline).toBe(projectInput.finalDeadline)
       expect(board.deliverables[0].dueAt).toBe(dueAt)
+    }, 30000)
+    it('finds and adds an exact registered username before their first team workspace visit', async () => {
+      const owner = user(),
+        newcomer = { ...user(), username: `new_${crypto.randomUUID().slice(0, 12)}` }
+      canonicalUsers.push(newcomer)
+      const db = getTeamFirestore()
+      await db
+        .collection('users')
+        .doc(newcomer.id)
+        .set({ ...newcomer, authUid: newcomer.id })
+      await db
+        .collection('usernames')
+        .doc(newcomer.username)
+        .set({ profileId: newcomer.id })
+      expect(
+        (await db.collection('teamUserDirectory').doc(newcomer.id).get()).exists,
+      ).toBe(false)
+      const results = await searchDirectory(owner, newcomer.username)
+      expect(results).toEqual([
+        { id: newcomer.id, name: newcomer.name, username: newcomer.username },
+      ])
+      expect(JSON.stringify(results)).not.toContain(newcomer.email)
+      const project = await createTeamProject(owner, projectInput)
+      projects.push(project.id)
+      await addProjectMember(owner, project.id, newcomer.username)
+      expect((await loadTeamProjectBoard(newcomer.id, project.id)).members).toHaveLength(
+        2,
+      )
     }, 30000)
   },
 )

@@ -102,6 +102,7 @@ async function readURL(initial: URL) {
           url,
           {
             agent: false,
+            family: selected.family,
             signal,
             headers: {
               Accept: 'text/calendar,text/plain;q=0.9',

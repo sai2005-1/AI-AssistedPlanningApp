@@ -91,6 +91,7 @@ describe('calendar network policy (no real network)', () => {
     expect(callback).toHaveBeenCalledWith(null, '93.184.216.34', 4)
     expect(url.hostname).toBe('school.instructure.com')
     expect(options.agent).toBe(false)
+    expect(options.family).toBe(4)
     expect(options.rejectUnauthorized).not.toBe(false)
     expect(mocks.lookup).toHaveBeenCalledTimes(1)
   })

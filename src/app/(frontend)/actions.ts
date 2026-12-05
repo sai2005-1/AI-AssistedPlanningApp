@@ -1,6 +1,7 @@
 'use server'
 
 import { readCalendarSource } from '@/lib/calendar-source'
+import { PlanningError } from '@/lib/focus-rescheduler'
 import { parseCalendar } from '@/lib/ics'
 import type { AssignmentType, ClassLevel } from '@/lib/scoring'
 import { requireAppUser } from '@/lib/app-auth'
@@ -11,6 +12,8 @@ import {
   deleteUserCourse,
   importUserCalendar,
   replanUserTasks,
+  rescheduleUserFocus,
+  undoUserFocus,
   setUserEventCompleted,
   setUserTaskCompleted,
   updateUserCourse,
@@ -208,6 +211,7 @@ export async function deleteCourseAction(
 export async function createWorkflowAction(input: {
   prompt: string
   workflow: 'exam' | 'syllabus' | 'team'
+  replaceExisting?: boolean
 }): Promise<ActionResult<{ eventsCreated: number; tasksCreated: number }>> {
   const appUser = await requireAppUser()
   if (!appUser) return { ok: false, error: 'Sign in to build a plan.' }
@@ -226,7 +230,17 @@ export async function createWorkflowAction(input: {
       syllabus: buildSyllabusPlan,
       team: buildTeamPlan,
     }
-  const plan = builders[input.workflow](prompt)
+  if (input.replaceExisting !== undefined && typeof input.replaceExisting !== 'boolean')
+    return { ok: false, error: 'Invalid replacement approval.' }
+  let plan: WorkflowPlan
+  try {
+    plan = builders[input.workflow](prompt)
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : 'The plan could not be generated.',
+    }
+  }
   if (!plan.tasks.length) {
     return {
       ok: false,
@@ -235,14 +249,24 @@ export async function createWorkflowAction(input: {
   }
 
   try {
-    const result = await createWorkflow(appUser.id, plan)
+    const result = await createWorkflow(
+      appUser.id,
+      plan,
+      input.workflow === 'exam' && input.replaceExisting === true,
+    )
     return {
       ok: true,
       data: result,
       message: `Created ${result.tasksCreated} ${plan.label} and ${result.eventsCreated} calendar block${result.eventsCreated === 1 ? '' : 's'}.`,
     }
-  } catch {
-    return { ok: false, error: 'Signal could not save the generated plan.' }
+  } catch (error) {
+    return {
+      ok: false,
+      error:
+        error instanceof PlanningError
+          ? error.message
+          : 'Signal could not save the generated plan.',
+    }
   }
 }
 
@@ -288,7 +312,7 @@ export async function importCalendarAction(formData: FormData): Promise<
       return {
         ok: false,
         error:
-          'Calendar exceeds the 1,000 occurrence or 5,000 source-event limit. Export a smaller date range and try again.',
+          'Calendar exceeds the 100-per-series, 1,000 total occurrence, or 5,000 source-event limit. Export a smaller date range and try again.',
       }
     if (!events.length) {
       return {
@@ -369,5 +393,57 @@ export async function replanTasksAction(
     }
   } catch {
     return { ok: false, error: 'Signal could not replan the workload right now.' }
+  }
+}
+
+export async function rescheduleFocusAction(
+  id: string,
+): Promise<
+  ActionResult<{ eventId: string; token: string; previousStart: string; start: string }>
+> {
+  try {
+    const user = await requireAppUser()
+    if (!user) return { ok: false, error: 'Sign in to reschedule.' }
+    if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(id))
+      return { ok: false, error: 'Invalid study block.' }
+    const data = await rescheduleUserFocus(user.id, id)
+    return {
+      ok: true,
+      data,
+      message: `Moved focus block from ${data.previousStart} to ${data.start}. Undo is available.`,
+    }
+  } catch (error) {
+    return {
+      ok: false,
+      error:
+        error instanceof PlanningError
+          ? error.message
+          : 'Rescheduling failed. Try again.',
+    }
+  }
+}
+export async function undoFocusAction(id: string, token: string): Promise<ActionResult> {
+  try {
+    const user = await requireAppUser()
+    if (!user) return { ok: false, error: 'Sign in to undo.' }
+    if (
+      typeof id !== 'string' ||
+      typeof token !== 'string' ||
+      !/^[A-Za-z0-9_-]{1,128}$/.test(id) ||
+      !/^[A-Za-z0-9-]{36}$/.test(token)
+    )
+      return { ok: false, error: 'Invalid undo request.' }
+    await undoUserFocus(user.id, id, token)
+    return {
+      ok: true,
+      data: undefined,
+      message:
+        'Original focus time restored. Check the original conflict before proceeding.',
+    }
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof PlanningError ? error.message : 'Undo failed. Try again.',
+    }
   }
 }

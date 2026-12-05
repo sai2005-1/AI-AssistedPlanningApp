@@ -2,9 +2,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
 
+import { buildExamPlan } from './workflow-planner'
 import { getTeamFirestore } from './firebase-admin'
 import {
   importUserCalendar,
+  createWorkflow,
+  rescheduleUserFocus,
+  replanUserTasks,
+  undoUserFocus,
   createUserCourse,
   createUserTask,
   deleteUserCourse,
@@ -34,6 +39,7 @@ describe.skipIf(!emulatorAvailable)('Firestore app-data repository', () => {
         clearOwnedRecords('tasks', userId),
         clearOwnedRecords('calendarEvents', userId),
         clearOwnedRecords('courses', userId),
+        clearOwnedRecords('planningWorkflows', userId),
       ]),
     )
   })
@@ -224,4 +230,116 @@ describe.skipIf(!emulatorAvailable)('Firestore app-data repository', () => {
       classLevel: '1000',
     })
   })
+  it('persists topic reviews, rejects duplicate exam generation, and replaces only after explicit approval', async () => {
+    const [ownerId, otherId] = testUserIds
+    const plan = buildExamPlan(
+      'Exam: Systems midterm\nDate: 2027-04-20\nTopics: Threads, Memory',
+      new Date('2027-04-01T00:00:00Z'),
+    )
+    expect(await createWorkflow(ownerId, plan)).toEqual({
+      eventsCreated: 12,
+      tasksCreated: 12,
+    })
+    await expect(createWorkflow(ownerId, plan)).rejects.toThrow(
+      'already has a saved plan',
+    )
+    expect(
+      (await listUserEvents(ownerId, new Date(0).toISOString()))[0].microReviews,
+    ).toContain('Active recall: Threads')
+    expect(await listUserTasks(otherId)).toHaveLength(0)
+    expect(await createWorkflow(ownerId, plan, true)).toEqual({
+      eventsCreated: 12,
+      tasksCreated: 12,
+    })
+    expect(await listUserTasks(ownerId)).toHaveLength(12)
+    expect(await listUserEvents(ownerId, new Date(0).toISOString())).toHaveLength(12)
+  }, 30000)
+  it('reschedules only owned study blocks and supports a single-use undo without moving hard events', async () => {
+    const [ownerId, otherId] = testUserIds
+    const events = [
+      {
+        uid: 'focus',
+        title: 'Study',
+        kind: 'study' as const,
+        start: '2027-04-05T09:00:00.000Z',
+        end: '2027-04-05T11:00:00.000Z',
+        allDay: false,
+        completed: false,
+      },
+      {
+        uid: 'fixed',
+        title: 'Exam',
+        kind: 'deadline' as const,
+        start: '2027-04-05T10:00:00.000Z',
+        end: '2027-04-05T12:00:00.000Z',
+        allDay: false,
+        completed: false,
+      },
+    ]
+    await importUserCalendar(ownerId, events, 'ics-file')
+    const records = await listUserEvents(ownerId, new Date(0).toISOString())
+    const focus = records.find((event) => event.uid === 'focus')!,
+      hard = records.find((event) => event.uid === 'fixed')!
+    const now = new Date('2027-04-05T08:00:00Z')
+    await expect(rescheduleUserFocus(otherId, focus.id, now)).rejects.toThrow('not found')
+    await expect(rescheduleUserFocus(ownerId, hard.id, now)).rejects.toThrow(
+      'Only an unfinished study',
+    )
+    const result = await rescheduleUserFocus(ownerId, focus.id, now)
+    expect(result.start).toBe('2027-04-05T12:00:00.000Z')
+    await expect(undoUserFocus(otherId, focus.id, result.token)).rejects.toThrow(
+      'not found',
+    )
+    await undoUserFocus(ownerId, focus.id, result.token)
+    await expect(undoUserFocus(ownerId, focus.id, result.token)).rejects.toThrow(
+      'no longer',
+    )
+    const reloaded = await listUserEvents(ownerId, new Date(0).toISOString())
+    expect(reloaded.find((event) => event.id === focus.id)?.start).toBe(focus.start)
+    expect(reloaded.find((event) => event.id === hard.id)).toEqual(hard)
+  }, 30000)
+  it('keeps general replanning clear of ongoing events and hard deadlines', async () => {
+    const [ownerId] = testUserIds
+    const task = await createUserTask(ownerId, {
+      title: 'Afternoon work',
+      assignmentType: 'project',
+      classLevel: '3000',
+      estimatedMinutes: 60,
+      dueDate: '2027-04-05T17:00:00.000Z',
+    })
+    await importUserCalendar(
+      ownerId,
+      [
+        {
+          uid: 'ongoing',
+          title: 'Class',
+          kind: 'class',
+          start: '2027-04-05T08:00:00.000Z',
+          end: '2027-04-05T10:00:00.000Z',
+          allDay: false,
+          completed: false,
+        },
+        {
+          uid: 'exam-fixed',
+          title: 'Exam',
+          kind: 'deadline',
+          start: '2027-04-05T10:00:00.000Z',
+          end: '2027-04-05T12:00:00.000Z',
+          allDay: false,
+          completed: false,
+        },
+      ],
+      'ics-file',
+    )
+    const before = await listUserEvents(ownerId, new Date(0).toISOString())
+    const starts = await replanUserTasks(
+      ownerId,
+      'week',
+      new Date('2027-04-05T09:00:00Z'),
+    )
+    expect(starts.find((start) => start.id === task.id)?.plannedStart).toBe(
+      '2027-04-05T12:00:00.000Z',
+    )
+    expect(await listUserEvents(ownerId, new Date(0).toISOString())).toEqual(before)
+  }, 30000)
 })
