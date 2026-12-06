@@ -1,5 +1,33 @@
 # Sprint 3 backlog and Stage 2 sequence
 
+## Stage 3 current close checkpoint
+
+Ten confirmed review defects were corrected locally at `97c4968`; final checks:
+368 ordinary passes / zero expected failures / 19 emulator passes. Read the
+[review](stage3-review.md), [acceptance matrix](acceptance-matrix.md) and
+[completion report](stage3-report.md). No original story is auto-closed from source
+presence, and no task is marked verified without the required human evidence.
+
+| Priority / area | Remaining action | Human owner/status |
+| --- | --- | --- |
+| P1 delivery, S3-21 | Restore approved Make/browser context; build/runtime/authenticated flows, retained-data restart and required route evidence | Unassigned; blocked; no deployment authorized |
+| P1 review, S3-14/17 | Human review of transaction, destination, parser and approval corrections; decide residual risks | Unassigned; local evidence exists |
+| P1 operators, S3-05/09/11/12 | Confirm egress/TLS/IAM/rules/index and provider quota/retention/TTL policy | Unassigned; deployment-dependent assumptions retained |
+| P1 team, S3-04/15/18/20 | Five confirmed contributions/reviews, real reflection, actual board/Issue and submission evidence | Unassigned; no fabricated activity |
+| P2 original import story #1/#5 | Editable syllabus review table, row correction/deletion, incomplete-date warnings and date interpretation acceptance | Outstanding; closed Issue history is not proof |
+| P2 #2/#3/#4/#19 | Modal/grid/drag/toast/Figma/browser acceptance; exam kickoff/exact-48h interpretation; legacy linkage and discovery limits | Partial; use matrix rather than broad completion claims |
+| P2 recordings, S3-20 | Rehearse and record separate 5–10 and 7–10 minute videos with five confirmed members | Guide prepared; zero recordings/manual demonstrations |
+| P2 estimates, S3-16 | Confirm dates/capacity and estimate extra scope; record later observations only | Two actual CSV observations; 68h core remaining; zero human-verified hours |
+
+The [recording guide](demonstration-guide.md) and local-only fixture generator do
+not establish that blocked product flows work in a browser. Proposed A–E slots
+are not teammate assignments. The flat [chart](burndown-stage3.svg) is derived
+from actual dates; additional work remains unestimated. Stage 3 has ended locally;
+no Stage 4, push, main merge, publishing or deployment is initiated. Earlier
+planning/Stage 2 snapshots below remain historical.
+
+
+
 ## Stage 2 close checkpoint
 
 The explicitly authorized local work is committed through `91c79fb`. See the

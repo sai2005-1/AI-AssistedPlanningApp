@@ -1,5 +1,31 @@
 # Signal Sprint 3 security analysis
 
+## Current Stage 3 verification and McCumber coverage
+
+[Critical review](stage3-review.md) independently challenges Stage 2 assertions
+with retained failing-before/passing-after cases; the same AI assisted both stages,
+so human independent review remains required. [Final results](evidence/stage3/final-results.json)
+at `97c4968` show 368 ordinary passes, zero expected failures and 19 emulator passes.
+No production attack, real student-data test or paid provider call occurred.
+
+| Concern | Current verified local controls | Residual / required human decision |
+| --- | --- | --- |
+| S01 destinations | Classification, redirects, numeric/mapped/IPv6 cases, vetted address-family/lookup callback and deadline propagation | Mock transport is not deployed routing/TLS/egress certification; HTTP remains supported |
+| S02 integrity | Five original parser regressions; explicit unsupported-override rejection; strict task/team civil dates; complete supported topic coverage | Bounded parser subset; custom VTIMEZONE/overrides unsupported; original syllabus review/date-interpretation acceptance incomplete |
+| S03 quota | Concurrent independent Firestore clients; exact admission budget, expiry/account separation, corrupt active state rejection and action fail-closed behavior | Not a project spending/account-creation cap or full multi-server HTTP test; provider/IAM/TTL policy unknown |
+| S04 disclosure | Specific sensitive-data notice, allowlisted Gemini context, clear-history separation and fresh explicit mutation/replacement approval | Voluntary sensitive text and provider tier/retention remain unresolved |
+| S05 authorization | Owner/team role matrix, signed-in and anonymous deny-all rules, course/task transaction integrity and completion-race correction | No bypass demonstrated; browser/cloud sessions, deployed rules/IAM and human review remain gates |
+| S06 resource bounds | Actual stream bytes/total deadline; property/recurrence/exclusion budgets; bounded UID, output and repository queries | OS resolver cannot itself be cancelled; maximum-size import latency and deployment resource caps unproven |
+
+The [McCumber goals/state/control-strategy tables](stage3-review.md#mccumbers-cube-implemented-control-coverage)
+map confidentiality, integrity and availability across storage/transmission/
+processing and technology/practices/education. Evidence types and assumptions are
+explicit; no team risk acceptance or instructor approval is invented. The
+following Stage 2/Stage 1 sections are preserved historical snapshots, not current
+claims that mitigations are unimplemented. Verify production delivery stays pending.
+
+
+
 ## Stage 2 disposition (local evidence, review pending)
 
 The source findings below are the preserved Stage 1 analysis. Current mitigation

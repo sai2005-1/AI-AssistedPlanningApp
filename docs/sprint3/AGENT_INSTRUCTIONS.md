@@ -14,6 +14,14 @@ Do not claim another student's identity or contribution. Do not spawn agents
 unless explicitly authorized. The five lanes are a proposal, not assignments.
 Respect existing Issue #25's assignee if that stretch work is selected.
 
+Stage 3 was explicitly requested and is now closed locally on
+`sprint3/integration-and-verification`. Read `stage3-report.md`,
+`stage3-review.md`, `acceptance-matrix.md` and `demonstration-guide.md` for the
+latest source/evidence and incomplete acceptance. Existing S3-14/17/20 coordinate
+review/reporting; S3-21 keeps delivery pending. Preserve before-fix logs and never
+count automated boundary checks as a human/browser demonstration. No Stage 4,
+remote push/main merge or deployment is authorized by that Stage 3 task.
+
 Choose the highest priority task whose dependencies have reviewable acceptance
 evidence. S3-04 confirms scope, dates, five owners and Issue/board links first.
 S3-05, S3-07, S3-09 and S3-11 can then proceed in separate lanes. Split

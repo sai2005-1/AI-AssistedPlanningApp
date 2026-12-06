@@ -1,0 +1,70 @@
+{
+  "tested_source_commit": "97c49687b8542b0fbf2fecb38a1a1dd97416caec",
+  "results": [
+    {
+      "command": "pnpm test",
+      "started_at_utc": "2026-12-06T01:19:58.336859+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage3/19-final-checks.txt"
+    },
+    {
+      "command": "pnpm lint",
+      "started_at_utc": "2026-12-06T01:20:02.356767+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage3/19-final-checks.txt"
+    },
+    {
+      "command": "pnpm format:check",
+      "started_at_utc": "2026-12-06T01:20:06.141427+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage3/19-final-checks.txt"
+    },
+    {
+      "command": "pnpm test:isolation",
+      "started_at_utc": "2026-12-06T01:20:06.736371+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage3/19-final-checks.txt"
+    },
+    {
+      "command": "pnpm exec tsc --noEmit --incremental false",
+      "started_at_utc": "2026-12-06T01:20:08.083991+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage3/19-final-checks.txt"
+    },
+    {
+      "command": "git diff --check",
+      "started_at_utc": "2026-12-06T01:20:17.405248+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage3/19-final-checks.txt"
+    },
+    {
+      "command": "node scripts/validate-sprint3-progress.mjs",
+      "started_at_utc": "2026-12-06T01:20:17.554883+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage3/19-final-checks.txt"
+    },
+    {
+      "command": "pnpm build",
+      "started_at_utc": "2026-12-06T01:20:17.682275+00:00",
+      "exit": 1,
+      "output": "docs/sprint3/evidence/stage3/19-final-checks.txt"
+    },
+    {
+      "command": "CI=1 FIREBASE_PROJECT_ID=demo-signal pnpm test:firebase",
+      "started_at_utc": "2026-12-06T01:20:08Z",
+      "exit": 0,
+      "passed": 19,
+      "output": "docs/sprint3/evidence/stage3/20-final-firebase.txt"
+    }
+  ],
+  "normal_suite": {
+    "passed": 368,
+    "expected_failures": 0,
+    "skipped_emulator_only": 19,
+    "total": 387,
+    "files_passed": 18,
+    "files_skipped": 4
+  },
+  "manual_demonstrations": 0,
+  "production_verification": "blocked; build fails before compilation on missing platform environment; no browser/preview/CLI"
+}

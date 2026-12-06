@@ -1,6 +1,22 @@
-# Signal Sprint 3 — Stage 1 foundation
+# Signal Sprint 3 — evidence index
 
-**Current checkpoint:** Stage 2 was explicitly authorized and local implementation
+**Current checkpoint: Stage 3 closed locally.** Tested corrections at `97c4968`:
+368 ordinary tests, zero expected failures, 19 emulator passes, and all requested
+quality gates passing. Build/Make/browser and human/manual acceptance remain
+pending. No push, main merge, deployment or Stage 4 occurred.
+
+- [Stage 3 completion report](stage3-report.md)
+- [Critical findings and McCumber review](stage3-review.md)
+- [Criterion-level acceptance matrix](acceptance-matrix.md)
+- [Five-person guide for the two required recordings](demonstration-guide.md)
+- [Final verification results](evidence/stage3/final-results.json)
+- [Observed burndown chart](burndown-stage3.svg)
+
+The Stage 1/2 checkpoints below are historical records; use the current tracker
+and Stage 3 report for present acceptance limits. No task is human-verified and
+no rubric grade is awarded by this evidence.
+
+**Stage 2 checkpoint (historical):** Stage 2 was explicitly authorized and local implementation
 is complete at `91c79fb`, pending human review and production delivery. Read the
 [Stage 2 report](stage2-report.md) and current tracker for status. Final results:
 324 ordinary passes, zero expected failures, and 13 emulator cases passing
