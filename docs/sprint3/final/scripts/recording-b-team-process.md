@@ -93,18 +93,19 @@ Do not invent a personal debugging story or state that Tyler implemented the fix
 build failure and manual checklist. **Evidence:** [Stage 4 outputs](../../evidence/stage4/01-final-checks.txt),
 [emulator results](../../evidence/stage4/02-final-firebase.txt).
 
-**Actions:** 5:00–5:30 compare 220+5 expected / 324 / 368 ordinary progression;
+**Actions:** 5:00–5:30 compare 220+5 expected / 324 / 368 / 376 ordinary progression;
 5:30–5:55 explain current 19 separate emulator passes and quality gates;
 5:55–6:25 show matrix examples and blocked Make build; 6:25–6:45 ask Sai for one
 operator gate, then hand to Cos. Sai answers briefly: actual egress/IAM/provider policy.
 
 **Suggested narration:**
 “The baseline had 220 ordinary passes and five expected failures. After fixes we
-have 368 ordinary passes and nineteen separate emulator passes, with no expected
+have 376 ordinary passes and twenty-three separate emulator passes, with no expected
 failures. Current normal-run skips are those emulator tests, not discarded defects.
 Lint, formatting, isolation, TypeScript and tracker checks pass. But the matrix
 still distinguishes automated criteria from implemented-but-unverified, partial
-and blocked criteria. No current manual demonstration has been recorded in this
+and blocked criteria. All three subsequent source-review findings also reproduced and were corrected: stale
+allocations, imported-title flexibility and RDATE. No manual demonstration has been recorded in this
 package. The build stops before compilation because Make context is unavailable;
 we did not invent an environment ID or weaken controls. Product rehearsal and
 production verification remain gates. Sai, name one operator check that tests

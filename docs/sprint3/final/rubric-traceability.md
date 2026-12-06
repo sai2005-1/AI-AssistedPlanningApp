@@ -35,7 +35,7 @@ The full course instructions/AI policy must still be checked by the team.
 | ID | Criterion | Possible points | Supporting evidence | Outstanding requirements |
 | --- | --- | ---: | --- | --- |
 | R11 | Implementation progress and evidence | 8 | [Final report](report.md), [verification](verification.md), [submission index](README.md) | Actual recordings, manual results and accessible authorized remote/portal evidence still required. |
-| R12 | Technical challenges and engineering decisions | 7 | [Report rationale](report.md#technical-challenges-and-engineering-decisions), [ten review findings](../stage3-review.md) | Human review and actual team discussion; same AI assisted implementation/review. |
+| R12 | Technical challenges and engineering decisions | 7 | [Report rationale](report.md#technical-challenges-and-engineering-decisions), [ten Stage 3 findings](../stage3-review.md), [three reproduced external-review defects](../external-review-report.md) | Human review and actual team discussion; same AI assisted implementation/review. |
 | R13 | Sprint reflection and next steps | 5 | [Engineering observations](report.md#reflection-next-steps-and-ai-attribution), [process script](scripts/recording-b-team-process.md), [personal checklist](julian-checklist.md) | Each member must supply genuine reflection; no invented retrospective, full AI policy/submission instructions absent. |
 
 Both required videos remain unrecorded: [Product, 8:30 plan](scripts/recording-a-product.md)

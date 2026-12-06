@@ -1,9 +1,9 @@
 # Signal — Sprint 3 final report
 
 Prepared December 5, 2026. Local delivery branch: `sprint3/final-delivery`.
-This report consolidates Stages 1–4 against baseline `9dba86d`. Application source
-was last changed at `97c4968`; Stage 3 closed at `0029a09`. Stage 4 changes only
-documentation and evidence. **The local package is assembled; submission,
+This report consolidates Stages 1–4 against baseline `9dba86d`. Stage 3 closed at `0029a09`; Stage 4 ended at `c6d7655`.
+A user-authorized external-review follow-up corrected three reproduced integrity
+defects at `96ed820`; [full findings](../external-review-report.md) retain before/after evidence. **The local package is assembled; submission,
 manual acceptance and production assurance remain pending.**
 
 ## Project and sprint objectives
@@ -89,6 +89,15 @@ Secrets remain server-side; local advisor commands preview changes and require
 approval. No unrelated Sprint 2 history, managed Payload routes or platform
 bootstrap configuration was rewritten.
 
+The subsequent external review identified three further Medium integrity defects:
+replanning retained obsolete starts when tasks no longer fitted; an imported
+“review” title implicitly authorized movement; and RDATE additions were silently
+lost. All three reproduced before correction. Replanning now removes obsolete
+allocations in the transaction; only explicitly flexible generated study blocks
+can move; RDATE feeds reject before saving. Imports and unmarked legacy records
+stay fixed. New negative tests and the retained positive ownership/Undo cases
+verify those boundaries without adding new features or claiming a manual pass.
+
 ## Testing methodology and results
 
 Controlled unit/DOM tests cover parsing, dates, input allowlists, previews and
@@ -104,9 +113,10 @@ denials. Tests use synthetic records and do not contact a real Gemini endpoint.
 | Stage 2 | 324 | 0 | 13 |
 | Stage 3 | 368 | 0 | 19 |
 | Stage 4 rerun | 368 | 0 | 19 |
+| External-review corrections | 376 | 0 | 23 |
 
 Stored Stage 1 evidence separates 220 ordinary passes from five expected
-failures; expected-failure successes are not counted as corrected behavior. Current normal tests skip the 19 emulator-only tests, which pass in their
+failures; expected-failure successes are not counted as corrected behavior. Current normal tests skip the 23 emulator-only tests, which pass in their
 separate run. Lint, formatting, isolation, TypeScript, whitespace and tracker
 validation pass. The [verification record](verification.md) links actual outputs
 and their limits. The production build stops before compilation because the
@@ -127,7 +137,9 @@ the verification gate instead of manufacturing an ideal trend.
 Fresh read-only GitHub review found nine open issues. The [synchronization plan](github-sync-plan.md)
 provides exact existing references, body drafts and new follow-up proposals.
 Board capability is enabled, but the actual board URL, fields and status mapping
-were unavailable. No remote issue or Project changes were made. Closed Sprint 2
+were unavailable. No remote issue or Project changes were made; the final-delivery branch was
+subsequently published with explicit authorization, and correction pushes use
+only that branch. Closed Sprint 2
 issues and historical evidence remain preserved.
 
 The supplied roster is Julian, Sai, Tyler, Chris and Cos. Proposed speaking roles

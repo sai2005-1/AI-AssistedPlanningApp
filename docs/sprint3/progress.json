@@ -2,7 +2,7 @@
   "tracker_version": "1.0.0",
   "created_on": "2026-12-04",
   "last_updated_on": "2026-12-05",
-  "state": "post_publication_targeted_review_in_progress",
+  "state": "external_review_corrections_verified_locally_human_acceptance_pending",
   "assignment": {
     "name": "ITSC 3155 Signal Sprint 3",
     "total_points": 100,
@@ -582,7 +582,7 @@
         "src/lib/ics.test.ts"
       ],
       "stage": 2,
-      "implementation_status": "implemented",
+      "implementation_status": "partial",
       "verification_status": "local_checks_passed_review_pending",
       "evidence": [
         "docs/sprint3/evidence/12-calendar-integrity.txt",
@@ -590,18 +590,21 @@
         "docs/sprint3/evidence/20-final-checks.txt",
         "docs/sprint3/evidence/21-final-firebase.txt",
         "docs/sprint3/stage3-report.md",
-        "docs/sprint3/evidence/stage3/final-results.json"
+        "docs/sprint3/evidence/stage3/final-results.json",
+        "docs/sprint3/external-review-report.md",
+        "docs/sprint3/evidence/external-review/final-results.json"
       ],
       "github_issues": [],
       "pull_requests": [],
       "commits": [
         "12c1a0a",
         "91c79fb",
-        "97c4968"
+        "97c4968",
+        "96ed820"
       ],
       "last_updated_on": "2026-12-05",
-      "branch": "sprint3/implementation-and-security",
-      "blocker": "Human review/PR and synthetic browser persistence demonstration pending."
+      "branch": "sprint3/final-delivery",
+      "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending."
     },
     {
       "id": "S3-07",
@@ -920,7 +923,7 @@
         "src/app/(frontend)/signal-app.tsx"
       ],
       "stage": 2,
-      "implementation_status": "implemented",
+      "implementation_status": "partial",
       "verification_status": "local_checks_passed_review_pending",
       "evidence": [
         "docs/sprint3/evidence/14-courses-emulator.txt",
@@ -929,7 +932,9 @@
         "docs/sprint3/evidence/20-final-checks.txt",
         "docs/sprint3/evidence/21-final-firebase.txt",
         "docs/sprint3/stage3-report.md",
-        "docs/sprint3/evidence/stage3/final-results.json"
+        "docs/sprint3/evidence/stage3/final-results.json",
+        "docs/sprint3/external-review-report.md",
+        "docs/sprint3/evidence/external-review/final-results.json"
       ],
       "github_issues": [
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19"
@@ -937,11 +942,12 @@
       "pull_requests": [],
       "commits": [
         "88dd74a",
-        "97c4968"
+        "97c4968",
+        "96ed820"
       ],
       "last_updated_on": "2026-12-05",
-      "branch": "sprint3/implementation-and-security",
-      "blocker": "Authenticated browser/Figma and human review pending. Course-code inference is conservative; old unlinked records are preserved, not silently migrated."
+      "branch": "sprint3/final-delivery",
+      "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending."
     },
     {
       "id": "S3-14",
@@ -980,18 +986,21 @@
         "docs/sprint3/evidence/stage3/final-results.json",
         "docs/sprint3/evidence/stage4/final-results.json",
         "docs/sprint3/final/verification.md",
-        "docs/sprint3/evidence/stage4/closing-checks.txt"
+        "docs/sprint3/evidence/stage4/closing-checks.txt",
+        "docs/sprint3/external-review-report.md",
+        "docs/sprint3/evidence/external-review/final-results.json"
       ],
       "github_issues": [],
       "pull_requests": [],
       "commits": [
         "91c79fb",
         "97c4968",
-        "02e26aa"
+        "02e26aa",
+        "96ed820"
       ],
       "last_updated_on": "2026-12-05",
       "branch": "sprint3/final-delivery",
-      "blocker": "Stage 4 rerun and consolidated analysis exist; human review, actual browser/production acceptance and policy decisions remain pending. No remote mutations or deployment authorized."
+      "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending."
     },
     {
       "id": "S3-15",
@@ -1109,18 +1118,21 @@
         "docs/sprint3/evidence/stage3/final-results.json",
         "docs/sprint3/final/report.md",
         "docs/sprint3/final/security-analysis.md",
-        "docs/sprint3/evidence/stage4/closing-checks.txt"
+        "docs/sprint3/evidence/stage4/closing-checks.txt",
+        "docs/sprint3/external-review-report.md",
+        "docs/sprint3/evidence/external-review/final-results.json"
       ],
       "github_issues": [],
       "pull_requests": [],
       "commits": [
         "91c79fb",
         "97c4968",
-        "02e26aa"
+        "02e26aa",
+        "96ed820"
       ],
       "last_updated_on": "2026-12-05",
       "branch": "sprint3/final-delivery",
-      "blocker": "Stage 4 rerun and consolidated analysis exist; human review, actual browser/production acceptance and policy decisions remain pending. No remote mutations or deployment authorized."
+      "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending."
     },
     {
       "id": "S3-18",
@@ -1275,17 +1287,20 @@
         "docs/sprint3/final/scripts/recording-a-product.md",
         "docs/sprint3/final/scripts/recording-b-team-process.md",
         "docs/sprint3/final/julian-checklist.md",
-        "docs/sprint3/evidence/stage4/closing-checks.txt"
+        "docs/sprint3/evidence/stage4/closing-checks.txt",
+        "docs/sprint3/external-review-report.md",
+        "docs/sprint3/evidence/external-review/final-results.json"
       ],
       "github_issues": [],
       "pull_requests": [],
       "commits": [
         "91c79fb",
         "97c4968",
-        "02e26aa"
+        "02e26aa",
+        "96ed820"
       ],
       "last_updated_on": "2026-12-05",
-      "blocker": "Local final report/index, exact rubric mapping, read-only sync plan and both named timed scripts assembled. Human review, manual/demo/production checks, five contributions, actual board/remote evidence, course AI policy and recordings/submission remain pending.",
+      "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending.",
       "branch": "sprint3/final-delivery"
     },
     {
@@ -1441,10 +1456,15 @@
       "date": "2026-12-05",
       "author": "Codex",
       "change": "User reports three external-review hypotheses at published c6d7655. Claim targeted S3-06/13/14/17/20 follow-up; tests first, no human contribution/approval inferred. Existing stage evidence preserved. Branch-only correction push authorized."
+    },
+    {
+      "date": "2026-12-05",
+      "author": "Codex",
+      "change": "96ed820 corrects all three reproduced external-review defects: transactionally removes obsolete allocations, requires explicitly flexible app-generated blocks for moves/Undo, and rejects unsupported RDATE before persistence. New before logs: 8 unit/UI plus 3 emulator failures; final 376 ordinary/0 expected failures/23 emulator passes. All quality gates pass; Make build remains blocked. No manual/human acceptance or verified-hour burn invented. Branch-only push authorized after secret scan."
     }
   ],
   "stage2_report": "docs/sprint3/stage2-report.md",
-  "tested_source_commit": "91c79fb98321bea896ca70d7840f54dc648f62b9",
+  "tested_source_commit": "96ed820",
   "stage3": {
     "baseline_commit": "8ac3d9c",
     "branch": "sprint3/integration-and-verification",
@@ -1576,6 +1596,16 @@
       "S3-20"
     ],
     "scope": "Reproduce/correct stale allocations, implicit imported-event flexibility and ignored RDATE. User authorizes targeted corrections and branch-only push; no merge/deploy/force push.",
-    "status": "investigating"
+    "status": "all_three_reproduced_and_corrected_local_checks_passed_human_review_pending",
+    "source_commit": "96ed820",
+    "report": "docs/sprint3/external-review-report.md",
+    "results": "docs/sprint3/evidence/external-review/final-results.json",
+    "ordinary_passes": 376,
+    "expected_failures": 0,
+    "normal_run_skips": 23,
+    "emulator_passes": 23,
+    "manual_acceptance": "not performed",
+    "build": "blocked on Make context",
+    "push": "authorized for sprint3/final-delivery only after secret scan"
   }
 }

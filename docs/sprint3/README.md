@@ -1,3 +1,17 @@
+# Current external-review correction checkpoint
+
+Published baseline `c6d7655`; all three reported defects reproduced and corrected
+at `96ed820`. See the [reproduction report](external-review-report.md),
+[updated final report](final/report.md), [acceptance matrix](acceptance-matrix.md)
+and [current full evidence](evidence/external-review/final-results.json).
+Current result: 376 ordinary passes, zero expected failures, 23 emulator passes.
+Source and documentation corrections are authorized for a branch-only push;
+no merge/deployment/force-push, Issue edits or unrelated branch changes are authorized.
+Manual/Make/production and remaining team/submission gates remain pending.
+Earlier checkpoint statements below are historical.
+
+---
+
 # Signal Sprint 3 — current final package
 
 **Stage 4 local delivery package:** [submission index](final/README.md),

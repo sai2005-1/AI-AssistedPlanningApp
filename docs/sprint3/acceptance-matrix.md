@@ -1,7 +1,9 @@
-# Stage 3 user-story acceptance matrix
+# Sprint 3 user-story acceptance matrix — external-review follow-up
 
-Reviewed December 5, 2026. Source corrections: `97c4968`; final command evidence
-is in [Stage 3 results](evidence/stage3/final-results.json). Original GitHub text
+Updated after the external review of `c6d7655`; correction source `96ed820`.
+[Current results](evidence/external-review/final-results.json) and
+[reproduction report](external-review-report.md) supersede affected claims.
+Original Stage 3 evidence remains in [Stage 3 results](evidence/stage3/final-results.json). Original GitHub text
 is retained in the [read-only criteria snapshot](evidence/stage3/github-criteria.json).
 Closed Issue state is not acceptance proof. README supplies four scenarios;
 authentication, workspace, task and security rows also reflect this Stage 3 request.
@@ -51,7 +53,7 @@ separate human-review requirements for a fully verified task.
 | C01 | Local file parsing and URL/webcal path remain available | Automated | `calendar-source.test.ts`, `ics.test.ts`: local File fixture and mocked transport. No live Canvas server was contacted. |
 | C02 | Destination/scheme/redirect/DNS policy and response limits | Automated | Fifty controlled network-policy cases, including shared deadline and IPv6 lookup callback; deployed routing/TLS remains unverified. |
 | C03 | Five original parser defects corrected | Automated | Ordinary assertions for backslashes, TZID, INTERVAL, EXDATE and impossible dates; DST and host-zone regressions. |
-| C04 | Processing limits cover exclusion lists, identities and recurrence work | Automated | Stage 3 negative fixtures reproduce prior gaps, then pass with bounds. Unsupported recurrence overrides now return an error. |
+| C04 | Processing limits cover exclusion lists, identities and recurrence work | Automated | Stage 3 negative fixtures reproduce prior gaps, then pass with bounds. Unsupported recurrence overrides and RDATE additions return actionable errors; action regression rejects RDATE before any persistence. |
 | C05 | Sequential/concurrent reimport prevents duplicate events and assignment tasks | Automated | Real emulator creation/count assertions; stable identities and duplicate-input cases. |
 | C06 | Reimport preserves completed state | Automated | Repository import/completion/reimport test. |
 | C07 | Detect a clear course code and link new imported events/deadline tasks to an owned course | Automated | Inference tests plus real emulator association/level reload. Heuristic coverage is limited to supported labels. |
@@ -68,7 +70,7 @@ separate human-review requirements for a fully verified task.
 | T02 | Derive ownership from session and preserve course eligibility | Automated | Action mock asserts session ID; emulator foreign-course and deletion-race tests. |
 | T03 | Priority formula produces expected finite scores | Automated | `scoring.test.ts` and course-level classification regressions. This proves creation-time math, not continuous reweighting of stored scores. |
 | T04 | Completion synchronizes linked calendar/task state | Automated | Real emulator updates/reloads; foreign changes rejected. |
-| T05 | General replanning preserves concurrent task completion and avoids ongoing/hard events | Automated | Controlled lost-update test plus fixed-event allocation test; query/write transaction. |
+| T05 | General replanning preserves concurrent task completion and avoids ongoing/hard events | Automated | Controlled lost-update and fixed-event tests; query/write transaction. New real-emulator expiry/no-space cases verify obsolete starts are deleted and eligible tasks reopened, preserving completed/foreign work. |
 | T06 | Live dashboard ranking, shortcut behavior and capacity visuals under a real student session | Implemented, unverified | Isolated DOM capacity regression passes; full browser behavior remains a gate. Automatic freshness policy for persisted scores is not certified by formula tests. |
 
 ## Exam planning (#2)
@@ -87,12 +89,12 @@ separate human-review requirements for a fully verified task.
 
 | ID | Original criterion / constraint | Status | Evidence and limits |
 | --- | --- | --- | --- |
-| R01 | Detected overlap shows conflict alert and Auto-reschedule button | Automated | Calendar DOM tests cover event overlap and task-allocated focus time. |
+| R01 | Detected overlap shows conflict alert and Auto-reschedule button | Automated | Calendar DOM tests cover explicitly flexible block overlap and task-allocated time; negative UI test omits movement controls for imported/legacy study-labelled commitments. |
 | R02 | Dragging a calendar event triggers conflict resolution | Outstanding / blocked | No drag/drop interface. Detection coverage does not establish drag behavior. |
 | R03 | Scan remainder of current Monday–Sunday week for a complete matching slot | Automated | Boundary/no-slot tests, saved timezone noon gate and emulator persistence. |
-| R04 | Move to earliest viable opening without moving hard deadlines | Automated | Real emulator/pure planner tests; pre-fix task-allocation collision reproduced and corrected. |
+| R04 | Move to earliest viable opening without moving hard deadlines | Automated | Real emulator/pure planner tests: only explicitly flexible app-generated study blocks move. Imported study/review titles and legacy unmarked blocks stay fixed; task-allocated time and fixed commitments remain occupied. |
 | R05 | Undo toast shows old and new time slots | Partial | Status message and Undo button exist; source returns before/after starts. A transient toast and full browser presentation are not established. |
-| R06 | Owner-scoped single-use undo restores the original time | Automated | Emulator tests reject foreign/stale reuse and preserve hard events. Undo intentionally can restore the original conflict. |
+| R06 | Owner-scoped single-use undo restores the original time | Automated | Emulator tests reject foreign/stale reuse and imported/forged-flexibility legacy Undo; preserve hard events. Undo intentionally can restore the original conflict. |
 | R07 | No opening informs user and suggests split sessions | Automated | Pure helper's controlled rejection/message is asserted. Real browser notification remains unverified. |
 | R08 | Before-noon constraint applies in conflict block timezone | Automated | Zone-specific and exact-cutoff tests; actual recording must respect the real clock. |
 

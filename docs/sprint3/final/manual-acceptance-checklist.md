@@ -10,7 +10,7 @@ Do not expose credentials, real student records or private feeds.
 ## Runtime and human review gates
 
 - [ ] Team confirms full course instructions, AI policy, submission format, due date and video/link requirements.
-- [ ] Human reviewer inspects `97c4968` and prior Sprint 3 changes against `9dba86d`, including transaction races, parser limits and authorization matrix.
+- [ ] Human reviewer inspects `96ed820` (including external-review corrections) and prior Sprint 3 changes against `9dba86d`, including transaction races, parser limits and authorization matrix.
 - [ ] Approved Make lifecycle and browser preview are available, with correct `$PORT`; restore platform connection through its operator, never dummy EID/secrets or backend reinitialization.
 - [ ] Runtime is confirmed as local Firebase emulators (`demo-signal`), with Auth/Firestore/Storage as required. No production data or live Google calls are needed for rehearsal.
 - [ ] Generate fresh fixtures with the existing script; inspect real-clock/week readiness and locale conversion. Do not use a synthetic `--as-of` clock to claim current UI success.
@@ -24,7 +24,7 @@ Do not expose credentials, real student records or private feeds.
 - [ ] Dashboard task state, score explanation and capacity visuals match saved synthetic data. Do not infer ongoing score freshness from creation-time tests.
 - [ ] Advisor sensitive-data notice is visible; Local preview causes no save; Cancel leaves records unchanged; fresh Approve applies once. No live Gemini availability claim.
 - [ ] Exam fields default to two hours, preview ten study/two mock blocks with topics, save with approval, and display persisted goals; edit invalidates preview/replacement consent.
-- [ ] Conflict fixture is genuinely eligible before local noon/current week; Auto-reschedule avoids fixed events and task allocations; read actual old/new times; Undo restores once.
+- [ ] Conflict fixture is genuinely eligible before local noon/current week; both imported events remain fixed. Only the newly generated, explicitly flexible exam block moves, avoiding imported commitments/task allocations; read old/new times; Undo restores once.
 - [ ] Owner creates/edits project/subtask, finds exact username, assigns eligible member, saves description/deadline and displays assignee/status cards.
 - [ ] Deadline at the freeze boundary is accepted; a clearly later representable deadline warns/rejects. The +1ms boundary is automated, not necessarily enterable in UI.
 - [ ] Second account demonstrates allowed member/assignee status updates and rejection/unavailability of owner-only changes; actual outsider session reveals no private project data.
@@ -36,6 +36,7 @@ Do not expose credentials, real student records or private feeds.
 - [ ] Decide remaining editable syllabus table, row correction/deletion, warning badges and unified review/save flow; keep them partial/outstanding unless implemented and verified.
 - [ ] Decide exam modal/weekly-grid design, day−14 kickoff and exact final 48-hour contract; disclose temporary checkbox state.
 - [ ] Decide drag/drop and transient undo-toast scope; detection/button coverage alone does not fulfill them.
+- [ ] Confirm legacy unmarked study blocks stay fixed; use fresh approved exam generation for movable blocks, and reject RDATE feeds with expanded-event guidance.
 - [ ] Decide legacy course linking and directory enrollment policy; no silent migration.
 
 ## Deployment and security assurance — separate authorization required

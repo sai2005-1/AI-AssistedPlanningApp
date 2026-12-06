@@ -1,0 +1,84 @@
+Tested source commit: 96ed820dd8152f388c23d3ae7e9074ec7fb99825
+Full regression rerun after targeted external-review corrections.
+
+2026-12-06T02:54:31.419964+00:00
+$ pnpm test
+
+> figma-make-app@0.0.0 test <repo>
+> vitest run
+
+
+ RUN  v5.1.0 <repo>
+
+
+ Test Files  18 passed | 4 skipped (22)
+      Tests  376 passed | 23 skipped (399)
+   Start at  02:54:32
+   Duration  1.85s (import 46%, environment 25%, tests 20%, transform 5%, worker 4%)
+
+    Isolate  22 workers spawned · ~294ms startup each (spawn + environment, per file)
+             at least ~631ms faster with isolate: false — reuses workers across files instead of one per file
+exit=0
+
+2026-12-06T02:54:34.124739+00:00
+$ pnpm lint
+
+> figma-make-app@0.0.0 lint <repo>
+> eslint src scripts *.mjs *.ts --max-warnings 0
+exit=0
+
+2026-12-06T02:54:36.181526+00:00
+$ pnpm format:check
+
+> figma-make-app@0.0.0 format:check <repo>
+> oxfmt --check "src/lib/**/*.{ts,tsx}" "src/app/(frontend)/*.{ts,tsx}" vitest.config.ts eslint.config.mjs scripts/check-test-isolation.mjs
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 17ms on 59 files using 8 threads.
+exit=0
+
+2026-12-06T02:54:36.617200+00:00
+$ pnpm test:isolation
+
+> figma-make-app@0.0.0 test:isolation <repo>
+> node scripts/check-test-isolation.mjs
+
+Test isolation passed: 22 dedicated test files; no embedded tests.
+exit=0
+
+2026-12-06T02:54:37.303303+00:00
+$ pnpm exec tsc --noEmit --incremental false
+
+exit=0
+
+2026-12-06T02:54:51.473317+00:00
+$ git diff --check
+
+exit=0
+
+2026-12-06T02:54:51.637371+00:00
+$ node scripts/validate-sprint3-progress.mjs
+OK: 21 tasks, 13 criteria, 100 possible points; dependency, evidence and burndown checks passed. No rubric points awarded; claims require human review.
+exit=0
+
+2026-12-06T02:54:51.702425+00:00
+$ pnpm build
+
+> figma-make-app@0.0.0 build <repo>
+> payload build
+
+ ELIFECYCLE  Command failed with exit code 1.
+Error: Environment ID could not be resolved. Set FIGMA_EID or initialize the project.
+    at buildFigmaConfig (file://<repo>/node_modules/.pnpm/@payloadcms+figma@1.0.0-beta.1_@payloadcms+plugin-cloud-storage@4.0.0-beta.3_@types+rea_4260985c1afcec85a4e60d8f90b25bca/node_modules/@payloadcms/figma/dist/plugin/build-config.js?tsx-namespace=71423134-3cea-4e1a-ac15-6cdf11aabe93:368:15)
+    at <anonymous> (<repo>/src/payload.config.ts:11:16)
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async <anonymous> (<repo>/node_modules/.pnpm/payload@4.0.0-beta.3_graphql@16.14.2_typescript@5.9.3/node_modules/payload/dist/cli/runtime/createRuntime.js:17:36)
+    at async loadCLICommands (<repo>/node_modules/.pnpm/payload@4.0.0-beta.3_graphql@16.14.2_typescript@5.9.3/node_modules/payload/src/cli/program/loadCommands.ts:18:18)
+    at async createCLI (<repo>/node_modules/.pnpm/payload@4.0.0-beta.3_graphql@16.14.2_typescript@5.9.3/node_modules/payload/src/cli/index.ts:98:20)
+    at async runCLI (<repo>/node_modules/.pnpm/payload@4.0.0-beta.3_graphql@16.14.2_typescript@5.9.3/node_modules/payload/src/cli/index.ts:40:15)
+    at async withCLIOutputMode (<repo>/node_modules/.pnpm/payload@4.0.0-beta.3_graphql@16.14.2_typescript@5.9.3/node_modules/payload/src/cli/runtime/output.ts:81:12)
+exit=1

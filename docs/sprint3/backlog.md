@@ -1,3 +1,17 @@
+# Current targeted-review disposition
+
+All three external-review hypotheses at published `c6d7655` reproduced and were
+corrected locally at `96ed820`; [evidence and limits](external-review-report.md).
+S3-06/13/14/17/20 retain human review pending. Current results: 376 ordinary / 23
+emulator passes, no expected failures. Imported and legacy unmarked study events
+stay fixed; new app exam blocks explicitly opt into movement. RDATE remains
+unsupported and rejects before saving; expanded-event export is the workaround.
+No migration, imported-event flexibility UI or recurrence expansion is added.
+Manual/production/Make assurance, original design gaps and team/submission evidence
+remain open. Existing human assignments and prior burndown observations unchanged.
+
+---
+
 # Stage 4 — current remaining work and proposed synchronization
 
 The [final prioritized sync plan](final/github-sync-plan.md) and fourteen exact

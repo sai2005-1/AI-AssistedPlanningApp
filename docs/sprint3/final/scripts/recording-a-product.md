@@ -95,21 +95,23 @@ interpretations remain disclosed in the acceptance matrix.
 
 ## 5:00–6:40 — Chris: conflict-aware move and Undo (100 seconds)
 
-**Screen:** Calendar → `conflict.ics` import → conflict alert → Auto-reschedule/Undo.
+**Screen:** newly generated exam plan from Tyler → Calendar → `conflict.ics`
+import → conflict alert on the explicitly flexible app block → Auto-reschedule/Undo.
 **Evidence:** R01/R03/R04/R06/R08, real emulator reschedule/undo tests and Stage 3
 allocated-task collision correction. Check manifest readiness, local/UTC display
 conversion and other existing allocations before recording.
 
-**Actions:** 5:00–5:20 show overlapping fixed appointment/study block;
+**Actions:** 5:00–5:20 import fixed review/medical commitments, show that their
+titles do not enable movement, then select the overlapping new app exam block;
 5:20–5:50 auto-reschedule and read actual old/new slots;
 5:50–6:15 confirm fixed appointment unchanged, show Undo and restore;
 6:15–6:30 explain current-week/noon/space requirements; 6:30–6:40 hand off.
 
 **Suggested narration:**
-“The alert identifies an overlap. This appointment is fixed; the study block is
-flexible. Auto-reschedule looks for the earliest complete opening later in the
+“The imported review and appointment are fixed, regardless of their titles.
+The new app-generated exam block is explicitly flexible, so its alert offers a move. Auto-reschedule looks for the earliest complete opening later in the
 current week and includes time already allocated to tasks. Here are the actual
-old and new times, and the fixed appointment has stayed in place. Undo restores
+old and new times, and both imported commitments have stayed in place. Undo restores
 the original block once, so it can also restore the original conflict. The action
 requires an eligible before-noon conflict and enough remaining space. If there is
 no full opening, it returns advice rather than moving a fixed deadline. We are

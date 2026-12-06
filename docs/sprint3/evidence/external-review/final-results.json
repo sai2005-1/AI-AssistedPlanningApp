@@ -1,0 +1,68 @@
+{
+  "tested_source_commit": "96ed820dd8152f388c23d3ae7e9074ec7fb99825",
+  "baseline_commit": "c6d7655c9a16bd1fa4cbe7260d89452e956c50d0",
+  "results": [
+    {
+      "command": "pnpm test",
+      "exit": 0,
+      "started_at_utc": "2026-12-06T02:54:31.419964+00:00",
+      "output": "docs/sprint3/evidence/external-review/05-final-checks.txt"
+    },
+    {
+      "command": "pnpm lint",
+      "exit": 0,
+      "started_at_utc": "2026-12-06T02:54:34.124739+00:00",
+      "output": "docs/sprint3/evidence/external-review/05-final-checks.txt"
+    },
+    {
+      "command": "pnpm format:check",
+      "exit": 0,
+      "started_at_utc": "2026-12-06T02:54:36.181526+00:00",
+      "output": "docs/sprint3/evidence/external-review/05-final-checks.txt"
+    },
+    {
+      "command": "pnpm test:isolation",
+      "exit": 0,
+      "started_at_utc": "2026-12-06T02:54:36.617200+00:00",
+      "output": "docs/sprint3/evidence/external-review/05-final-checks.txt"
+    },
+    {
+      "command": "pnpm exec tsc --noEmit --incremental false",
+      "exit": 0,
+      "started_at_utc": "2026-12-06T02:54:37.303303+00:00",
+      "output": "docs/sprint3/evidence/external-review/05-final-checks.txt"
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0,
+      "started_at_utc": "2026-12-06T02:54:51.473317+00:00",
+      "output": "docs/sprint3/evidence/external-review/05-final-checks.txt"
+    },
+    {
+      "command": "node scripts/validate-sprint3-progress.mjs",
+      "exit": 0,
+      "started_at_utc": "2026-12-06T02:54:51.637371+00:00",
+      "output": "docs/sprint3/evidence/external-review/05-final-checks.txt"
+    },
+    {
+      "command": "pnpm build",
+      "exit": 1,
+      "started_at_utc": "2026-12-06T02:54:51.702425+00:00",
+      "output": "docs/sprint3/evidence/external-review/05-final-checks.txt"
+    },
+    {
+      "command": "CI=1 FIREBASE_PROJECT_ID=demo-signal pnpm test:firebase",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/external-review/06-final-firebase.txt",
+      "passed": 23
+    }
+  ],
+  "ordinary_passes": 376,
+  "expected_failures": 0,
+  "normal_run_skips": 23,
+  "emulator_passes": 23,
+  "human_manual_demonstrations": 0,
+  "build_status": "blocked before compilation; Make environment ID unavailable",
+  "source_commit": "96ed820",
+  "documentation_followup": "Final documentation commit changes no source/test/config input after tested_source_commit."
+}

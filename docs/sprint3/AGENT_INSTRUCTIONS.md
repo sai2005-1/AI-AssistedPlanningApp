@@ -5,6 +5,15 @@ and source at the **current HEAD** before editing. The December 4 baseline is
 not a live status feed. Sprint 2 artifacts remain historical evidence, and
 their proposed owners and architecture are not current Sprint 3 assignments.
 
+## Authorized external-review follow-up
+
+The latest user explicitly authorized targeted corrections to three findings at
+published `c6d7655` and pushing only `sprint3/final-delivery`. Read
+`external-review-report.md` and the current final results. S3-06/13/14/17/20 track
+this Codex-assisted work; no human owner/approval is inferred. Source corrections
+at `96ed820` supersede the earlier frozen-source note. Preserve historical Stage
+1–4 evidence; no merge, deployment, force-push or unrelated branch modification.
+
 ## Stage 4 authorization and local handoff
 
 The user explicitly authorized Stage 4 on `sprint3/final-delivery`, starting from

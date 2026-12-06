@@ -105,7 +105,7 @@ local files and never contacts a backend:
 | --- | --- | --- |
 | `course.ics` | One clear ITSC 3155 assignment | One event, one priority task, one detected course; reimport creates zero and reports one duplicate. |
 | `ambiguous.ics` | One unlabelled homework deadline | First add MATH 1241 / Synthetic Calculus / level 1000 in Courses, then explicitly select it for unrecognized events before importing; new task/event link to that course. |
-| `conflict.ics` | Three-hour study block and fixed appointment | Both appear; conflict alert offers Auto-reschedule. In an otherwise empty time window, 10:00–13:00 UTC study moves to 12:00–15:00 UTC around 11:00–12:00 appointment; Undo restores the original block. |
+| `conflict.ics` | Two fixed imported review/medical commitments at 09:00–10:00 UTC, two days after the reference date | Imported events stay fixed despite the review title. Generate the manifest exam plan in Signal first: its explicitly flexible first block is 08:00–10:00 on the same day. Move only that app block, normally to 10:00–12:00, then Undo. Recheck actual current-week/noon eligibility. |
 | `manifest.json` | Five unassigned personas, exam/team input, expected counts/times and clock readiness | Read it before rehearsal; it explicitly says manual demonstration is not run and contains no passwords. |
 
 Use the default **actual** reference clock for a recording. `--as-of` exists only
@@ -121,7 +121,9 @@ a recording succeed. The generator flags a conflict fixture outside the current
 week as not ready. Rehearse on an eligible day and regenerate; if the real clock
 passes noon on the conflict day, show the rejection honestly.
 
-Fixtures and exam configuration use UTC for reproducibility. Calendar text is
+Fixtures and exam configuration use UTC for reproducibility. Imported review/study
+labels never confer flexibility; legacy unmarked study blocks remain fixed. A
+newly generated exam plan explicitly marks its app-owned study blocks flexible. Calendar text is
 rendered in the browser's locale/timezone, so compare the corresponding local time,
 not the literal UTC clock label. Other saved allocations can change the earliest
 slot. Start from synthetic, known data; do not clear another person's workspace.
@@ -145,7 +147,7 @@ operational. Until then the corresponding manual acceptance remains pending.
 | 0:00–1:35 | Slot A, unassigned | State synthetic/emulator mode and SHA. Show signed-in workspace, import `course.ics`, detected course and linked deadline; reimport and show duplicate/count feedback. Briefly switch to a second account to show isolation, then return. |
 | 1:35–3:15 | Slot B, unassigned | In Quick Add select the detected course and save a one-hour task; show its course and finite score components. In Advisor read the sensitive-data warning, use a Local command, cancel once, then Approve and apply. Show no mutation before approval. Do not imply a live Gemini response. |
 | 3:15–5:00 | Slot C, unassigned | Expand exam configuration, enter manifest fields and preview. Show chronological topic goals, then approve saving and locate study/mock blocks. Show replacement warning; edit a field and demonstrate approval disappears until re-preview. Avoid destroying a plan needed by later steps. |
-| 5:00–6:40 | Slot D, unassigned | Import the eligible `conflict.ics`; point out fixed appointment and study conflict. Auto-reschedule, read old/new times, confirm fixed event remains, then Undo. If clock/data makes it ineligible, stop this operational claim and record the limitation; use labelled tests separately, not a fake successful UI demo. |
+| 5:00–6:40 | Slot D, unassigned | Generate the manifest exam plan in Signal first, then import eligible `conflict.ics`; both imported commitments stay fixed. Auto-reschedule only the explicitly flexible first exam block; read old/new times, confirm imported events unchanged, then Undo. If clock/data makes it ineligible, stop this operational claim and record the limitation; use labelled tests separately, not a fake successful UI demo. |
 | 6:40–8:30 | Slot E, unassigned | As owner create a synthetic project, find a newly registered exact username before their team-page visit, add them and assign/edit a deliverable. Show freeze warning/rejection and assignee status view; briefly demonstrate that a member cannot edit owner-only details. End with actual limitations/remaining acceptance. |
 
 Suggested handoffs: A asks B how the selected course affects a new task; B asks C
@@ -194,4 +196,5 @@ board activity, attendance, risk acceptance or the course AI-use policy.
 Before final submission, humans must rehearse/record both videos with five real
 participants, verify UI/restart behavior, review code/risk decisions, confirm AI
 policy/contributions/board evidence and validate the required artifact format.
-No recording or Stage 4 activity was performed by this agent.
+No recording or manual demonstration was performed. Stage 4 and the targeted
+external-review follow-up are documented separately; earlier slot labels are historical.

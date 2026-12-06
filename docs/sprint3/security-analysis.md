@@ -1,3 +1,15 @@
+# Current external-review security disposition
+
+All three reported calendar/scheduling integrity defects at `c6d7655` reproduced
+and were corrected at `96ed820`: obsolete allocations are retired transactionally,
+only explicitly flexible app-generated study blocks move, and unsupported RDATE
+rejects the feed before persistence. See [reproduction/evidence](external-review-report.md)
+and the [updated McCumber analysis](final/security-analysis.md). Current full
+verification is 376 ordinary and 23 emulator passes; human/production gates remain.
+The earlier sections below are preserved historical snapshots.
+
+---
+
 # Current consolidated security deliverable
 
 Read the [final application-specific McCumber analysis](final/security-analysis.md)

@@ -2,9 +2,12 @@
 
 **Local documentation package complete; submission readiness is conditional.**
 Prepared December 5, 2026 on `sprint3/final-delivery`, branched from Stage 3
-`0029a09`. Application source remains `97c4968`; original baseline is `9dba86d`.
-No push, main merge, deployment, remote issue/Project mutation or coursework
-submission has been performed. Keep this index with its relative directory tree
+`0029a09`. Current application source is `96ed820` after the three confirmed external-review
+corrections; original baseline is `9dba86d`. See the
+[reproduction and correction addendum](../external-review-report.md).
+The branch was published with explicit authorization; correction pushes remain
+limited to this branch. No main merge, deployment, remote issue/Project mutation
+or coursework submission has been performed. Keep this index with its relative directory tree
 so evidence links continue to work. Full course format/AI rules require confirmation.
 
 ## Professor-facing artifacts
@@ -14,7 +17,7 @@ so evidence links continue to work. Full course format/AI rules require confirma
 | Final Sprint 3 report | [Report](report.md) | Cohesive overview, implementation, decisions, testing, management, reflection and AI attribution |
 | Security analysis | [Current McCumber analysis](security-analysis.md) | Six concerns, consequences/severity, 27 Cube intersections, prioritized mitigations and residual risks; [history](../security-analysis.md) preserved |
 | Rubric traceability | [All 13 criteria](rubric-traceability.md) | Exact 20/40/20/20 possible-point grouping; no awarded grades |
-| Verification | [Results and assurance boundaries](verification.md) | 368 ordinary / 0 expected failures / 19 emulator passes; build blocked by Make context |
+| Verification | [Results and assurance boundaries](verification.md) | 376 ordinary / 0 expected failures / 23 emulator passes; build blocked by Make context |
 | Acceptance | [62-row matrix](../acceptance-matrix.md) | 37 automated, 7 implemented/unverified, 10 partial, 8 blocked; zero current manual demonstrations |
 | Sprint backlog and tracker | [Backlog](../backlog.md), [progress.json](../progress.json) | Human acceptance/ownership gates remain explicit |
 | Actual burndown | [Chart](burndown.svg), [source CSV](../burndown.csv) | Two observed dates; core estimate 68h, zero human-verified completion; added scope unestimated |
@@ -39,7 +42,8 @@ reflection must be supplied by participants, not fabricated by this package.
 
 [Stage 1 baseline](../baseline-verification.md), [Stage 2 report](../stage2-report.md),
 [Stage 3 report](../stage3-report.md), [critical review](../stage3-review.md) and
-[Stage 4 evidence](../evidence/stage4/final-results.json) distinguish local tests
+[Stage 4 evidence](../evidence/stage4/final-results.json) and
+[current correction evidence](../evidence/external-review/final-results.json) distinguish local tests
 from emulators, manual acceptance and production assurance. Historical Sprint 2
 and Stages 1–3 evidence remain preserved. [Package validation](../evidence/stage4/package-validation.txt)
 checks assembly and source preservation; it does not award acceptance or grades.

@@ -1,9 +1,17 @@
-# Final verification record
+# Final verification record — current correction rerun
 
-Rerun started **2026-12-06 01:45 UTC / December 5, America/New_York**.
+Current source **`96ed820`** follows the reproduced findings at published `c6d7655`.
+[Current full results](../evidence/external-review/final-results.json),
+[normal/quality log](../evidence/external-review/05-final-checks.txt) and
+[emulator log](../evidence/external-review/06-final-firebase.txt) supply the
+current results; earlier checkpoint counts remain historical. Current result: **376 ordinary, zero expected failures, 23 emulator
+passes**. No manual or production pass is inferred.
+
+The earlier Stage 4 rerun started **2026-12-06 01:45 UTC / December 5, America/New_York**.
 The tested HEAD was `0029a09f704c414480f752cec886185fd3be1e19`; application
 source was `97c49687b8542b0fbf2fecb38a1a1dd97416caec`. Stage 4 is documentation
-and evidence only. Final package validation is recorded separately after assembly.
+and evidence only. That package validation is historical. Current changes/evidence are described in
+the [external-review report](../external-review-report.md).
 
 | Checkpoint | Ordinary passes | Expected failures | Normal-run skips | Separate emulator passes | Evidence |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -11,19 +19,20 @@ and evidence only. Final package validation is recorded separately after assembl
 | Stage 2 | 324 | 0 | 13 | 13 | [Checks](../evidence/20-final-checks.txt), [emulator](../evidence/21-final-firebase.txt), [results](../evidence/final-results.json) |
 | Stage 3 | 368 | 0 | 19 | 19 | [Checks](../evidence/stage3/19-final-checks.txt), [emulator](../evidence/stage3/20-final-firebase.txt), [results](../evidence/stage3/final-results.json) |
 | Stage 4 rerun | 368 | 0 | 19 | 19 | [Checks](../evidence/stage4/01-final-checks.txt), [emulator](../evidence/stage4/02-final-firebase.txt), [results](../evidence/stage4/final-results.json) |
+| External review | 376 | 0 | 23 | 23 | [Current full results](../evidence/external-review/final-results.json) |
 
 The stored Stage 1 summary explicitly separates 220 ordinary passes from five
 expected failures; baseline source contains five `it.fails` assertions.
 Those five defects were corrected before their tests became ordinary assertions.
-There are no current expected-failure assertions. Current 19 skips belong to four
+There are no current expected-failure assertions. Current 23 skips belong to four
 emulator-only files and pass in their separate run; do not add skips to failures or
 claim they were removed. [Progression audit](../evidence/stage4/progression-audit.json)
 reconciles stored logs and the original expected-failure count.
 
 | Final command | Actual result | Scope / qualification |
 | --- | --- | --- |
-| `pnpm test` | Exit 0; 368 passed, 19 skipped | Controlled unit/DOM mocks; 18 passing files and four emulator files skipped |
-| `CI=1 FIREBASE_PROJECT_ID=demo-signal pnpm test:firebase` | Exit 0; 19 passed in four files | Local Auth/Firestore only; includes isolation, transactions, roles and concurrent quota |
+| `pnpm test` | Exit 0; 376 passed, 23 skipped | Controlled unit/DOM mocks; 18 passing files and four emulator files skipped |
+| `CI=1 FIREBASE_PROJECT_ID=demo-signal pnpm test:firebase` | Exit 0; 23 passed in four files | Local Auth/Firestore only; includes isolation, transactions, roles and concurrent quota |
 | `pnpm lint` | Exit 0 | Existing configured lint scope |
 | `pnpm format:check` | Exit 0 | Existing configured source scope; does not format all Markdown |
 | `pnpm test:isolation` | Exit 0 | Existing 22 dedicated test files; no embedded tests |
@@ -53,7 +62,9 @@ blocked. Do not describe the build as successful or as a proven application defe
 - **Production assurance:** build/Make, browser sessions, egress/TLS, deployed
   IAM/rules/indexes, provider retention/billing and final route verification pending.
 
-No existing test/control was removed or weakened in Stage 4. Historical logs
+No valid test/control was removed or weakened. Positive move fixtures now explicitly
+generate app study blocks; separate negative tests prove imported commitments
+cannot move. Stage 4 logs/inventories retain their historical package scope. Historical logs
 remain unchanged. [Package validation](../evidence/stage4/package-validation.txt)
 checks link targets, rubric totals, recorded chart values, script timing, tracker
 consistency and application-source preservation. These checks validate packaging,

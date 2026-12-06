@@ -19,7 +19,9 @@ these steps personally with the team; keep actual outcomes and owners visible.
    A real operator must review deployed IAM/rules/indexes, provider policies,
    egress and resource assumptions. Deployment is separately authorized work.
 4. **Perform and record manual acceptance.** Generate fresh synthetic fixtures;
-   check actual clock/current week before conflict rescheduling. Rehearse import,
+   check actual clock/current week before conflict rescheduling. Move only a newly
+   generated explicitly flexible app block; imports and unmarked legacy records
+   remain fixed. Rehearse import,
    duplicates/courses, Quick Add, Local approval/cancel, exam replacement, Undo,
    team discovery/deadlines/roles, login/logout and retained-database app restart.
    Record actual SHA/runtime/zone, observed outcome and reviewer for each check.
