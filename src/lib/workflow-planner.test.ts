@@ -7,6 +7,7 @@ describe('exam study planning', () => {
   it('allocates ten daily two-hour topic blocks before two final mock reviews', () => {
     const plan = buildExamPlan(prompt, now)
     expect(plan.events).toHaveLength(12)
+    expect(plan.events.every((event) => event.flexible === true)).toBe(true)
     expect(plan.tasks).toHaveLength(12)
     expect(plan.events.slice(0, 10).every((e) => e.title.includes('/10'))).toBe(true)
     expect(plan.events.slice(10).every((e) => e.title.includes('Mock review'))).toBe(true)

@@ -6,8 +6,12 @@ export type FocusEvent = {
   start: string
   end: string
   kind: string
+  flexible?: boolean
   completed?: boolean
   timeZone?: string
+}
+export function isFlexibleStudyBlock(event: Pick<FocusEvent, 'kind' | 'flexible'>) {
+  return event.kind === 'study' && event.flexible === true
 }
 export function overlaps(
   a: Pick<FocusEvent, 'start' | 'end'>,
@@ -28,8 +32,10 @@ export function rescheduleFocusBlock(
   events: FocusEvent[],
   now = new Date(),
 ) {
-  if (target.kind !== 'study' || target.completed)
-    throw new PlanningError('Only an unfinished study block can be rescheduled.')
+  if (!isFlexibleStudyBlock(target) || target.completed)
+    throw new PlanningError(
+      'Only an unfinished explicitly flexible study block can be rescheduled.',
+    )
   const originalStart = new Date(target.start),
     originalEnd = new Date(target.end)
   const duration = originalEnd.getTime() - originalStart.getTime()
@@ -49,7 +55,8 @@ export function rescheduleFocusBlock(
   horizon.setUTCDate(horizon.getUTCDate() + 7 - ((horizon.getUTCDay() + 6) % 7))
   horizon.setUTCHours(0, 0, 0, 0)
   const busy = events.filter(
-    (event) => event.id !== target.id && !(event.kind === 'study' && event.completed),
+    (event) =>
+      event.id !== target.id && !(isFlexibleStudyBlock(event) && event.completed),
   )
   if (!busy.some((event) => overlaps(target, event)))
     throw new PlanningError('This study block has no calendar conflict.')

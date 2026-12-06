@@ -3,6 +3,8 @@ import { DocumentReference, Query } from 'firebase-admin/firestore'
 
 vi.mock('server-only', () => ({}))
 
+import { parseICS } from './ics'
+import { scheduledTaskEvents } from './focus-rescheduler'
 import { buildExamPlan } from './workflow-planner'
 import { getTeamFirestore } from './firebase-admin'
 import {
@@ -277,14 +279,19 @@ describe.skipIf(!emulatorAvailable)('Firestore app-data repository', () => {
         completed: false,
       },
     ]
-    await importUserCalendar(ownerId, events, 'ics-file')
+    await importUserCalendar(ownerId, [events[1]], 'ics-file')
+    await createWorkflow(ownerId, {
+      events: [{ ...events[0], kind: 'study', flexible: true }],
+      tasks: [],
+      label: 'synthetic focus',
+    })
     const records = await listUserEvents(ownerId, new Date(0).toISOString())
-    const focus = records.find((event) => event.uid === 'focus')!,
+    const focus = records.find((event) => event.source === 'manual')!,
       hard = records.find((event) => event.uid === 'fixed')!
     const now = new Date('2027-04-05T08:00:00Z')
     await expect(rescheduleUserFocus(otherId, focus.id, now)).rejects.toThrow('not found')
     await expect(rescheduleUserFocus(ownerId, hard.id, now)).rejects.toThrow(
-      'Only an unfinished study',
+      'Only an unfinished explicitly flexible study',
     )
     const result = await rescheduleUserFocus(ownerId, focus.id, now)
     expect(result.start).toBe('2027-04-05T12:00:00.000Z')
@@ -349,15 +356,6 @@ describe.skipIf(!emulatorAvailable)('Firestore app-data repository', () => {
       ownerId,
       [
         {
-          uid: 'review-focus',
-          title: 'Study',
-          kind: 'study',
-          start: '2027-04-05T09:00:00.000Z',
-          end: '2027-04-05T10:00:00.000Z',
-          allDay: false,
-          completed: false,
-        },
-        {
           uid: 'review-fixed',
           title: 'Class',
           kind: 'class',
@@ -369,6 +367,20 @@ describe.skipIf(!emulatorAvailable)('Firestore app-data repository', () => {
       ],
       'ics-file',
     )
+    await createWorkflow(ownerId, {
+      events: [
+        {
+          title: 'Study',
+          kind: 'study',
+          flexible: true,
+          allDay: false,
+          start: '2027-04-05T09:00:00.000Z',
+          end: '2027-04-05T10:00:00.000Z',
+        },
+      ],
+      tasks: [],
+      label: 'synthetic focus',
+    })
     const task = await createUserTask(ownerId, {
       title: 'Already allocated',
       assignmentType: 'project',
@@ -380,7 +392,7 @@ describe.skipIf(!emulatorAvailable)('Firestore app-data repository', () => {
       .doc(task.id)
       .update({ status: 'scheduled', plannedStart: '2027-04-05T10:00:00.000Z' })
     const focus = (await listUserEvents(ownerId, new Date(0).toISOString())).find(
-      (event) => event.uid === 'review-focus',
+      (event) => event.source === 'manual',
     )!
     const moved = await rescheduleUserFocus(
       ownerId,
@@ -542,5 +554,152 @@ describe.skipIf(!emulatorAvailable)('Firestore app-data repository', () => {
       txSpy.mockRestore()
       batchSpy.mockRestore()
     }
+  }, 30000)
+  it.each(['expired', 'no-space'])(
+    'clears obsolete allocation when replanning a scheduled task with %s',
+    async (reason) => {
+      const [ownerId, otherId] = testUserIds
+      const db = getTeamFirestore()
+      const input = {
+        title: 'Previously allocated',
+        assignmentType: 'project' as const,
+        classLevel: '3000' as const,
+        estimatedMinutes: 60,
+      }
+      const task = await createUserTask(ownerId, {
+        ...input,
+        dueDate:
+          reason === 'expired' ? '2027-04-05T07:00:00.000Z' : '2027-04-05T17:00:00.000Z',
+      })
+      const completed = await createUserTask(ownerId, input)
+      const foreign = await createUserTask(otherId, input)
+      const oldStart = '2027-04-05T08:00:00.000Z'
+      await db
+        .collection('tasks')
+        .doc(task.id)
+        .update({ status: 'scheduled', plannedStart: oldStart })
+      await db
+        .collection('tasks')
+        .doc(completed.id)
+        .update({ status: 'done', plannedStart: oldStart })
+      await db
+        .collection('tasks')
+        .doc(foreign.id)
+        .update({ status: 'scheduled', plannedStart: oldStart })
+      if (reason === 'no-space')
+        await importUserCalendar(
+          ownerId,
+          [
+            {
+              uid: 'full-day',
+              title: 'Fixed class',
+              kind: 'class',
+              start: '2027-04-05T08:00:00.000Z',
+              end: '2027-04-05T20:00:00.000Z',
+              allDay: false,
+              completed: false,
+            },
+          ],
+          'ics-file',
+        )
+      const next =
+        reason === 'expired'
+          ? await createUserTask(ownerId, {
+              ...input,
+              title: 'New allocation',
+              dueDate: '2027-04-05T17:00:00.000Z',
+            })
+          : undefined
+      const starts = await replanUserTasks(ownerId, 'week', new Date(oldStart))
+      const saved = (await db.collection('tasks').doc(task.id).get()).data()!
+      expect(saved.status).toBe('open')
+      expect(saved).not.toHaveProperty('plannedStart')
+      const tasks = await listUserTasks(ownerId)
+      expect(
+        scheduledTaskEvents(
+          tasks.filter((item) => item.id === task.id),
+          new Set(),
+        ),
+      ).toEqual([])
+      if (next)
+        expect(starts.find((item) => item.id === next.id)?.plannedStart).toBe(oldStart)
+      else expect(starts).toEqual([])
+      expect((await db.collection('tasks').doc(completed.id).get()).data()).toMatchObject(
+        { status: 'done', plannedStart: oldStart },
+      )
+      expect((await db.collection('tasks').doc(foreign.id).get()).data()).toMatchObject({
+        status: 'scheduled',
+        plannedStart: oldStart,
+      })
+    },
+    30000,
+  )
+  it('refuses to move imported external commitments inferred as study from their title', async () => {
+    const [ownerId] = testUserIds
+    const parsed = parseICS(
+      [
+        'BEGIN:VCALENDAR',
+        'BEGIN:VEVENT',
+        'UID:external-review',
+        'SUMMARY:Mandatory review seminar',
+        'DTSTART:20270405T090000Z',
+        'DTEND:20270405T100000Z',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'UID:external-class',
+        'SUMMARY:Class',
+        'DTSTART:20270405T090000Z',
+        'DTEND:20270405T100000Z',
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n'),
+    )
+    expect(parsed[0].kind).toBe('study')
+    await importUserCalendar(ownerId, parsed, 'ics-file')
+    const before = await listUserEvents(ownerId, new Date(0).toISOString())
+    const target = before.find((item) => item.uid === 'external-review')!
+    await expect(
+      rescheduleUserFocus(ownerId, target.id, new Date('2027-04-05T08:00:00Z')),
+    ).rejects.toThrow('explicitly flexible')
+    expect(await listUserEvents(ownerId, new Date(0).toISOString())).toEqual(before)
+  }, 30000)
+
+  it('does not trust import flexibility or legacy undo metadata', async () => {
+    const [ownerId] = testUserIds
+    await importUserCalendar(
+      ownerId,
+      [
+        {
+          uid: 'forged-flexibility',
+          title: 'Study',
+          kind: 'study',
+          flexible: true,
+          allDay: false,
+          completed: false,
+          start: '2027-04-05T09:00:00.000Z',
+          end: '2027-04-05T10:00:00.000Z',
+        },
+      ],
+      'ics-url',
+    )
+    const event = (await listUserEvents(ownerId, new Date(0).toISOString()))[0]
+    expect(event.flexible).toBe(false)
+    const ref = getTeamFirestore().collection('calendarEvents').doc(event.id)
+    expect((await ref.get()).data()?.flexible).toBe(false)
+    await ref.update({
+      flexible: true,
+      focusMove: {
+        token: 'synthetic-old-token',
+        start: event.start,
+        end: event.end,
+        previousStart: '2027-04-05T08:00:00.000Z',
+        previousEnd: event.start,
+      },
+    })
+    const before = (await ref.get()).data()
+    await expect(undoUserFocus(ownerId, event.id, 'synthetic-old-token')).rejects.toThrow(
+      'explicitly flexible',
+    )
+    expect((await ref.get()).data()).toEqual(before)
   }, 30000)
 })

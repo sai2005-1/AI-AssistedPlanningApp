@@ -4,6 +4,7 @@ const now = new Date('2027-04-05T08:00:00Z') // Monday
 const focus = {
   id: 'focus',
   kind: 'study',
+  flexible: true,
   start: '2027-04-05T09:00:00Z',
   end: '2027-04-05T11:00:00Z',
 }
@@ -39,7 +40,7 @@ describe('conflict-aware focus rescheduling', () => {
       rescheduleFocusBlock(focus, [fixed], new Date('2027-04-05T12:00:00Z')),
     ).toThrow('before noon')
     expect(() => rescheduleFocusBlock(fixed, [focus], now)).toThrow(
-      'Only an unfinished study',
+      'Only an unfinished explicitly flexible study',
     )
   })
   it('does not move a block without a conflict', () =>
@@ -74,4 +75,19 @@ it('uses the block timezone for the noon gate', () => {
   expect(() =>
     rescheduleFocusBlock(target, [exam], new Date('2027-04-05T16:00:00Z')),
   ).toThrow('before noon')
+})
+
+it.each([undefined, false])(
+  'does not infer flexibility from a study label (%s)',
+  (flexible) => {
+    expect(() => rescheduleFocusBlock({ ...focus, flexible }, [fixed], now)).toThrow(
+      'explicitly flexible',
+    )
+  },
+)
+it('keeps completed external review commitments occupied', () => {
+  const external = { ...fixed, kind: 'study', completed: true, flexible: false }
+  expect(rescheduleFocusBlock({ ...focus, flexible: true }, [external], now).start).toBe(
+    '2027-04-05T12:00:00.000Z',
+  )
 })

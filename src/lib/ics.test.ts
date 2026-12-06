@@ -501,3 +501,25 @@ describe('Stage 3 adversarial processing review', () => {
     ).toThrow('identity')
   })
 })
+
+describe('external review: explicit recurrence dates', () => {
+  it.each([
+    ['RDATE:20261209T150000Z', ''],
+    ['RDATE;VALUE=DATE:20261209', 'RRULE:FREQ=DAILY;COUNT=2'],
+    ['RDATE;VALUE=PERIOD:20261209T150000Z/PT1H', ''],
+  ])('rejects unsupported %s instead of silently losing occurrences', (rdate, rule) => {
+    expect(() =>
+      parseCalendar(
+        calendar(
+          event(
+            'UID:rdate',
+            'SUMMARY:Meeting',
+            'DTSTART:20261207T150000Z',
+            rdate,
+            ...(rule ? [rule] : []),
+          ),
+        ),
+      ),
+    ).toThrow(/RDATE.*expanded/i)
+  })
+})

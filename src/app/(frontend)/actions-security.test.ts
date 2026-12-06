@@ -6,11 +6,14 @@ const mocks = vi.hoisted(() => ({
   event: vi.fn(),
   workflow: vi.fn(),
   project: vi.fn(),
+  readCalendar: vi.fn(),
+  importCalendar: vi.fn(),
 }))
 vi.mock('@/lib/app-auth', () => ({ requireAppUser: mocks.auth }))
-vi.mock('@/lib/calendar-source', () => ({ readCalendarSource: vi.fn() }))
+vi.mock('@/lib/calendar-source', () => ({ readCalendarSource: mocks.readCalendar }))
 vi.mock('@/lib/app-data', () => ({
   createUserTask: mocks.task,
+  importUserCalendar: mocks.importCalendar,
   setUserTaskCompleted: mocks.complete,
   setUserEventCompleted: mocks.event,
   createWorkflow: mocks.workflow,
@@ -25,6 +28,7 @@ vi.mock('@/lib/team-deliverables', () => ({
 import { createTeamProjectAction } from './team-actions'
 import {
   createTaskAction,
+  importCalendarAction,
   setTaskCompletedAction,
   setCalendarEventCompletedAction,
 } from './actions'
@@ -96,4 +100,31 @@ it('rejects impossible team submission dates before creating a project', async (
   })
   expect(result).toMatchObject({ ok: false })
   expect(mocks.project).not.toHaveBeenCalled()
+})
+
+it('rejects an RDATE-containing feed before persisting any earlier event', async () => {
+  mocks.readCalendar.mockResolvedValue({
+    source: 'ics-file',
+    isCanvas: false,
+    text: [
+      'BEGIN:VCALENDAR',
+      'BEGIN:VEVENT',
+      'UID:first',
+      'SUMMARY:Class',
+      'DTSTART:20270405T090000Z',
+      'END:VEVENT',
+      'BEGIN:VEVENT',
+      'UID:second',
+      'SUMMARY:Meeting',
+      'DTSTART:20270405T100000Z',
+      'RDATE:20270406T100000Z',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n'),
+  })
+  expect(await importCalendarAction(new FormData())).toMatchObject({
+    ok: false,
+    error: expect.stringMatching(/RDATE.*expanded/i),
+  })
+  expect(mocks.importCalendar).not.toHaveBeenCalled()
 })

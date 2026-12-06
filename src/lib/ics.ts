@@ -1,6 +1,7 @@
 import { wallToDate } from './calendar-time'
 
 export type ParsedCalendarEvent = {
+  flexible?: boolean
   allDay: boolean
   completed: boolean
   description?: string
@@ -267,6 +268,10 @@ export function parseCalendar(source: string): {
     if (separator < 0) continue
     const [rawKey, ...rawParams] = line.slice(0, separator).split(';')
     const key = rawKey.toUpperCase()
+    if (key === 'RDATE')
+      throw new Error(
+        'Calendar RDATE recurrence additions are not supported. Export expanded events instead.',
+      )
     const params = Object.fromEntries(
       rawParams.map((parameter) => {
         const [name, ...parts] = parameter.split('=')

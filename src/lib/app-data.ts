@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { createHash } from 'node:crypto'
-import type { WriteBatch } from 'firebase-admin/firestore'
+import { FieldValue, type WriteBatch } from 'firebase-admin/firestore'
 import { getTeamFirestore } from './firebase-admin'
 import { calculateScore, type ScoreInput } from './scoring'
 import { detectCalendarCourse, normalizedCourseCode } from './calendar-course'
@@ -11,6 +11,7 @@ import {
   endOfPlanningWeek,
   rescheduleFocusBlock,
   scheduledTaskEvents,
+  isFlexibleStudyBlock,
   PlanningError,
 } from './focus-rescheduler'
 import type { WorkflowPlan } from './workflow-planner'
@@ -72,6 +73,8 @@ function eventFromSnapshot(
     allDay: Boolean(data.allDay),
     ...(typeof data.timeZone === 'string' ? { timeZone: data.timeZone } : {}),
     completed: Boolean(data.completed),
+    // External feeds and legacy records never gain flexibility from their title.
+    flexible: data.source === 'manual' && data.flexible === true,
     description: typeof data.description === 'string' ? data.description : undefined,
     end: String(data.end ?? ''),
     id,
@@ -330,6 +333,7 @@ export async function createWorkflow(
       for (const [index, event] of plan.events.entries())
         transaction.create(eventRefs[index], {
           ...event,
+          flexible: isFlexibleStudyBlock(event),
           completed: false,
           ownerId: userId,
           source: 'manual',
@@ -367,6 +371,7 @@ export async function createWorkflow(
   await commitInBatches(eventWrites, (batch, { event, reference }) => {
     const document: FirestoreCalendarEventDocument = {
       ...event,
+      flexible: isFlexibleStudyBlock(event),
       completed: false,
       ownerId: userId,
       source: 'manual',
@@ -568,6 +573,7 @@ export async function importUserCalendar(
     const course = courseForEvent.get(sourceKey)
     const document: FirestoreCalendarEventDocument = {
       ...event,
+      flexible: false,
       ...(course ? { courseId: course.id } : {}),
       ownerId: userId,
       source,
@@ -700,7 +706,7 @@ export async function replanUserTasks(
         return left.dueDate.localeCompare(right.dueDate) || right.score - left.score
       })
     const busy = events
-      .filter((event) => !(event.kind === 'study' && event.completed))
+      .filter((event) => !(isFlexibleStudyBlock(event) && event.completed))
       .map(
         (event) => [Date.parse(event.start), Date.parse(event.end)] as [number, number],
       )
@@ -738,6 +744,14 @@ export async function replanUserTasks(
       if (planned) {
         allocations.push([planned, planned + duration + 30 * 60_000])
         starts.push({ id: task.id, plannedStart: new Date(planned).toISOString() })
+      } else if (task.status === 'scheduled' || task.plannedStart !== undefined) {
+        // In the same transaction, retire the previous allocation if it no longer fits.
+        // Completed and calendar-linked study tasks were excluded above.
+        transaction.update(db.collection(TASKS).doc(task.id), {
+          plannedStart: FieldValue.delete(),
+          status: 'open',
+          updatedAt: new Date().toISOString(),
+        })
       }
     }
 
@@ -820,6 +834,8 @@ export async function undoUserFocus(userId: string, eventId: string, token: stri
       throw new PlanningError('Study block not found.')
     const data = snapshot.data()!,
       undo = data.focusMove
+    if (!isFlexibleStudyBlock(eventFromSnapshot(snapshot.id, data)))
+      throw new PlanningError('Only an explicitly flexible study block can be restored.')
     if (
       !undo ||
       undo.token !== token ||

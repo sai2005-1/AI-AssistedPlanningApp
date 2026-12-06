@@ -89,6 +89,7 @@ it('shows a detected conflict and supports reschedule followed by undo', async (
       start: '2027-04-05T09:00:00Z',
       end: '2027-04-05T11:00:00Z',
       kind: 'study' as const,
+      flexible: true,
       allDay: false,
       completed: false,
     },
@@ -161,6 +162,7 @@ it('detects a study conflict with focus time stored on a task', async () => {
         id: 'study',
         title: 'Study',
         kind: 'study' as const,
+        flexible: true,
         start: '2027-04-05T10:00:00Z',
         end: '2027-04-05T11:00:00Z',
         allDay: false,
@@ -213,5 +215,44 @@ it('counts a fixed exam as occupied time in the capacity forecast', async () => 
   } finally {
     await act(async () => root.unmount())
     vi.useRealTimers()
+  }
+})
+
+it('does not offer rescheduling for imported or legacy study-labelled commitments', async () => {
+  const host = document.createElement('div')
+  const root = createRoot(host)
+  try {
+    const events = [
+      {
+        id: 'external',
+        title: 'Required review seminar',
+        kind: 'study' as const,
+        start: '2027-04-05T09:00:00Z',
+        end: '2027-04-05T10:00:00Z',
+        allDay: false,
+        completed: false,
+      },
+      {
+        id: 'fixed-class',
+        title: 'Class',
+        kind: 'class' as const,
+        start: '2027-04-05T09:00:00Z',
+        end: '2027-04-05T10:00:00Z',
+        allDay: false,
+        completed: false,
+      },
+    ]
+    await act(async () =>
+      root.render(
+        <CalendarScreen courses={courses} events={events} onImported={vi.fn()} />,
+      ),
+    )
+    expect(
+      [...host.querySelectorAll('button')].some(
+        (button) => button.textContent === 'Auto-reschedule',
+      ),
+    ).toBe(false)
+  } finally {
+    await act(async () => root.unmount())
   }
 })

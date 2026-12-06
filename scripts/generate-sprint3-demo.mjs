@@ -46,8 +46,10 @@ const event = (uid, title, start, end) =>
     `DTEND;TZID=UTC:${stamp(end).slice(0, -1)}`,
     'END:VEVENT',
   ].join('\r\n')
-const conflictOffset = asOf.getUTCHours() < 9 ? 0 : 1
-const conflictStart = dated(conflictOffset, 10)
+// Match the first app-generated exam block (08:00, exam date minus 12 days).
+// Imported review/medical commitments stay fixed even when their title says review.
+const conflictOffset = 2
+const conflictStart = dated(conflictOffset, 9)
 const monday = new Date(day)
 monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7))
 const nextMonday = new Date(monday)
@@ -91,7 +93,10 @@ const manifest = {
     file: 'conflict.ics',
     readyForCurrentWeekDemoAtReferenceClock: conflictReady,
     startUtc: conflictStart.toISOString(),
-    expectedMoveInOtherwiseEmptyWorkspaceUtc: dated(conflictOffset, 12).toISOString(),
+    expectedMoveInOtherwiseEmptyWorkspaceUtc: dated(conflictOffset, 10).toISOString(),
+    movableBlock:
+      'The explicitly flexible 08:00 exam block generated in Signal, not either imported event.',
+    importedEventsAreFixed: true,
     cutoffUtc: dated(conflictOffset, 12).toISOString(),
     note: conflictReady
       ? 'Recheck the actual clock before recording; other allocations can change the earliest slot.'
@@ -128,15 +133,15 @@ await Promise.all([
     calendar([
       event(
         `study-${dateKey}`,
-        'Study focus block',
+        'Required review seminar',
         conflictStart,
-        dated(conflictOffset, 13),
+        dated(conflictOffset, 10),
       ),
       event(
         `fixed-${dateKey}`,
         'Medical appointment',
-        dated(conflictOffset, 11),
-        dated(conflictOffset, 12),
+        conflictStart,
+        dated(conflictOffset, 10),
       ),
     ]),
   ),

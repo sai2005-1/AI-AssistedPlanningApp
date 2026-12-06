@@ -1,0 +1,45 @@
+{
+  "baseline_commit": "c6d7655c9a16bd1fa4cbe7260d89452e956c50d0",
+  "method": "Added regression tests before changing production code; retained failures; corrected source and adapted positive fixtures to explicitly generated local flexible blocks.",
+  "before": {
+    "unit": {
+      "exit": 1,
+      "failed": 8,
+      "passed": 90,
+      "log": "01-before-unit.txt"
+    },
+    "firebase": {
+      "exit": 1,
+      "failed": 3,
+      "passed": 19,
+      "log": "02-before-firebase.txt"
+    }
+  },
+  "after_targeted": {
+    "unit": {
+      "exit": 0,
+      "passed": 111,
+      "log": "03-after-unit.txt"
+    },
+    "firebase": {
+      "exit": 0,
+      "passed": 23,
+      "log": "04-after-firebase.txt"
+    },
+    "typecheck_exit": 0,
+    "lint_exit": 0,
+    "format_check_exit": 0,
+    "isolation_exit": 0,
+    "diff_check_exit": 0
+  },
+  "synthetic_demo": {
+    "reference_clock": "2027-04-05T08:00:00Z",
+    "result": "Two fixed imported events overlap a generated explicitly flexible exam block; earliest move equals manifest (2027-04-07T10:00:00.000Z).",
+    "fixture_generator": "scripts/generate-sprint3-demo.mjs",
+    "backend_or_provider_access": false,
+    "manual_demonstration": "not performed",
+    "execution": "tsx initially sandbox EPERM for local IPC; approved outside-sandbox retry exit 0"
+  },
+  "skills_context": "Required payload-framework/nextjs-docs skills absent from available tools/catalog and filesystem search. Installed Next use-client guide read directly; no Payload schema/config/data/tooling modifications.",
+  "recorded_at_utc": "2026-12-06T02:54:07.791580+00:00"
+}

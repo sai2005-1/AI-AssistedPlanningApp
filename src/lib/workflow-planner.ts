@@ -12,6 +12,7 @@ export type PlannedTask = {
 }
 
 export type PlannedEvent = {
+  flexible?: boolean
   description?: string
   microReviews?: string[]
   timeZone?: string
@@ -206,6 +207,7 @@ export function buildExamPlan(prompt: string, now = new Date()): WorkflowPlan {
       start: session.toISOString(),
       end,
       kind: 'study',
+      flexible: true,
       title,
       description: microReviews.join('\n'),
       microReviews,

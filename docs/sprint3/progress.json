@@ -2,7 +2,7 @@
   "tracker_version": "1.0.0",
   "created_on": "2026-12-04",
   "last_updated_on": "2026-12-05",
-  "state": "stage4_local_package_complete_submission_gates_pending",
+  "state": "post_publication_targeted_review_in_progress",
   "assignment": {
     "name": "ITSC 3155 Signal Sprint 3",
     "total_points": 100,
@@ -1436,6 +1436,11 @@
       "date": "2026-12-05",
       "author": "Codex",
       "change": "Committed verified local Stage 4 package at 02e26aa (43 documentation/evidence files). Closing checks record source/history preservation and tracker quality. Local package assembled; all human/manual/production/team/remote/submission gates remain pending. No source changes or awarded points."
+    },
+    {
+      "date": "2026-12-05",
+      "author": "Codex",
+      "change": "User reports three external-review hypotheses at published c6d7655. Claim targeted S3-06/13/14/17/20 follow-up; tests first, no human contribution/approval inferred. Existing stage evidence preserved. Branch-only correction push authorized."
     }
   ],
   "stage2_report": "docs/sprint3/stage2-report.md",
@@ -1558,5 +1563,19 @@
     ],
     "package_commit": "02e26aa321e719a06d59330beecae0dbdb0f8d72",
     "closing_evidence": "docs/sprint3/evidence/stage4/closing-checks.txt"
+  },
+  "external_review_corrections": {
+    "baseline": "c6d7655c9a16bd1fa4cbe7260d89452e956c50d0",
+    "branch": "sprint3/final-delivery",
+    "owner": "Codex (AI assistance; human reviewer unassigned)",
+    "tasks": [
+      "S3-06",
+      "S3-13",
+      "S3-14",
+      "S3-17",
+      "S3-20"
+    ],
+    "scope": "Reproduce/correct stale allocations, implicit imported-event flexibility and ignored RDATE. User authorizes targeted corrections and branch-only push; no merge/deploy/force push.",
+    "status": "investigating"
   }
 }

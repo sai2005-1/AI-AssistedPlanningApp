@@ -38,7 +38,11 @@ import {
 
 import TeamDeliverables from './team-deliverables'
 import ExamPlanner from './exam-planner'
-import { overlaps, scheduledTaskEvents } from '@/lib/focus-rescheduler'
+import {
+  overlaps,
+  scheduledTaskEvents,
+  isFlexibleStudyBlock,
+} from '@/lib/focus-rescheduler'
 
 import type { AssignmentType, ClassLevel } from '@/lib/scoring'
 
@@ -79,6 +83,7 @@ export type TaskView = {
 }
 
 export type CalendarEventView = {
+  flexible?: boolean
   microReviews?: string[]
   allDay: boolean
   completed: boolean
@@ -960,11 +965,11 @@ export function CalendarScreen({
                       </details>
                     ) : null}
                   </div>
-                  {event.kind === 'study' &&
+                  {isFlexibleStudyBlock(event) &&
                     conflictEvents.some(
                       (other) =>
                         other.id !== event.id &&
-                        !(other.kind === 'study' && other.completed) &&
+                        !(isFlexibleStudyBlock(other) && other.completed) &&
                         overlaps(event, other),
                     ) && (
                       <div className="grid gap-1 text-xs text-[var(--red)]">
@@ -1049,7 +1054,7 @@ export function TimeScreen({
 
       const intervals = events
 
-        .filter((event) => !(event.kind === 'study' && event.completed))
+        .filter((event) => !(isFlexibleStudyBlock(event) && event.completed))
 
         .map((event) => [
           Math.max(windowStart.getTime(), new Date(event.start).getTime()),
