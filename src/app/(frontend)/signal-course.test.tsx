@@ -12,7 +12,7 @@ vi.mock('./auth-actions', () => ({ logoutAction: vi.fn() }))
 vi.mock('./team-deliverables', () => ({ default: () => null }))
 vi.mock('./advisor-actions', () => ({ advisorChatAction: vi.fn() }))
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }))
-import { CalendarScreen, QuickAdd } from './signal-app'
+import { CalendarScreen, QuickAdd, TimeScreen } from './signal-app'
 const courses = [
   {
     id: 'owned-course',
@@ -130,5 +130,88 @@ it('shows a detected conflict and supports reschedule followed by undo', async (
     expect(host.textContent).toContain('Restored focus')
   } finally {
     await act(async () => root.unmount())
+  }
+})
+it('detects a study conflict with focus time stored on a task', async () => {
+  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+  const host = document.createElement('div')
+  const root = createRoot(host)
+  try {
+    const tasks = [
+      {
+        id: 'planned-task',
+        title: 'Allocated task',
+        status: 'scheduled' as const,
+        plannedStart: '2027-04-05T10:00:00Z',
+        estimatedMinutes: 60,
+        academicValue: 60,
+        assignmentType: 'project' as const,
+        careerValue: 50,
+        classLevel: '3000' as const,
+        consequence: 60,
+        goalAlignment: 50,
+        neglectFactor: 30,
+        score: 60,
+        urgency: 60,
+        workload: 25,
+      },
+    ]
+    const events = [
+      {
+        id: 'study',
+        title: 'Study',
+        kind: 'study' as const,
+        start: '2027-04-05T10:00:00Z',
+        end: '2027-04-05T11:00:00Z',
+        allDay: false,
+        completed: false,
+      },
+    ]
+    await act(async () =>
+      root.render(
+        <CalendarScreen
+          courses={courses}
+          events={events}
+          tasks={tasks}
+          onImported={vi.fn()}
+        />,
+      ),
+    )
+    expect(host.textContent).toContain('Calendar conflict')
+    expect(
+      [...host.querySelectorAll('button')].some(
+        (button) => button.textContent === 'Auto-reschedule',
+      ),
+    ).toBe(true)
+  } finally {
+    await act(async () => root.unmount())
+  }
+})
+
+it('counts a fixed exam as occupied time in the capacity forecast', async () => {
+  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2027-04-05T08:00:00Z'))
+  const host = document.createElement('div')
+  const root = createRoot(host)
+  try {
+    const events = [
+      {
+        id: 'exam',
+        title: 'Fixed exam',
+        kind: 'deadline' as const,
+        start: '2027-04-05T09:00:00Z',
+        end: '2027-04-05T10:00:00Z',
+        allDay: false,
+        completed: false,
+      },
+    ]
+    await act(async () =>
+      root.render(<TimeScreen events={events} tasks={[]} onReplanned={vi.fn()} />),
+    )
+    expect(host.querySelector('.timeline-row')?.textContent).toContain('11h free')
+  } finally {
+    await act(async () => root.unmount())
+    vi.useRealTimers()
   }
 })

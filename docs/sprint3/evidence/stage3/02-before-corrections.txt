@@ -1,0 +1,169 @@
+
+ RUN  v5.1.0 <repo>
+
+ ❯ src/app/(frontend)/actions-security.test.ts (15 tests | 11 failed) 12ms
+   ❯ untrusted action boundary review (15)
+     × returns a structured validation error and never writes for 0 4ms
+     × returns a structured validation error and never writes for 3 2ms
+     × returns a structured validation error and never writes for 4 0ms
+     × returns a structured validation error and never writes for 5 1ms
+     × returns a structured validation error and never writes for 6 0ms
+     × rejects a non-string task identity 0 without throwing 0ms
+     × rejects a non-string task identity 1 without throwing 0ms
+     × rejects a non-string task identity 2 without throwing 0ms
+     × rejects a non-string calendar identity 0 before persistence 0ms
+     × rejects a non-string calendar identity 1 before persistence 0ms
+     × rejects a non-string calendar identity 2 before persistence 0ms
+ ❯ src/lib/ics.test.ts (63 tests | 3 failed) 119ms
+   ❯ Stage 3 adversarial processing review (3)
+     × counts comma-separated exclusions against a global work limit 32ms
+     × rejects unsupported recurrence overrides rather than duplicating the original and moved occurrence 0ms
+     × rejects an excessively long identity instead of amplifying hashing and database work 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/ics.test.ts > Stage 3 adversarial processing review > counts comma-separated exclusions against a global work limit
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ src/lib/ics.test.ts:473:7
+    471|         ),
+    472|       ),
+    473|     ).toThrow('work limit')
+       |       ^
+    474|   })
+    475|   it('rejects unsupported recurrence overrides rather than duplicating…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  src/lib/ics.test.ts > Stage 3 adversarial processing review > rejects unsupported recurrence overrides rather than duplicating the original and moved occurrence
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ src/lib/ics.test.ts:487:7
+    485|         ),
+    486|       ),
+    487|     ).toThrow('override')
+       |       ^
+    488|   })
+    489|   it('rejects an excessively long identity instead of amplifying hashi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  src/lib/ics.test.ts > Stage 3 adversarial processing review > rejects an excessively long identity instead of amplifying hashing and database work
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ src/lib/ics.test.ts:501:7
+    499|         ),
+    500|       ),
+    501|     ).toThrow('identity')
+       |       ^
+    502|   })
+    503| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  src/app/(frontend)/actions-security.test.ts > untrusted action boundary review > returns a structured validation error and never writes for 0
+AssertionError: promise rejected "TypeError: Cannot read properties of null…" instead of resolving
+ ❯ src/app/(frontend)/actions-security.test.ts:43:51
+     41|     { ...task, ownerId: 'other-account' },
+     42|   ])('returns a structured validation error and never writes for %#', …
+     43|     await expect(createTaskAction(input as never)).resolves.toMatchObj…
+       |                                                   ^
+     44|     expect(mocks.task).not.toHaveBeenCalled()
+     45|   })
+
+Caused by: TypeError: Cannot read properties of null (reading 'title')
+ ❯ Module.createTaskAction src/app/(frontend)/actions.ts:67:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  src/app/(frontend)/actions-security.test.ts > untrusted action boundary review > returns a structured validation error and never writes for 3
+ FAIL  src/app/(frontend)/actions-security.test.ts > untrusted action boundary review > returns a structured validation error and never writes for 4
+ FAIL  src/app/(frontend)/actions-security.test.ts > untrusted action boundary review > returns a structured validation error and never writes for 5
+ FAIL  src/app/(frontend)/actions-security.test.ts > untrusted action boundary review > returns a structured validation error and never writes for 6
+AssertionError: expected { ok: true, …(2) } to match object { ok: false }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ src/app/(frontend)/actions-security.test.ts:43:51
+     41|     { ...task, ownerId: 'other-account' },
+     42|   ])('returns a structured validation error and never writes for %#', …
+     43|     await expect(createTaskAction(input as never)).resolves.toMatchObj…
+       |                                                   ^
+     44|     expect(mocks.task).not.toHaveBeenCalled()
+     45|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  src/app/(frontend)/actions-security.test.ts > untrusted action boundary review > rejects a non-string task identity 0 without throwing
+ FAIL  src/app/(frontend)/actions-security.test.ts > untrusted action boundary review > rejects a non-string task identity 1 without throwing
+ FAIL  src/app/(frontend)/actions-security.test.ts > untrusted action boundary review > rejects a non-string task identity 2 without throwing
+AssertionError: promise rejected "TypeError: id.startsWith is not a function" instead of resolving
+ ❯ src/app/(frontend)/actions-security.test.ts:49:65
+     47|     'rejects a non-string task identity %# without throwing',
+     48|     async (input) => {
+     49|       await expect(setTaskCompletedAction(input as never, true)).resol…
+       |                                                                 ^
+     50|         ok: false,
+     51|       })
+
+Caused by: TypeError: id.startsWith is not a function
+ ❯ Module.setTaskCompletedAction src/app/(frontend)/actions.ts:277:36
+ ❯ src/app/(frontend)/actions-security.test.ts:49:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  src/app/(frontend)/actions-security.test.ts > untrusted action boundary review > rejects a non-string calendar identity 0 before persistence
+ FAIL  src/app/(frontend)/actions-security.test.ts > untrusted action boundary review > rejects a non-string calendar identity 1 before persistence
+ FAIL  src/app/(frontend)/actions-security.test.ts > untrusted action boundary review > rejects a non-string calendar identity 2 before persistence
+AssertionError: expected { ok: true, data: undefined, …(1) } to match object { ok: false }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ src/app/(frontend)/actions-security.test.ts:60:8
+     58|       await expect(
+     59|         setCalendarEventCompletedAction(input as never, true),
+     60|       ).resolves.toMatchObject({ ok: false })
+       |        ^
+     61|       expect(mocks.event).not.toHaveBeenCalled()
+     62|     },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  14 failed | 64 passed (78)
+   Start at  02:25:21
+   Duration  267ms (tests 57%, transform 31%, import 9%, worker 2%)
+

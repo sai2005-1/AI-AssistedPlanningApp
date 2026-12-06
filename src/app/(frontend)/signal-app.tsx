@@ -38,7 +38,7 @@ import {
 
 import TeamDeliverables from './team-deliverables'
 import ExamPlanner from './exam-planner'
-import { overlaps } from '@/lib/focus-rescheduler'
+import { overlaps, scheduledTaskEvents } from '@/lib/focus-rescheduler'
 
 import type { AssignmentType, ClassLevel } from '@/lib/scoring'
 
@@ -743,11 +743,13 @@ function ScoreScreen({ task }: { task?: TaskView }) {
 }
 
 export function CalendarScreen({
+  tasks = [],
   courses,
   events,
 
   onImported,
 }: {
+  tasks?: TaskView[]
   courses: AppCourse[]
   events: CalendarEventView[]
 
@@ -764,6 +766,10 @@ export function CalendarScreen({
 
   const fileRef = useRef<HTMLInputElement>(null)
 
+  const conflictEvents = [
+    ...events,
+    ...scheduledTaskEvents(tasks, new Set(events.map((event) => event.id))),
+  ]
   const upcomingEvents = events.filter((event) => !event.completed)
 
   function importCalendar(formData: FormData) {
@@ -955,7 +961,7 @@ export function CalendarScreen({
                     ) : null}
                   </div>
                   {event.kind === 'study' &&
-                    events.some(
+                    conflictEvents.some(
                       (other) =>
                         other.id !== event.id &&
                         !(other.kind === 'study' && other.completed) &&
@@ -1000,7 +1006,7 @@ export function CalendarScreen({
   )
 }
 
-function TimeScreen({
+export function TimeScreen({
   events,
 
   onReplanned,
@@ -1043,7 +1049,7 @@ function TimeScreen({
 
       const intervals = events
 
-        .filter((event) => event.kind !== 'deadline' && !event.completed)
+        .filter((event) => !(event.kind === 'study' && event.completed))
 
         .map((event) => [
           Math.max(windowStart.getTime(), new Date(event.start).getTime()),
@@ -2088,7 +2094,12 @@ export default function SignalApp({
             <ScoreScreen task={upcomingTasks[selected] ?? upcomingTasks[0]} />
           )}
           {screen === 'calendar' && (
-            <CalendarScreen courses={courses} events={events} onImported={refresh} />
+            <CalendarScreen
+              courses={courses}
+              events={events}
+              tasks={tasks}
+              onImported={refresh}
+            />
           )}
           {screen === 'time' && (
             <TimeScreen events={events} onReplanned={refresh} tasks={tasks} />

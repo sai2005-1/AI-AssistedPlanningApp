@@ -91,6 +91,12 @@ function expandEvent(
   const summary = clean(raw.SUMMARY?.value)
   if (!parsedStart || !summary || raw.STATUS?.value.toUpperCase() === 'CANCELLED')
     return []
+  if (raw['RECURRENCE-ID'])
+    throw new Error(
+      'Calendar recurrence overrides are not supported. Export expanded events instead.',
+    )
+  if ((raw.UID?.value.length ?? 0) > 1024)
+    throw new Error('Calendar event identity exceeds 1,024 characters.')
   const parsedEnd = parseDate(raw.DTEND)
   const parsedDuration = raw.DURATION?.value.match(
     /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/,
@@ -132,18 +138,20 @@ function expandEvent(
     start: start.toISOString(),
   })
 
-  const exclusions = new Set(
-    Object.entries(raw)
-      .filter(([key]) => key.startsWith('EXDATE'))
-      .flatMap(([, property]) =>
-        property.value
-          .split(',')
-          .map((value) =>
-            parseDate({ params: property.params, value })?.date.toISOString(),
-          )
-          .filter(Boolean),
-      ),
-  )
+  const exclusions = new Set<string>()
+  for (const [key, property] of Object.entries(raw)) {
+    if (!key.startsWith('EXDATE')) continue
+    const values = property.value.split(',')
+    if (values.length > budget.remaining)
+      throw new Error(
+        'Calendar processing work limit exceeded. Export a smaller calendar.',
+      )
+    budget.remaining -= values.length
+    for (const value of values) {
+      const date = parseDate({ params: property.params, value })
+      if (date) exclusions.add(date.date.toISOString())
+    }
+  }
   if (!raw.RRULE)
     return exclusions.has(parsedStart.date.toISOString())
       ? []

@@ -1,0 +1,9 @@
+2026-12-06T01:18:16.756244+00:00
+Browser skill: setup/selection returned "No browser is available". Followed troubleshooting; available-browser list was [].
+Local curl --max-time 10 -I request used PORT/default 3000: exit 7.
+Approved outside-sandbox localhost:3000 retry: exit 7, connection refused.
+command -v figma: exit 1 (CLI absent).
+pnpm build: exit 1 before compilation; see 16-build-attempt.txt.
+No authenticated page, screenshot or production route table was obtained.
+No dev server, replacement backend, dummy platform configuration, deployment or publication was attempted.
+Verify production delivery remains pending, independently of passing mocked UI and emulator tests.

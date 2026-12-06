@@ -23,7 +23,7 @@ function user(): AppUser {
     collection: 'users',
     email: `${id}@example.test`,
     name: `Synthetic ${id}`,
-    username: `test-${id}`,
+    username: `u_${id.replaceAll('-', '').slice(0, 20)}`,
     role: 'student',
   }
   users.push(result)
@@ -195,6 +195,45 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)(
       expect((await loadTeamProjectBoard(newcomer.id, project.id)).members).toHaveLength(
         2,
       )
+    }, 30000)
+
+    it('supports legitimate owner edits, reassignment and enrolled name discovery', async () => {
+      const owner = user(),
+        teammate = user()
+      await loadTeamWorkspace(teammate)
+      expect(
+        (await searchDirectory(owner, teammate.name)).map((entry) => entry.id),
+      ).toContain(teammate.id)
+      const project = await createTeamProject(owner, projectInput)
+      projects.push(project.id)
+      await addProjectMember(owner, project.id, teammate.username)
+      const input = {
+        title: 'Draft',
+        description: 'Initial draft',
+        assigneeId: owner.id,
+        dueAt,
+      }
+      const item = await createProjectDeliverable(owner, project.id, input)
+      await updateProjectDeliverable(owner, project.id, item.id, {
+        ...input,
+        title: 'Edited draft',
+        description: 'Reassigned synthetic work',
+        assigneeId: teammate.id,
+      })
+      await updateTeamProject(owner, project.id, {
+        ...projectInput,
+        title: 'Edited proposal',
+      })
+      const reloaded = await loadTeamProjectBoard(teammate.id, project.id)
+      expect(reloaded.project.title).toBe('Edited proposal')
+      expect(
+        reloaded.deliverables.find((deliverable) => deliverable.id === item.id),
+      ).toMatchObject({
+        title: 'Edited draft',
+        description: 'Reassigned synthetic work',
+        assigneeId: teammate.id,
+        dueAt,
+      })
     }, 30000)
   },
 )

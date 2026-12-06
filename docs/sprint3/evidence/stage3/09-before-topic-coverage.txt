@@ -1,0 +1,82 @@
+
+ RUN  v5.1.0 <repo>
+
+ ❯ src/lib/workflow-planner.test.ts (13 tests | 2 failed) 40ms
+   × covers every supplied topic when the exam has more than ten topic areas 5ms
+   × reports an excessive topic list rather than silently discarding topics 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/workflow-planner.test.ts > covers every supplied topic when the exam has more than ten topic areas
+AssertionError: expected 'Active recall: Topic1\nSpaced recall:…' to match /\bTopic11\b/
+
+- Expected:
+/\bTopic11\b/
+
++ Received:
+"Active recall: Topic1
+Spaced recall: Topic20
+Make or review summary cards
+Active recall: Topic2
+Spaced recall: Topic1
+Make or review summary cards
+Active recall: Topic3
+Spaced recall: Topic2
+Make or review summary cards
+Active recall: Topic4
+Spaced recall: Topic3
+Make or review summary cards
+Active recall: Topic5
+Spaced recall: Topic4
+Make or review summary cards
+Active recall: Topic6
+Spaced recall: Topic5
+Make or review summary cards
+Active recall: Topic7
+Spaced recall: Topic6
+Make or review summary cards
+Active recall: Topic8
+Spaced recall: Topic7
+Make or review summary cards
+Active recall: Topic9
+Spaced recall: Topic8
+Make or review summary cards
+Active recall: Topic10
+Spaced recall: Topic9
+Make or review summary cards"
+
+ ❯ src/lib/workflow-planner.test.ts:69:51
+     67|     .flatMap((event) => event.microReviews ?? [])
+     68|     .join('\n')
+     69|   for (const topic of topics) expect(activeGoals).toMatch(new RegExp(`…
+       |                                                   ^
+     70| })
+     71| it('reports an excessive topic list rather than silently discarding to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/workflow-planner.test.ts > reports an excessive topic list rather than silently discarding topics
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ src/lib/workflow-planner.test.ts:78:5
+     76|       now,
+     77|     ),
+     78|   ).toThrow('20 topics')
+       |     ^
+     79| })
+     80|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  04:41:16
+   Duration  216ms (tests 48%, transform 33%, import 14%, worker 5%)
+

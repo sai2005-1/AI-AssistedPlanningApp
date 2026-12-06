@@ -2,6 +2,7 @@
 
 import { readCalendarSource } from '@/lib/calendar-source'
 import { PlanningError } from '@/lib/focus-rescheduler'
+import { parseUserDate } from '@/lib/user-date'
 import { parseCalendar } from '@/lib/ics'
 import type { AssignmentType, ClassLevel } from '@/lib/scoring'
 import { requireAppUser } from '@/lib/app-auth'
@@ -60,18 +61,55 @@ function asNumber(value: unknown, fallback: number, min = 0, max = 100) {
 }
 
 export async function createTaskAction(
-  input: NewTask,
+  value: unknown,
 ): Promise<ActionResult<{ id: string }>> {
   const appUser = await requireAppUser()
   if (!appUser) return { ok: false, error: 'Sign in to add tasks.' }
+  if (!value || typeof value !== 'object' || Array.isArray(value))
+    return { ok: false, error: 'The task details are invalid.' }
+  const values = value as Record<string, unknown>
+  const allowed = [
+    'title',
+    'assignmentType',
+    'classLevel',
+    'courseId',
+    'dueDate',
+    'estimatedMinutes',
+    'careerAlignment',
+    'consequence',
+    'goalAlignment',
+  ]
+  if (Object.keys(values).some((key) => !allowed.includes(key)))
+    return { ok: false, error: 'The task details contain unsupported fields.' }
+  if (
+    typeof values.estimatedMinutes !== 'number' ||
+    !Number.isFinite(values.estimatedMinutes)
+  )
+    return { ok: false, error: 'Enter a valid task duration.' }
+  for (const field of ['careerAlignment', 'consequence', 'goalAlignment']) {
+    if (
+      values[field] !== undefined &&
+      (typeof values[field] !== 'number' || !Number.isFinite(values[field]))
+    )
+      return { ok: false, error: 'The task scores must be finite numbers.' }
+  }
+  if (
+    values.courseId !== undefined &&
+    (typeof values.courseId !== 'string' ||
+      !/^[A-Za-z0-9_-]{1,128}$/.test(values.courseId))
+  )
+    return { ok: false, error: 'Choose a valid course.' }
+  if (values.dueDate !== undefined && typeof values.dueDate !== 'string')
+    return { ok: false, error: 'Enter a valid deadline.' }
+  const input = values as unknown as NewTask
   const title = typeof input.title === 'string' ? input.title.trim().slice(0, 160) : ''
   if (!title) return { ok: false, error: 'Give the task a title.' }
   if (!taskTypes.has(input.assignmentType))
     return { ok: false, error: 'Unknown assignment type.' }
   if (!classLevels.has(input.classLevel))
     return { ok: false, error: 'Unknown class level.' }
-  const dueDate = input.dueDate ? new Date(input.dueDate) : null
-  if (dueDate && Number.isNaN(dueDate.getTime())) {
+  const dueDate = input.dueDate ? parseUserDate(input.dueDate) : null
+  if (input.dueDate && !dueDate) {
     return { ok: false, error: 'The deadline could not be read.' }
   }
 
@@ -274,7 +312,11 @@ export async function setTaskCompletedAction(
   id: string,
   completed: boolean,
 ): Promise<ActionResult<{ completed: boolean; id: string }>> {
-  if (!id || id.length > 100 || id.startsWith('calendar-')) {
+  if (
+    typeof id !== 'string' ||
+    !/^[A-Za-z0-9_-]{1,100}$/.test(id) ||
+    id.startsWith('calendar-')
+  ) {
     return { ok: false, error: 'That task is invalid.' }
   }
   try {
@@ -357,7 +399,7 @@ export async function setCalendarEventCompletedAction(
   id: string,
   completed: boolean,
 ): Promise<ActionResult<{ completed: boolean; id: string }>> {
-  if (!id || id.length > 100)
+  if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,100}$/.test(id))
     return { ok: false, error: 'That calendar event is invalid.' }
   try {
     const appUser = await requireAppUser()

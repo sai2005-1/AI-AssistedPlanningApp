@@ -1,0 +1,76 @@
+
+> figma-make-app@0.0.0 test:firebase <repo>
+> firebase emulators:exec --project demo-signal --only auth,firestore "vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts src/lib/advisor-quota.test.ts src/lib/team-deliverables.test.ts"
+
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-signal", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts src/lib/advisor-quota.test.ts src/lib/team-deliverables.test.ts
+
+ RUN  v5.1.0 <repo>
+
+(node:83518) MetadataLookupWarning: received unexpected error = All promises were rejected code = ETIMEDOUT, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:83517) MetadataLookupWarning: received unexpected error = All promises were rejected code = ETIMEDOUT, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:83516) MetadataLookupWarning: received unexpected error = All promises were rejected code = ETIMEDOUT, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ src/lib/app-data.test.ts (10 tests | 2 failed) 7322ms
+   ❯ Firestore app-data repository (10)
+     × does not reschedule a calendar focus block into focus time already allocated on a task 41ms
+     × serializes course deletion with task creation so a checked course cannot disappear before save 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/app-data.test.ts > Firestore app-data repository > does not reschedule a calendar focus block into focus time already allocated on a task
+AssertionError: expected '2027-04-05T10:00:00.000Z' to be '2027-04-05T11:00:00.000Z' // Object.is equality
+
+Expected: "2027-04-05T11:00:00.000Z"
+Received: "2027-04-05T10:00:00.000Z"
+
+ ❯ src/lib/app-data.test.ts:390:25
+    388|       new Date('2027-04-05T08:00:00Z'),
+    389|     )
+    390|     expect(moved.start).toBe('2027-04-05T11:00:00.000Z')
+       |                         ^
+    391|     expect(
+    392|       (await listUserTasks(ownerId)).find((t) => t.id === task.id)?.pl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/app-data.test.ts > Firestore app-data repository > serializes course deletion with task creation so a checked course cannot disappear before save
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/app-data.test.ts:467:9
+    465|       expect(
+    466|         savedCourse.exists || tasks.every((task) => task.courseId !== …
+    467|       ).toBe(true)
+       |         ^
+    468|     } finally {
+    469|       txSpy.mockRestore()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 13 passed (15)
+   Start at  02:46:11
+   Duration  8.23s (tests 89%, import 10%, transform 1%)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "vitest run src/lib/app-data.test.ts src/lib/firebase-auth.test.ts src/lib/advisor-quota.test.ts src/lib/team-deliverables.test.ts" exited with code 1
+ ELIFECYCLE  Command failed with exit code 1.

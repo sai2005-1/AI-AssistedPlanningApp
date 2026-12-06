@@ -42,5 +42,17 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)(
         await independent.terminate()
       }
     }, 30000)
+
+    it('rejects corrupted active quota state without resetting its budget', async () => {
+      const id = user(),
+        db = getTeamFirestore(),
+        now = Date.now()
+      const ref = db
+        .collection('advisorQuotas')
+        .doc(createHash('sha256').update(id).digest('hex'))
+      await ref.set({ count: 0.5, resetAt: now + 60_000 })
+      await expect(takeAdvisorQuota(id, db, now)).rejects.toThrow('Invalid quota state')
+      expect((await ref.get()).data()?.count).toBe(0.5)
+    })
   },
 )

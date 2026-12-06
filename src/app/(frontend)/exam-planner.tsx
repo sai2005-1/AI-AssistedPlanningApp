@@ -51,7 +51,15 @@ export default function ExamPlanner({ onSaved }: { onSaved: (message: string) =>
   return (
     <details className="mx-4 my-3 rounded border border-[var(--line)] p-3 text-sm">
       <summary className="cursor-pointer">Configure exam study plan</summary>
-      <form onSubmit={generate} className="mt-3 grid gap-3 sm:grid-cols-2">
+      <form
+        onSubmit={generate}
+        onChange={() => {
+          setPreview(undefined)
+          setReplace(false)
+          setStatus('Preview the updated exam before approving any changes.')
+        }}
+        className="mt-3 grid gap-3 sm:grid-cols-2"
+      >
         <label className="grid gap-1">
           Exam name
           <input required name="name" maxLength={160} className={inputClass} />

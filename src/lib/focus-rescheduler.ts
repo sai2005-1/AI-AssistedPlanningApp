@@ -84,3 +84,36 @@ export function rescheduleFocusBlock(
     'No full study slot remains this week. Try shorter split sessions or plan next week manually.',
   )
 }
+
+// Replanning stores Quick Add focus time on tasks. These intervals must also
+// participate in collision detection; calendar-linked tasks already have a block.
+export function scheduledTaskEvents(
+  tasks: Array<{
+    id: string
+    status: string
+    plannedStart?: string
+    estimatedMinutes: number
+    calendarEventId?: string
+  }>,
+  calendarIds: ReadonlySet<string>,
+): FocusEvent[] {
+  return tasks.flatMap((task) => {
+    if (
+      task.status !== 'scheduled' ||
+      !task.plannedStart ||
+      (task.calendarEventId && calendarIds.has(task.calendarEventId))
+    )
+      return []
+    const start = Date.parse(task.plannedStart)
+    if (!Number.isFinite(start) || !Number.isFinite(task.estimatedMinutes)) return []
+    const duration = Math.max(30, Math.min(240, task.estimatedMinutes)) * 60_000
+    return [
+      {
+        id: `task:${task.id}`,
+        kind: 'task-focus',
+        start: new Date(start).toISOString(),
+        end: new Date(start + duration).toISOString(),
+      },
+    ]
+  })
+}

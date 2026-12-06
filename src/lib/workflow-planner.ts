@@ -152,8 +152,9 @@ export function buildExamPlan(prompt: string, now = new Date()): WorkflowPlan {
     .split(/[,;]+/)
     .map((topic) => topic.trim().slice(0, 100))
     .filter(Boolean)
-    .slice(0, 20)
   if (!topics.length) throw new Error('Enter at least one topic.')
+  if (topics.length > 20)
+    throw new Error('Use at most 20 topics, or combine related topic areas.')
   const hours = Number(field('hours(?:/day)?') ?? 2)
   if (!Number.isFinite(hours) || hours < 0.5 || hours > 8)
     throw new Error('Choose between 0.5 and 8 study hours per day.')
@@ -166,6 +167,10 @@ export function buildExamPlan(prompt: string, now = new Date()): WorkflowPlan {
     )
       .trim()
       .slice(0, 160) || 'Midterm'
+  const topicGroups = Array.from({ length: 10 }, (_, day) => {
+    const group = topics.filter((_, topicIndex) => topicIndex % 10 === day)
+    return group.length ? group.join(', ') : topics[day % topics.length]
+  })
   const tasks: PlannedTask[] = []
   const events: PlannedEvent[] = []
   for (let index = 0; index < 12; index++) {
@@ -174,8 +179,8 @@ export function buildExamPlan(prompt: string, now = new Date()): WorkflowPlan {
     const session = wallToDate(wall, zone)
     if (!session) throw new Error('A planned time is not valid in this time zone.')
     const mock = index >= 10
-    const topic = topics[index % topics.length] || 'Core concepts'
-    const previous = topics[(index + topics.length - 1) % topics.length] || topic
+    const topic = topicGroups[index % 10]
+    const previous = topicGroups[(index + 9) % 10]
     const title = mock
       ? `${examName} · Mock review ${index - 9}/2`
       : `${examName} · Day ${index + 1}/10 · ${topic}`

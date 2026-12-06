@@ -56,3 +56,24 @@ it.each(['-1', 'NaN', ''])('rejects malformed explicit hours %j', (hours) =>
     buildExamPlan(prompt.replace('Hours/day: 2', `Hours/day: ${hours}`), now),
   ).toThrow(),
 )
+it('covers every supplied topic when the exam has more than ten topic areas', () => {
+  const topics = Array.from({ length: 20 }, (_, i) => `Topic${i + 1}`)
+  const plan = buildExamPlan(
+    `Exam: Broad exam\nDate: 2027-04-20\nTopics: ${topics.join(', ')}`,
+    now,
+  )
+  const activeGoals = plan.events
+    .slice(0, 10)
+    .flatMap((event) => event.microReviews ?? [])
+    .join('\n')
+  for (const topic of topics) expect(activeGoals).toMatch(new RegExp(`\\b${topic}\\b`))
+})
+it('reports an excessive topic list rather than silently discarding topics', () => {
+  const topics = Array.from({ length: 21 }, (_, i) => `Topic${i + 1}`)
+  expect(() =>
+    buildExamPlan(
+      `Exam: Broad exam\nDate: 2027-04-20\nTopics: ${topics.join(', ')}`,
+      now,
+    ),
+  ).toThrow('20 topics')
+})

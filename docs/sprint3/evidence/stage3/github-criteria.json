@@ -1,0 +1,343 @@
+{
+  "source": "Read-only GitHub connector; Stage 3 current issue criteria; no remote writes",
+  "issues": [
+    {
+      "number": 1,
+      "data": {
+        "issue": {
+          "id": 6190598869,
+          "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/1",
+          "title": "Importing Canvas .ics file",
+          "issue_number": 1,
+          "body": "**User Story**\nAs a student, I want to paste my class syllabus into the app so that all my due dates and tests are added to my calendar without typing them by hand.\n\n**Additional Details**\nStudents can paste text directly or upload a syllabus file.\n\nThe tool looks for assignments, exams, and readings with their dates and times.\n\nIf a time is missing, it sets the due time to 11:59 PM.\n\nIf a date is confusing or missing, it shows a warning so the student can fix it.\n\nMeant to help students set up their schedule during the first week of classes.\n\n**Acceptance Criteria**\n[ ] Shows a text box to paste syllabus text and a button to upload a file, matching the Figma design.\n\n[ ] Clicking the submit button shows a loading spinner so the user knows it is working.\n\n[ ] Displays a table showing the found tasks, categories, dates, and times.\n\n[ ] Lets students edit the text, change dates, or delete any mistakes in the table.\n\n[ ] Shows a clear warning icon on any row where the date is incomplete.\n\n[ ] Clicking \"Save to Calendar\" adds all confirmed tasks to the student's schedule.\n\n[ ] Shows a message telling the user how many items were saved.\n\n**Development Tasks**\n[ ] task: Build the input screen (text box, upload button) based on the Figma design.\n\n[ ] task: Write code to find task names, types, and dates from the text.\n\n[ ] task: Build the preview table where users can edit items before saving.\n\n[ ] task: Add checks for missing dates and show warning badges.\n\n[ ] task: Connect the save button to the user's calendar.\n\n[ ] task: Test with short, long, and messy syllabus samples.\n\n[ ] task: Review the code with team members and merge the pull request.\n\n**Design Reference**\nFigma Prototype: https://scroll-font-26457270.figma.site/",
+          "state": "closed",
+          "user": {
+            "login": "sai2005-1",
+            "name": "sai2005-1",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+            "id": 148645679
+          },
+          "assignees": [
+            {
+              "login": "sai2005-1",
+              "name": "sai2005-1",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+              "id": 148645679
+            }
+          ],
+          "labels": null,
+          "milestone": null,
+          "state_reason": "completed",
+          "comments": 0,
+          "created_at": "2026-11-03T20:29:17Z",
+          "updated_at": "2026-11-04T02:47:48Z",
+          "closed_at": "2026-11-04T02:47:48Z",
+          "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/1",
+          "display_title": "Importing Canvas .ics file"
+        },
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/1",
+        "title": "Importing Canvas .ics file",
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/1",
+        "display_title": "Importing Canvas .ics file"
+      }
+    },
+    {
+      "number": 2,
+      "data": {
+        "issue": {
+          "id": 6190624039,
+          "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
+          "title": "Spaced Repetition Exam Study Plan Generator",
+          "issue_number": 2,
+          "body": "# [PBI]: Spaced Repetition Exam Study Plan Generator\n\n### User Story\nAs a student preparing for an upcoming midterm exam,\nI want the system to generate a 10-day spaced repetition study schedule with daily 2-hour focus blocks and micro-reviews,\nSo that I can systematically cover all exam content without last-minute cramming.\n\n### Additional Details & Constraints\n- The user provides an exam date (14 days out) and core topic areas.\n- The system must allocate 2 hours per day across a 10-day active study window, reserving the final 48 hours for comprehensive mock review.\n- Daily sessions must feature micro-review tags (e.g., active recall prompt, summary cards).\n\n### Acceptance Criteria\n- [ ] Input modal accepts Exam Name, Exam Date, Target Hours/Day (default 2 hrs), and Topics.\n- [ ] Algorithm generates a discrete 10-day chronological breakdown populated with daily review goals.\n- [ ] Blocks are visually mapped into the calendar view as distinct focus blocks.\n- [ ] Each block includes expandable micro-review check items.\n- [ ] Re-generating the plan prompts the user before overwriting existing scheduled blocks.\n\n### Development Tasks\n- [ ] `task`: Build exam configuration input modal based on Figma design.\n- [ ] `task`: Implement 10-day spaced schedule generation algorithm.\n- [ ] `task`: Render focus blocks with micro-review metadata in the weekly calendar UI.\n- [ ] `task`: Write tests verifying block distribution logic and edge case date handling.\n\n### Design Reference\n- **Figma Prototype**: https://scroll-font-26457270.figma.site (Exam Prep / Study Plan Frame)\n\n---\n**Labels**: `size:medium`, `enhancement`  \n**Iteration**: `Sprint 1`  \n**Assignee**: `Unassigned`",
+          "state": "open",
+          "user": {
+            "login": "sai2005-1",
+            "name": "sai2005-1",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+            "id": 148645679
+          },
+          "assignees": null,
+          "labels": null,
+          "milestone": null,
+          "state_reason": null,
+          "comments": 0,
+          "created_at": "2026-11-03T20:30:59Z",
+          "updated_at": "2026-11-03T20:30:59Z",
+          "closed_at": null,
+          "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
+          "display_title": "Spaced Repetition Exam Study Plan Generator"
+        },
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
+        "title": "Spaced Repetition Exam Study Plan Generator",
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
+        "display_title": "Spaced Repetition Exam Study Plan Generator"
+      }
+    },
+    {
+      "number": 3,
+      "data": {
+        "issue": {
+          "id": 6190629142,
+          "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
+          "title": "Conflict-Aware Focus Block Auto-Rescheduler",
+          "issue_number": 3,
+          "body": "# [PBI]: Conflict-Aware Focus Block Auto-Rescheduler\n\n### User Story\nAs a busy student encountering an unexpected schedule conflict,\nI want to trigger an automated reschedule of an affected focus block,\nSo that low-priority study blocks are dynamically shifted to open slots later in the week without altering hard, fixed deadlines.\n\n### Additional Details & Constraints\n- Fixed events (classes, exams, medical appointments, hard deadlines) are immutable.\n- Flexible events (focus blocks, study hours) can be moved within the current calendar week (Monday–Sunday).\n- The operation must execute before 12:00 PM on the conflict day to prevent missed work.\n\n### Acceptance Criteria\n- [ ] Detecting or dragging an event over an existing block triggers a conflict alert with an \"Auto-Reschedule\" button.\n- [ ] System scans the remainder of the calendar week for unallocated slots matching the block's duration.\n- [ ] System shifts the flexible block to the earliest viable opening without displacing hard deadlines.\n- [ ] User receives an undo toast notification showing the original time slot and the new time slot.\n- [ ] If no open slots exist, the system informs the user and suggests split-session alternatives.\n\n### Development Tasks\n- [ ] `task`: Implement collision detection logic for calendar time slots.\n- [ ] `task`: Build the auto-rescheduling slot finder algorithm.\n- [ ] `task`: Add the conflict resolution banner and interactive trigger to the calendar view.\n- [ ] `task`: Write automated unit tests for collision detection and schedule rebalancing.\n\n### Design Reference\n- **Figma Prototype**: https://scroll-font-26457270.figma.site (Calendar / Conflict Resolution Frame)\n\n---\n**Labels**: `size:medium`, `enhancement`  \n**Iteration**: `Sprint 1`  \n**Assignee**: `Unassigned`",
+          "state": "open",
+          "user": {
+            "login": "sai2005-1",
+            "name": "sai2005-1",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+            "id": 148645679
+          },
+          "assignees": null,
+          "labels": null,
+          "milestone": null,
+          "state_reason": null,
+          "comments": 0,
+          "created_at": "2026-11-03T20:31:20Z",
+          "updated_at": "2026-11-03T20:31:20Z",
+          "closed_at": null,
+          "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
+          "display_title": "Conflict-Aware Focus Block Auto-Rescheduler"
+        },
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
+        "title": "Conflict-Aware Focus Block Auto-Rescheduler",
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
+        "display_title": "Conflict-Aware Focus Block Auto-Rescheduler"
+      }
+    },
+    {
+      "number": 4,
+      "data": {
+        "issue": {
+          "id": 6190635077,
+          "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+          "title": "Team Deliverable Allocation & Sub-Task Delegation",
+          "issue_number": 4,
+          "body": "# [PBI]: Team Deliverable Allocation & Sub-Task Delegation\n\n### User Story\nAs a student collaborating on a team technical proposal,\nI want to assign sub-deliverables and interim deadlines to specific team members,\nSo that group project responsibilities are transparent and completed before the 72-hour internal peer-review freeze.\n\n### Additional Details & Constraints\n- Sub-deliverable hierarchy: Epic Project $\\rightarrow$ Sub-Deliverables (e.g., Literature Review, Methodology, Slide Deck) $\\rightarrow$ Assignee.\n- Interim milestones must be automatically validated to ensure they precede the internal 72-hour review freeze deadline.\n\n### Acceptance Criteria\n- [ ] Interface allows adding and selecting project collaborators by name or username.\n- [ ] User can create, edit, and decompose a master project deliverable into sub-tasks.\n- [ ] Each sub-task accepts a distinct assignee, description, and target deadline.\n- [ ] Visual indicator flags any sub-task deadline set past the internal 72-hour review freeze date.\n- [ ] Deliverable board displays a swimlane or status card view categorized by assignee.\n\n### Development Tasks\n- [ ] `task`: Implement team member selection and sub-task creation modal from Figma specs.\n- [ ] `task`: Build deadline constraint checker (verifying date $\\le$ final deadline minus 72 hours).\n- [ ] `task`: Create deliverable list/card components showing member badges and status chips.\n- [ ] `task`: Write unit tests for member assignment state persistence and deadline validation logic.\n\n### Design Reference\n- **Figma Prototype**: https://scroll-font-26457270.figma.site (Team Deliverables Frame)\n\n---\n**Labels**: `size:small`, `enhancement`  \n**Iteration**: `Sprint 1`  \n**Assignee**: `Unassigned`",
+          "state": "open",
+          "user": {
+            "login": "sai2005-1",
+            "name": "sai2005-1",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+            "id": 148645679
+          },
+          "assignees": null,
+          "labels": null,
+          "milestone": null,
+          "state_reason": null,
+          "comments": 0,
+          "created_at": "2026-11-03T20:31:44Z",
+          "updated_at": "2026-11-04T00:07:06Z",
+          "closed_at": null,
+          "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+          "display_title": "Team Deliverable Allocation & Sub-Task Delegation"
+        },
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+        "title": "Team Deliverable Allocation & Sub-Task Delegation",
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+        "display_title": "Team Deliverable Allocation & Sub-Task Delegation"
+      }
+    },
+    {
+      "number": 5,
+      "data": {
+        "issue": {
+          "id": 6194033692,
+          "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5",
+          "title": "Importing Canvas .ics file",
+          "issue_number": 5,
+          "body": "User Story\nAs a student, I want to paste my class syllabus into the app so that all my due dates and tests are added to my calendar without typing them by hand.\n\nAdditional Details\nStudents can paste text directly or upload a syllabus file.\n\nThe tool looks for assignments, exams, and readings with their dates and times.\n\nIf a time is missing, it sets the due time to 11:59 PM.\n\nIf a date is confusing or missing, it shows a warning so the student can fix it.\n\nMeant to help students set up their schedule during the first week of classes.\n\nAcceptance Criteria\n[ ] Shows a text box to paste syllabus text and a button to upload a file, matching the Figma design.\n\n[ ] Clicking the submit button shows a loading spinner so the user knows it is working.\n\n[ ] Displays a table showing the found tasks, categories, dates, and times.\n\n[ ] Lets students edit the text, change dates, or delete any mistakes in the table.\n\n[ ] Shows a clear warning icon on any row where the date is incomplete.\n\n[ ] Clicking \"Save to Calendar\" adds all confirmed tasks to the student's schedule.\n\n[ ] Shows a message telling the user how many items were saved.\n\nDevelopment Tasks\n[ ] task: Build the input screen (text box, upload button) based on the Figma design.\n\n[ ] task: Write code to find task names, types, and dates from the text.\n\n[ ] task: Build the preview table where users can edit items before saving.\n\n[ ] task: Add checks for missing dates and show warning badges.\n\n[ ] task: Connect the save button to the user's calendar.\n\n[ ] task: Test with short, long, and messy syllabus samples.\n\n[ ] task: Review the code with team members and merge the pull request.\n\nDesign Reference\nFigma Prototype: https://scroll-font-26457270.figma.site/\n",
+          "state": "closed",
+          "user": {
+            "login": "sai2005-1",
+            "name": "sai2005-1",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+            "id": 148645679
+          },
+          "assignees": [
+            {
+              "login": "Mythical84",
+              "name": "Mythical84",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/72699774?v=4",
+              "id": 72699774
+            }
+          ],
+          "labels": null,
+          "milestone": null,
+          "state_reason": "completed",
+          "comments": 0,
+          "created_at": "2026-11-04T00:54:32Z",
+          "updated_at": "2026-11-16T02:17:41Z",
+          "closed_at": "2026-11-16T02:17:41Z",
+          "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5",
+          "display_title": "Importing Canvas .ics file"
+        },
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5",
+        "title": "Importing Canvas .ics file",
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5",
+        "display_title": "Importing Canvas .ics file"
+      }
+    },
+    {
+      "number": 6,
+      "data": {
+        "issue": {
+          "id": 6195025491,
+          "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/6",
+          "title": "Work on import .ics",
+          "issue_number": 6,
+          "body": null,
+          "state": "closed",
+          "user": {
+            "login": "sai2005-1",
+            "name": "sai2005-1",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+            "id": 148645679
+          },
+          "assignees": [
+            {
+              "login": "robertsjulian",
+              "name": "robertsjulian",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/229246202?v=4",
+              "id": 229246202
+            }
+          ],
+          "labels": null,
+          "milestone": null,
+          "state_reason": "duplicate",
+          "comments": 2,
+          "created_at": "2026-11-04T02:25:37Z",
+          "updated_at": "2026-11-16T05:11:30Z",
+          "closed_at": "2026-11-16T02:03:39Z",
+          "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/6",
+          "display_title": "Work on import .ics"
+        },
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/6",
+        "title": "Work on import .ics",
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/6",
+        "display_title": "Work on import .ics"
+      }
+    },
+    {
+      "number": 7,
+      "data": {
+        "issue": {
+          "id": 6195033146,
+          "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/7",
+          "title": "Retrieve Data from the file",
+          "issue_number": 7,
+          "body": null,
+          "state": "closed",
+          "user": {
+            "login": "sai2005-1",
+            "name": "sai2005-1",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+            "id": 148645679
+          },
+          "assignees": null,
+          "labels": null,
+          "milestone": null,
+          "state_reason": "duplicate",
+          "comments": 0,
+          "created_at": "2026-11-04T02:26:23Z",
+          "updated_at": "2026-11-16T02:03:25Z",
+          "closed_at": "2026-11-16T02:03:25Z",
+          "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/7",
+          "display_title": "Retrieve Data from the file"
+        },
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/7",
+        "title": "Retrieve Data from the file",
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/7",
+        "display_title": "Retrieve Data from the file"
+      }
+    },
+    {
+      "number": 8,
+      "data": {
+        "issue": {
+          "id": 6195110847,
+          "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/8",
+          "title": "Work on a AI ChatBot",
+          "issue_number": 8,
+          "body": "Want a working chat bot to complete human prompted tasks\n",
+          "state": "closed",
+          "user": {
+            "login": "sai2005-1",
+            "name": "sai2005-1",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+            "id": 148645679
+          },
+          "assignees": [
+            {
+              "login": "robertsjulian",
+              "name": "robertsjulian",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/229246202?v=4",
+              "id": 229246202
+            }
+          ],
+          "labels": null,
+          "milestone": null,
+          "state_reason": "completed",
+          "comments": 2,
+          "created_at": "2026-11-04T02:33:37Z",
+          "updated_at": "2026-11-16T05:11:56Z",
+          "closed_at": "2026-11-16T05:11:56Z",
+          "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/8",
+          "display_title": "Work on a AI ChatBot"
+        },
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/8",
+        "title": "Work on a AI ChatBot",
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/8",
+        "display_title": "Work on a AI ChatBot"
+      }
+    },
+    {
+      "number": 19,
+      "data": {
+        "issue": {
+          "id": 6411667109,
+          "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+          "title": "Have canvas ics import automatically determine what classes the user is taking and ensure quick add gives the ability to add created tasks to these classes",
+          "issue_number": 19,
+          "body": null,
+          "state": "open",
+          "user": {
+            "login": "Mythical84",
+            "name": "Mythical84",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/72699774?v=4",
+            "id": 72699774
+          },
+          "assignees": null,
+          "labels": null,
+          "milestone": null,
+          "state_reason": null,
+          "comments": 0,
+          "created_at": "2026-11-16T00:35:32Z",
+          "updated_at": "2026-11-16T00:35:32Z",
+          "closed_at": null,
+          "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+          "display_title": "Have canvas ics import automatically determine what classes the user is taking and ensure quick add gives the ability to add created tasks to these classes"
+        },
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+        "title": "Have canvas ics import automatically determine what classes the user is taking and ensure quick add gives the ability to add created tasks to these classes",
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+        "display_title": "Have canvas ics import automatically determine what classes the user is taking and ensure quick add gives the ability to add created tasks to these classes"
+      }
+    }
+  ]
+}

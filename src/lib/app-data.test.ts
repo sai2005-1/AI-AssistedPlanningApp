@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { DocumentReference, Query } from 'firebase-admin/firestore'
 
 vi.mock('server-only', () => ({}))
 
@@ -341,5 +342,205 @@ describe.skipIf(!emulatorAvailable)('Firestore app-data repository', () => {
       '2027-04-05T12:00:00.000Z',
     )
     expect(await listUserEvents(ownerId, new Date(0).toISOString())).toEqual(before)
+  }, 30000)
+  it('does not reschedule a calendar focus block into focus time already allocated on a task', async () => {
+    const [ownerId] = testUserIds
+    await importUserCalendar(
+      ownerId,
+      [
+        {
+          uid: 'review-focus',
+          title: 'Study',
+          kind: 'study',
+          start: '2027-04-05T09:00:00.000Z',
+          end: '2027-04-05T10:00:00.000Z',
+          allDay: false,
+          completed: false,
+        },
+        {
+          uid: 'review-fixed',
+          title: 'Class',
+          kind: 'class',
+          start: '2027-04-05T09:00:00.000Z',
+          end: '2027-04-05T10:00:00.000Z',
+          allDay: false,
+          completed: false,
+        },
+      ],
+      'ics-file',
+    )
+    const task = await createUserTask(ownerId, {
+      title: 'Already allocated',
+      assignmentType: 'project',
+      classLevel: '3000',
+      estimatedMinutes: 60,
+    })
+    await getTeamFirestore()
+      .collection('tasks')
+      .doc(task.id)
+      .update({ status: 'scheduled', plannedStart: '2027-04-05T10:00:00.000Z' })
+    const focus = (await listUserEvents(ownerId, new Date(0).toISOString())).find(
+      (event) => event.uid === 'review-focus',
+    )!
+    const moved = await rescheduleUserFocus(
+      ownerId,
+      focus.id,
+      new Date('2027-04-05T08:00:00Z'),
+    )
+    expect(moved.start).toBe('2027-04-05T11:00:00.000Z')
+    expect(
+      (await listUserTasks(ownerId)).find((t) => t.id === task.id)?.plannedStart,
+    ).toBe('2027-04-05T10:00:00.000Z')
+  }, 30000)
+  it('serializes course deletion with task creation so a checked course cannot disappear before save', async () => {
+    const [ownerId] = testUserIds
+    const db = getTeamFirestore()
+    const course = await createUserCourse(ownerId, {
+      code: 'RACE 3000',
+      name: 'Synthetic concurrency',
+      level: '3000',
+      color: 'blue',
+    })
+    const path = `courses/${course.id}`
+    let deletion: Promise<void> | undefined
+    let started = false
+    const startDeletion = () => {
+      if (started) return
+      started = true
+      deletion = deleteUserCourse(ownerId, course.id)
+      void deletion.catch(() => undefined)
+    }
+    const originalGet = DocumentReference.prototype.get
+    const originalSet = DocumentReference.prototype.set
+    const runTransaction = db.runTransaction.bind(db)
+    const txSpy = vi
+      .spyOn(db, 'runTransaction')
+      .mockImplementation((operation, options) =>
+        runTransaction(
+          (transaction) =>
+            operation(
+              new Proxy(transaction, {
+                get(target, key) {
+                  if (key === 'get')
+                    return async (reference: DocumentReference) => {
+                      const snapshot = await target.get(reference)
+                      if (reference.path === path) startDeletion()
+                      return snapshot
+                    }
+                  const value = Reflect.get(target, key)
+                  return typeof value === 'function' ? value.bind(target) : value
+                },
+              }),
+            ),
+          options,
+        ),
+      )
+    const getSpy = vi
+      .spyOn(DocumentReference.prototype, 'get')
+      .mockImplementation(async function (this: DocumentReference) {
+        const snapshot = await originalGet.call(this)
+        if (this.path === path) startDeletion()
+        return snapshot
+      })
+    const setSpy = vi
+      .spyOn(DocumentReference.prototype, 'set')
+      .mockImplementation(async function (
+        this: DocumentReference,
+        data: FirebaseFirestore.DocumentData,
+      ) {
+        if (this.parent.id === 'tasks' && deletion) await deletion.catch(() => undefined)
+        return originalSet.call(this, data)
+      })
+    try {
+      await createUserTask(ownerId, {
+        title: 'Concurrent course task',
+        assignmentType: 'project',
+        classLevel: '3000',
+        courseId: course.id,
+        estimatedMinutes: 60,
+      }).catch(() => undefined)
+      expect(started).toBe(true)
+      await deletion?.catch(() => undefined)
+      const savedCourse = await db.collection('courses').doc(course.id).get()
+      const tasks = await listUserTasks(ownerId)
+      expect(
+        savedCourse.exists || tasks.every((task) => task.courseId !== course.id),
+      ).toBe(true)
+    } finally {
+      txSpy.mockRestore()
+      getSpy.mockRestore()
+      setSpy.mockRestore()
+    }
+  }, 30000)
+  it('does not restore a completed task to scheduled during a concurrent general replan', async () => {
+    const [ownerId] = testUserIds,
+      db = getTeamFirestore()
+    const task = await createUserTask(ownerId, {
+      title: 'Concurrent completion',
+      assignmentType: 'project',
+      classLevel: '3000',
+      estimatedMinutes: 60,
+      dueDate: '2027-04-06T17:00:00Z',
+    })
+    let completion: Promise<{ completed: boolean; id: string }> | undefined
+    const afterRead = (snapshot: { docs?: Array<{ id: string }> }) => {
+      if (!completion && snapshot.docs?.some((doc) => doc.id === task.id)) {
+        completion = setUserTaskCompleted(ownerId, task.id, true)
+        void completion.catch(() => undefined)
+      }
+    }
+    const get = Query.prototype.get
+    const querySpy = vi.spyOn(Query.prototype, 'get').mockImplementation(async function (
+      this: Query,
+    ) {
+      const snapshot = await get.call(this)
+      afterRead(snapshot)
+      return snapshot
+    })
+    const runTransaction = db.runTransaction.bind(db)
+    const txSpy = vi
+      .spyOn(db, 'runTransaction')
+      .mockImplementation((operation, options) =>
+        runTransaction(
+          (transaction) =>
+            operation(
+              new Proxy(transaction, {
+                get(target, key) {
+                  if (key === 'get')
+                    return async (reference: DocumentReference) => {
+                      const snapshot = await target.get(reference)
+                      afterRead(snapshot as unknown as { docs?: Array<{ id: string }> })
+                      return snapshot
+                    }
+                  const value = Reflect.get(target, key)
+                  return typeof value === 'function' ? value.bind(target) : value
+                },
+              }),
+            ),
+          options,
+        ),
+      )
+    const batch = db.batch.bind(db)
+    const batchSpy = vi.spyOn(db, 'batch').mockImplementation(() => {
+      const writes = batch(),
+        commit = writes.commit.bind(writes)
+      writes.commit = async () => {
+        await completion
+        return commit()
+      }
+      return writes
+    })
+    try {
+      await replanUserTasks(ownerId, 'week', new Date('2027-04-05T08:00:00Z'))
+      expect(completion).toBeDefined()
+      await completion
+      expect((await listUserTasks(ownerId)).find((t) => t.id === task.id)?.status).toBe(
+        'done',
+      )
+    } finally {
+      querySpy.mockRestore()
+      txSpy.mockRestore()
+      batchSpy.mockRestore()
+    }
   }, 30000)
 })

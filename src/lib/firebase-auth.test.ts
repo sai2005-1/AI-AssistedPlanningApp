@@ -95,4 +95,31 @@ describe.skipIf(!emulatorAvailable)('Firebase Auth session migration', () => {
       await terminate(db)
     }
   })
+  it('denies anonymous direct reads and writes to protected collections', async () => {
+    clientApp = initializeApp(
+      { apiKey: 'emulator-api-key', projectId },
+      `anonymous-${crypto.randomUUID()}`,
+    )
+    const db = getClientFirestore(clientApp)
+    const [host, port] = process.env.FIRESTORE_EMULATOR_HOST!.split(':')
+    connectFirestoreEmulator(db, host, Number(port))
+    try {
+      for (const name of [
+        'tasks',
+        'calendarEvents',
+        'courses',
+        'teamProjects',
+        'advisorQuotas',
+        'planningWorkflows',
+      ]) {
+        const ref = doc(db, name, 'synthetic-anonymous-record')
+        await expect(getDoc(ref)).rejects.toMatchObject({ code: 'permission-denied' })
+        await expect(setDoc(ref, { ownerId: 'claimed-owner' })).rejects.toMatchObject({
+          code: 'permission-denied',
+        })
+      }
+    } finally {
+      await terminate(db)
+    }
+  })
 })

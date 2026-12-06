@@ -1,0 +1,5 @@
+2026-12-06T01:12:56.538203+00:00
+node --check scripts/generate-sprint3-demo.mjs: exit 0
+Generated local files for synthetic clocks 2027-04-05T08:00:00Z and 2027-04-11T13:00:00Z.
+Verified five unassigned presenter slots; four files per output; 72-hour freeze; current-week ready and blocked cases.
+No server/database/provider was contacted. This is fixture-generation evidence, not a manual demonstration.

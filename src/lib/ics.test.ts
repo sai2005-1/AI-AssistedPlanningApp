@@ -460,3 +460,44 @@ it('imports the synthetic Canvas fixture with DST, exclusions and literal text i
   ])
   expect(events[0].description).toBe('Path C:\\notes\nSynthetic calendar only')
 })
+
+describe('Stage 3 adversarial processing review', () => {
+  it('counts comma-separated exclusions against a global work limit', () => {
+    const exclusions = Array.from({ length: 20_001 }, () => '20261208T150000Z').join(',')
+    expect(() =>
+      parseCalendar(
+        calendar(
+          event('SUMMARY:Study', 'DTSTART:20261207T150000Z', `EXDATE:${exclusions}`),
+        ),
+      ),
+    ).toThrow('work limit')
+  })
+  it('rejects unsupported recurrence overrides rather than duplicating the original and moved occurrence', () => {
+    expect(() =>
+      parseCalendar(
+        calendar(
+          event(
+            'UID:series',
+            'SUMMARY:Moved study',
+            'DTSTART:20261208T170000Z',
+            'RECURRENCE-ID:20261208T150000Z',
+          ),
+        ),
+      ),
+    ).toThrow('override')
+  })
+  it('rejects an excessively long identity instead of amplifying hashing and database work', () => {
+    expect(() =>
+      parseCalendar(
+        calendar(
+          event(
+            `UID:${'x'.repeat(1025)}`,
+            'SUMMARY:Study',
+            'DTSTART:20261207T150000Z',
+            'RRULE:FREQ=DAILY;COUNT=100',
+          ),
+        ),
+      ),
+    ).toThrow('identity')
+  })
+})

@@ -10,6 +10,7 @@ import type { ParsedCalendarEvent } from './ics'
 import {
   endOfPlanningWeek,
   rescheduleFocusBlock,
+  scheduledTaskEvents,
   PlanningError,
 } from './focus-rescheduler'
 import type { WorkflowPlan } from './workflow-planner'
@@ -247,41 +248,46 @@ export async function deleteUserCourse(userId: string, courseId: string) {
 
 export async function createUserTask(userId: string, input: AppTaskInput) {
   const db = getTeamFirestore()
-  if (input.courseId) {
-    const course = await db.collection(COURSES).doc(input.courseId).get()
-    if (!course.exists || course.data()?.ownerId !== userId) {
-      throw new Error('Choose one of your courses.')
-    }
-    const level = course.data()!.level
-    if (!['1000', '2000', '3000', '4000', 'graduate', 'independent'].includes(level))
-      throw new Error(
-        'That course has an invalid level. Update the course before adding a task.',
-      )
-    input = { ...input, classLevel: level }
-  }
   const reference = db.collection(TASKS).doc()
-  const score = calculateScore(input)
-  const now = new Date().toISOString()
-  const taskData: FirestoreTaskDocument = {
-    assignmentType: input.assignmentType,
-    classLevel: input.classLevel,
-    estimatedMinutes: input.estimatedMinutes,
-    title: input.title,
-    ...(input.careerAlignment !== undefined
-      ? { careerAlignment: input.careerAlignment }
-      : {}),
-    ...(input.consequence !== undefined ? { consequence: input.consequence } : {}),
-    ...(input.courseId ? { courseId: input.courseId } : {}),
-    ...(input.dueDate ? { dueDate: input.dueDate } : {}),
-    ...(input.goalAlignment !== undefined ? { goalAlignment: input.goalAlignment } : {}),
-    ...score,
-    ownerId: userId,
-    status: 'open',
-    createdAt: now,
-    updatedAt: now,
-  }
-  await reference.set(taskData)
-  return taskFromSnapshot(reference.id, taskData)
+  return db.runTransaction(async (transaction) => {
+    let taskInput = input
+    if (input.courseId) {
+      const course = await transaction.get(db.collection(COURSES).doc(input.courseId))
+      if (!course.exists || course.data()?.ownerId !== userId) {
+        throw new Error('Choose one of your courses.')
+      }
+      const level = course.data()!.level
+      if (!['1000', '2000', '3000', '4000', 'graduate', 'independent'].includes(level))
+        throw new Error(
+          'That course has an invalid level. Update the course before adding a task.',
+        )
+      taskInput = { ...input, classLevel: level }
+    }
+    const score = calculateScore(taskInput)
+    const now = new Date().toISOString()
+    const taskData: FirestoreTaskDocument = {
+      assignmentType: input.assignmentType,
+      classLevel: taskInput.classLevel,
+      estimatedMinutes: input.estimatedMinutes,
+      title: input.title,
+      ...(input.careerAlignment !== undefined
+        ? { careerAlignment: input.careerAlignment }
+        : {}),
+      ...(input.consequence !== undefined ? { consequence: input.consequence } : {}),
+      ...(input.courseId ? { courseId: input.courseId } : {}),
+      ...(input.dueDate ? { dueDate: input.dueDate } : {}),
+      ...(input.goalAlignment !== undefined
+        ? { goalAlignment: input.goalAlignment }
+        : {}),
+      ...score,
+      ownerId: userId,
+      status: 'open',
+      createdAt: now,
+      updatedAt: now,
+    }
+    transaction.create(reference, taskData)
+    return taskFromSnapshot(reference.id, taskData)
+  })
 }
 
 export async function createWorkflow(
@@ -575,6 +581,11 @@ export async function importUserCalendar(
         if (existing.data()?.ownerId !== userId) throw new Error('Event not found.')
         return { created: 0, event: eventFromSnapshot(reference.id, existing.data()!) }
       }
+      if (course) {
+        const currentCourse = await transaction.get(db.collection(COURSES).doc(course.id))
+        if (!currentCourse.exists || currentCourse.data()?.ownerId !== userId)
+          throw new Error('Choose one of your courses.')
+      }
       transaction.create(reference, document)
       return { created: 1, event: eventFromSnapshot(reference.id, document) }
     })
@@ -656,84 +667,89 @@ export async function replanUserTasks(
   const db = getTeamFirestore()
   const horizon =
     window === 'week' ? endOfPlanningWeek(now) : new Date(now.getTime() + 14 * 86_400_000)
-  const [eventResult, taskResult] = await Promise.all([
-    db
-      .collection(EVENTS)
-      .where('ownerId', '==', userId)
-      .where('end', '>', now.toISOString())
-      .orderBy('end', 'asc')
-      .limit(501)
-      .get(),
-    db.collection(TASKS).where('ownerId', '==', userId).limit(501).get(),
-  ])
-  if (eventResult.size > 500 || taskResult.size > 500)
-    throw new Error('Too many records to safely replan. Use a smaller workload.')
-  const events = eventResult.docs.map((snapshot) =>
-    eventFromSnapshot(snapshot.id, snapshot.data()),
-  )
-  const focusIds = new Set(
-    events.filter((event) => event.kind === 'study').map((event) => event.id),
-  )
-  const tasks = taskResult.docs
-    .map((snapshot) => taskFromSnapshot(snapshot.id, snapshot.data()))
-    .filter(
-      (task) =>
-        task.status !== 'done' &&
-        !(task.calendarEventId && focusIds.has(task.calendarEventId)),
+  return db.runTransaction(async (transaction) => {
+    const [eventResult, taskResult] = await Promise.all([
+      transaction.get(
+        db
+          .collection(EVENTS)
+          .where('ownerId', '==', userId)
+          .where('end', '>', now.toISOString())
+          .orderBy('end', 'asc')
+          .limit(501),
+      ),
+      transaction.get(db.collection(TASKS).where('ownerId', '==', userId).limit(501)),
+    ])
+    if (eventResult.size > 500 || taskResult.size > 500)
+      throw new Error('Too many records to safely replan. Use a smaller workload.')
+    const events = eventResult.docs.map((snapshot) =>
+      eventFromSnapshot(snapshot.id, snapshot.data()),
     )
-    .sort((left, right) => {
-      if (!left.dueDate) return right.dueDate ? 1 : right.score - left.score
-      if (!right.dueDate) return -1
-      return left.dueDate.localeCompare(right.dueDate) || right.score - left.score
-    })
-  const busy = events
-    .filter((event) => !(event.kind === 'study' && event.completed))
-    .map((event) => [Date.parse(event.start), Date.parse(event.end)] as [number, number])
-    .filter(
-      ([start, end]) => Number.isFinite(start) && Number.isFinite(end) && end > start,
+    const focusIds = new Set(
+      events.filter((event) => event.kind === 'study').map((event) => event.id),
     )
-  const allocations: Array<[number, number]> = []
-  const starts: Array<{ id: string; plannedStart: string }> = []
+    const tasks = taskResult.docs
+      .map((snapshot) => taskFromSnapshot(snapshot.id, snapshot.data()))
+      .filter(
+        (task) =>
+          task.status !== 'done' &&
+          !(task.calendarEventId && focusIds.has(task.calendarEventId)),
+      )
+      .sort((left, right) => {
+        if (!left.dueDate) return right.dueDate ? 1 : right.score - left.score
+        if (!right.dueDate) return -1
+        return left.dueDate.localeCompare(right.dueDate) || right.score - left.score
+      })
+    const busy = events
+      .filter((event) => !(event.kind === 'study' && event.completed))
+      .map(
+        (event) => [Date.parse(event.start), Date.parse(event.end)] as [number, number],
+      )
+      .filter(
+        ([start, end]) => Number.isFinite(start) && Number.isFinite(end) && end > start,
+      )
+    const allocations: Array<[number, number]> = []
+    const starts: Array<{ id: string; plannedStart: string }> = []
 
-  for (const task of tasks) {
-    const duration = Math.max(30, Math.min(240, task.estimatedMinutes)) * 60_000
-    const deadline = task.dueDate
-      ? Math.min(Date.parse(task.dueDate), horizon.getTime())
-      : horizon.getTime()
-    let planned: number | undefined
-    const day = new Date(now)
-    day.setHours(0, 0, 0, 0)
-    while (day.getTime() < deadline && !planned) {
-      const windowStart = new Date(day)
-      windowStart.setHours(8, 0, 0, 0)
-      const windowEnd = new Date(day)
-      windowEnd.setHours(20, 0, 0, 0)
-      let cursor = Math.max(windowStart.getTime(), now.getTime())
-      const end = Math.min(windowEnd.getTime(), deadline)
-      const intervals = [...busy, ...allocations]
-        .filter(([start, finish]) => finish > cursor && start < end)
-        .sort((left, right) => left[0] - right[0])
-      for (const [start, finish] of intervals) {
-        if (start - cursor >= duration) break
-        cursor = Math.max(cursor, finish)
+    for (const task of tasks) {
+      const duration = Math.max(30, Math.min(240, task.estimatedMinutes)) * 60_000
+      const deadline = task.dueDate
+        ? Math.min(Date.parse(task.dueDate), horizon.getTime())
+        : horizon.getTime()
+      let planned: number | undefined
+      const day = new Date(now)
+      day.setHours(0, 0, 0, 0)
+      while (day.getTime() < deadline && !planned) {
+        const windowStart = new Date(day)
+        windowStart.setHours(8, 0, 0, 0)
+        const windowEnd = new Date(day)
+        windowEnd.setHours(20, 0, 0, 0)
+        let cursor = Math.max(windowStart.getTime(), now.getTime())
+        const end = Math.min(windowEnd.getTime(), deadline)
+        const intervals = [...busy, ...allocations]
+          .filter(([start, finish]) => finish > cursor && start < end)
+          .sort((left, right) => left[0] - right[0])
+        for (const [start, finish] of intervals) {
+          if (start - cursor >= duration) break
+          cursor = Math.max(cursor, finish)
+        }
+        if (end - cursor >= duration) planned = cursor
+        else day.setDate(day.getDate() + 1)
       }
-      if (end - cursor >= duration) planned = cursor
-      else day.setDate(day.getDate() + 1)
+      if (planned) {
+        allocations.push([planned, planned + duration + 30 * 60_000])
+        starts.push({ id: task.id, plannedStart: new Date(planned).toISOString() })
+      }
     }
-    if (planned) {
-      allocations.push([planned, planned + duration + 30 * 60_000])
-      starts.push({ id: task.id, plannedStart: new Date(planned).toISOString() })
-    }
-  }
 
-  await commitInBatches(starts, (batch, { id, plannedStart }) => {
-    batch.update(db.collection(TASKS).doc(id), {
-      plannedStart,
-      status: 'scheduled',
-      updatedAt: new Date().toISOString(),
-    })
+    for (const { id, plannedStart } of starts) {
+      transaction.update(db.collection(TASKS).doc(id), {
+        plannedStart,
+        status: 'scheduled',
+        updatedAt: new Date().toISOString(),
+      })
+    }
+    return starts
   })
-  return starts
 }
 
 export async function rescheduleUserFocus(
@@ -753,24 +769,21 @@ export async function rescheduleUserFocus(
     const [snapshot, calendars, tasks] = await Promise.all([
       transaction.get(ref),
       transaction.get(query),
-      transaction.get(
-        db
-          .collection(TASKS)
-          .where('ownerId', '==', userId)
-          .where('calendarEventId', '==', eventId)
-          .limit(101),
-      ),
+      transaction.get(db.collection(TASKS).where('ownerId', '==', userId).limit(501)),
     ])
     if (!snapshot.exists || snapshot.data()?.ownerId !== userId)
       throw new PlanningError('Study block not found.')
-    if (calendars.size > 500 || tasks.size > 100)
+    if (calendars.size > 500 || tasks.size > 500)
       throw new PlanningError('Too many records to safely reschedule.')
     const target = eventFromSnapshot(snapshot.id, snapshot.data()!)
-    const move = rescheduleFocusBlock(
-      target,
-      calendars.docs.map((doc) => eventFromSnapshot(doc.id, doc.data())),
-      now,
+    const calendarEvents = calendars.docs.map((doc) =>
+      eventFromSnapshot(doc.id, doc.data()),
     )
+    const allocatedTasks = scheduledTaskEvents(
+      tasks.docs.map((doc) => taskFromSnapshot(doc.id, doc.data())),
+      new Set(calendarEvents.map((event) => event.id)),
+    )
+    const move = rescheduleFocusBlock(target, [...calendarEvents, ...allocatedTasks], now)
     const token = crypto.randomUUID()
     const undo = {
       token,
@@ -780,7 +793,7 @@ export async function rescheduleUserFocus(
       end: move.end,
     }
     transaction.update(ref, { ...move, focusMove: undo, updatedAt: now.toISOString() })
-    for (const task of tasks.docs)
+    for (const task of tasks.docs.filter((doc) => doc.data().calendarEventId === eventId))
       transaction.update(task.ref, {
         plannedStart: move.start,
         updatedAt: now.toISOString(),
