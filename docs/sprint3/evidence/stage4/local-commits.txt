@@ -1,0 +1,9 @@
+0029a09f704c414480f752cec886185fd3be1e19 | robertsjulian | 2026-12-05T20:37:59-05:00 | docs: close Stage 3 verification and demonstration readiness review
+97c49687b8542b0fbf2fecb38a1a1dd97416caec | robertsjulian | 2026-12-05T20:18:46-05:00 | fix: close Sprint 3 integration races and security regression gaps
+8ac3d9c48b5ae7a2654c70d9bdb68ebfe615938e | robertsjulian | 2026-12-04T21:18:55-05:00 | docs: close Sprint 3 Stage 2 with test evidence and pending delivery gates
+91c79fb98321bea896ca70d7840f54dc648f62b9 | robertsjulian | 2026-12-04T20:59:07-05:00 | feat: configure exam plans and reschedule conflicting focus blocks safely
+88dd74a6a9e737234d8ed5bc007d2ad80a0dad1e | robertsjulian | 2026-12-04T20:43:46-05:00 | feat: link calendar courses and quick tasks with atomic import identities
+0a71d852aff13d2bb41ff84b3779eb6bdfefb773 | robertsjulian | 2026-12-04T18:23:32-05:00 | security: share advisor quota and prove account and team isolation
+12c1a0a795412ea7570914ce5f31dd29d9a6b8db | robertsjulian | 2026-12-04T18:04:45-05:00 | fix: preserve calendar timezone and recurrence integrity with work budgets
+9977710e164ca144bb2e469d197ebce7127acba4 | robertsjulian | 2026-12-04T17:57:21-05:00 | fix: pin calendar connections and bound remote response streams
+ec9841e948d83ab8d63309b952c6200b3115cf81 | robertsjulian | 2026-12-04T17:43:34-05:00 | docs: establish Sprint 3 planning and security baseline

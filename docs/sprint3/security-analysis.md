@@ -1,3 +1,15 @@
+# Current consolidated security deliverable
+
+Read the [final application-specific McCumber analysis](final/security-analysis.md)
+for six current concerns, consequences/severity, implemented local controls,
+27 Cube intersections and prioritized residual-risk decisions.
+[Final rerun](final/verification.md): 368 ordinary / 19 emulator passes; no
+current manual/production certification. Source remains `97c4968`.
+The earlier audit and dispositions below are preserved historical evidence.
+Stage 4 did not change application security code or accept risk on behalf of humans.
+
+---
+
 # Signal Sprint 3 security analysis
 
 ## Current Stage 3 verification and McCumber coverage

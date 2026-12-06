@@ -1,0 +1,186 @@
+{
+  "observed_at_utc": "2026-12-06T01:58:31.005428+00:00",
+  "scope": "Final artifacts and new Stage 4 evidence at package assembly; existing historical evidence not rewritten. Closing commit metadata follows separately.",
+  "files": [
+    {
+      "path": "docs/sprint3/final/README.md",
+      "bytes": 4331,
+      "sha256": "9cdb834c5d6015de05ead89d702638d203a3f024bafcd73fd42acf1ba8ea7e58"
+    },
+    {
+      "path": "docs/sprint3/final/burndown.svg",
+      "bytes": 2039,
+      "sha256": "a50084af25fa124673092c5c2982f1399f7da47fc3bc920afe6bda0f387c8306"
+    },
+    {
+      "path": "docs/sprint3/final/contribution-evidence.md",
+      "bytes": 2113,
+      "sha256": "7cc7fd3f197a6853c9d9d35b2964a714f08c50a0236e263b0b4b7c9fc9f3b181"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/issue-18.md",
+      "bytes": 1865,
+      "sha256": "bf687afd03bd1bdcd3676ad61641ea343aa71b13cac2b8e95827cdbebb998f92"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/issue-19.md",
+      "bytes": 1959,
+      "sha256": "f334175ba4d8308dc076132c7e36344205d2b1535ce2fc21b177fbe47cbda5fd"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/issue-2.md",
+      "bytes": 2012,
+      "sha256": "e3dd0d6ffcf88ff13eeb9b763e2efecca1fdb54e61493e97b4a582da1a1ad7dd"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/issue-25.md",
+      "bytes": 1742,
+      "sha256": "d550b4e4fcf8515689098e86ccd23d2aa870b7a2e09d5eab7c9f3db774e0db1f"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/issue-3.md",
+      "bytes": 1907,
+      "sha256": "d1eb8efc95a697eacd3c90429deab7ca4c024a1fed421b05e5f8a55c40956834"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/issue-4.md",
+      "bytes": 1902,
+      "sha256": "93b73a12682e8a3ee959469328a226d94d9abb5e097b349bc74c6d7b4fade3a2"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/issue-9.md",
+      "bytes": 1788,
+      "sha256": "b867313d0f66721d0fa8c0be0500919753821895eb7e3694f80ea2355a8c9d59"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/new-s3-ai-policy.md",
+      "bytes": 1327,
+      "sha256": "80e4ac03a5ce10784be058e09bca213133f88d2cb42f9738af062c877a93f2ec"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/new-s3-calendar.md",
+      "bytes": 1337,
+      "sha256": "d844f4eac239cb02c3c933e83439a6fdb4de759f102bba1b0509676ececc7940"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/new-s3-contributions.md",
+      "bytes": 1390,
+      "sha256": "777e45dde1561ee1efd268126db9528b7cbdd7b63789f1c3e07ea9d42fdd0190"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/new-s3-delivery.md",
+      "bytes": 1388,
+      "sha256": "6d9f8e8629b97909745cef7fbb5a1c7d6d1d243d6c88c2e40f1b9fcd0e9ab87f"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/new-s3-package.md",
+      "bytes": 1428,
+      "sha256": "648d4d33d10d783f1ccd2946b449d1036bb1d6fdf4a29651780dcf0642dd4fd8"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/new-s3-parser.md",
+      "bytes": 1270,
+      "sha256": "5001982bf4d6d4012791704e557ce658e24012e80681434338b57242f8c7d21f"
+    },
+    {
+      "path": "docs/sprint3/final/github-drafts/new-s3-syllabus.md",
+      "bytes": 1258,
+      "sha256": "46bc57b58b11a25c55e381db438e739351c7c8696bb279aa8049cfdbfa9d6496"
+    },
+    {
+      "path": "docs/sprint3/final/github-sync-plan.json",
+      "bytes": 8223,
+      "sha256": "2d8dcf4bce02061ae1899600169f4044a4653f22c15b740be00150f9287580ab"
+    },
+    {
+      "path": "docs/sprint3/final/github-sync-plan.md",
+      "bytes": 6673,
+      "sha256": "07f3718eab038631ad04cb0c1b15e470153db60c748849ff7d62c449ab680c00"
+    },
+    {
+      "path": "docs/sprint3/final/julian-checklist.md",
+      "bytes": 3939,
+      "sha256": "c810bcb808bf360a21e739694737750d4e75fe817570651e0d58863b52a93e91"
+    },
+    {
+      "path": "docs/sprint3/final/manual-acceptance-checklist.md",
+      "bytes": 5904,
+      "sha256": "9688f4c8a5bdce1a364eddd96626bc8143be7f8b39165733fe2b842f50308e0e"
+    },
+    {
+      "path": "docs/sprint3/final/report.md",
+      "bytes": 11181,
+      "sha256": "c5aafa2b8ad9d4fda737c0e14804312a0035c07cf5e18c630f2b5fb43972bde3"
+    },
+    {
+      "path": "docs/sprint3/final/rubric-traceability.md",
+      "bytes": 4516,
+      "sha256": "7d2c5c9e3c5b5ee3042ae175eddc0dd89fe9e14b8028fce522955c268827fc92"
+    },
+    {
+      "path": "docs/sprint3/final/scripts/julian-product.md",
+      "bytes": 2783,
+      "sha256": "ea4b70450937d8c8d9d725ecd5b6829a63241549c83b15d897f3f56973a1ce63"
+    },
+    {
+      "path": "docs/sprint3/final/scripts/julian-team-process.md",
+      "bytes": 2844,
+      "sha256": "c2abfa85ac6169dc68e1845c9d9d8c7f45acd904ac41303f0b3a11dd842f99ec"
+    },
+    {
+      "path": "docs/sprint3/final/scripts/recording-a-product.md",
+      "bytes": 9567,
+      "sha256": "7e8e483fa35edd8567cb0efc1be36a42d023830df0a985c9cffaf23d139e4223"
+    },
+    {
+      "path": "docs/sprint3/final/scripts/recording-b-team-process.md",
+      "bytes": 9539,
+      "sha256": "ca0b3b330f240ba671674c2069a33cf03d4a78321d15148218a56e6cb36cf250"
+    },
+    {
+      "path": "docs/sprint3/final/security-analysis.md",
+      "bytes": 9122,
+      "sha256": "8e225990838705a4d8f333cd429e6a6cccf291335c3063afaaa1852d045127ce"
+    },
+    {
+      "path": "docs/sprint3/final/verification.md",
+      "bytes": 4597,
+      "sha256": "9fcd5103a3f1a098cfb9461d304183439b090e00103e03b51fb4b48fd7bcbf0a"
+    },
+    {
+      "path": "docs/sprint3/evidence/stage4/01-final-checks.txt",
+      "bytes": 3341,
+      "sha256": "78bd48aec41fdf1201f7a3883834b098f31b24ea50cbd83b84eb01b27597d6b5"
+    },
+    {
+      "path": "docs/sprint3/evidence/stage4/02-final-firebase.txt",
+      "bytes": 1782,
+      "sha256": "4a16cd03ef519dbc4afd4e18cacc94023affbfe3e946b23bfb9f04601efb5d7f"
+    },
+    {
+      "path": "docs/sprint3/evidence/stage4/final-results.json",
+      "bytes": 2189,
+      "sha256": "de3b1f0d7328ca41493c67e5ecddde982046b5be8760bb5c366b4dc98868f27b"
+    },
+    {
+      "path": "docs/sprint3/evidence/stage4/github-snapshot.json",
+      "bytes": 18427,
+      "sha256": "34a5bcf6ab2dc96e9d79ca7de5fc21ed9051be6cc184a5a0467b6acdf923a218"
+    },
+    {
+      "path": "docs/sprint3/evidence/stage4/local-commits.txt",
+      "bytes": 1403,
+      "sha256": "ac60fcf668ab72540a7a0596d0e05303e6e964304fff422c793fcd4591c36336"
+    },
+    {
+      "path": "docs/sprint3/evidence/stage4/package-validation.txt",
+      "bytes": 1480,
+      "sha256": "39335340368beb485354d96854e8b55493824b9944b6ccf042107c8a661dd65e"
+    },
+    {
+      "path": "docs/sprint3/evidence/stage4/progression-audit.json",
+      "bytes": 2227,
+      "sha256": "509bcb261479e55c19dc790216d20bfc17c1c316036eeee7834ab1dc3808347d"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "tested_commit": "0029a09f704c414480f752cec886185fd3be1e19",
+  "application_source_commit": "97c49687b8542b0fbf2fecb38a1a1dd97416caec",
+  "scope": "Stage 4 documentation rerun; application source unchanged",
+  "results": [
+    {
+      "command": "pnpm test",
+      "started_at_utc": "2026-12-06T01:45:35.691540+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage4/01-final-checks.txt"
+    },
+    {
+      "command": "pnpm lint",
+      "started_at_utc": "2026-12-06T01:45:42.852974+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage4/01-final-checks.txt"
+    },
+    {
+      "command": "pnpm format:check",
+      "started_at_utc": "2026-12-06T01:45:46.405633+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage4/01-final-checks.txt"
+    },
+    {
+      "command": "pnpm test:isolation",
+      "started_at_utc": "2026-12-06T01:45:46.960890+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage4/01-final-checks.txt"
+    },
+    {
+      "command": "pnpm exec tsc --noEmit --incremental false",
+      "started_at_utc": "2026-12-06T01:45:48.100388+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage4/01-final-checks.txt"
+    },
+    {
+      "command": "git diff --check",
+      "started_at_utc": "2026-12-06T01:46:02.150273+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage4/01-final-checks.txt"
+    },
+    {
+      "command": "node scripts/validate-sprint3-progress.mjs",
+      "started_at_utc": "2026-12-06T01:46:02.330857+00:00",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage4/01-final-checks.txt"
+    },
+    {
+      "command": "pnpm build",
+      "started_at_utc": "2026-12-06T01:46:02.422026+00:00",
+      "exit": 1,
+      "output": "docs/sprint3/evidence/stage4/01-final-checks.txt"
+    },
+    {
+      "command": "CI=1 FIREBASE_PROJECT_ID=demo-signal pnpm test:firebase",
+      "exit": 0,
+      "output": "docs/sprint3/evidence/stage4/02-final-firebase.txt",
+      "assurance": "local demo-signal Auth/Firestore; 19 passed; no production assurance"
+    }
+  ],
+  "ordinary_passes": 368,
+  "expected_failures": 0,
+  "normal_run_skips": 19,
+  "emulator_passes": 19
+}

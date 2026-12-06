@@ -1,3 +1,18 @@
+# Signal Sprint 3 — current final package
+
+**Stage 4 local delivery package:** [submission index](final/README.md),
+[professor-facing report](final/report.md), [rubric traceability](final/rubric-traceability.md),
+[verification](final/verification.md), [GitHub proposals](final/github-sync-plan.md)
+and [Julian's personal checklist](final/julian-checklist.md).
+Current branch: `sprint3/final-delivery`; application source unchanged at `97c4968`.
+Rerun: 368 ordinary passes, zero expected failures, 19 local emulator passes;
+quality checks pass. Make build/production, manual acceptance, real contribution
+proof, board updates, team reflection and recordings remain pending. No remote
+write, push, main merge, deployment or coursework submission authorized/performed.
+The sections below are preserved earlier checkpoints, not current authorization.
+
+---
+
 # Signal Sprint 3 — evidence index
 
 **Current checkpoint: Stage 3 closed locally.** Tested corrections at `97c4968`:

@@ -1,0 +1,16 @@
+Stage 4 local package validation
+Observed UTC: 2026-12-06T01:57:48.259038+00:00
+Baseline HEAD: 0029a09; application source: 97c4968
+
+PASS: All final Markdown relative links resolve (package-validation artifact is emitted by this audit). No prechecked manual checkboxes or trailing whitespace.
+PASS: All 13 rubric criteria mapped with weights 20/40/20/20=100; points null; no fully verified tasks.
+PASS: Five continuous named segments in each recording: A 510s (8:30), B 525s (8:45). All five names have substantive scripts; roles proposed. Julian standalone files present.
+PASS: SVG parses; plotted two CSV observations each 68h remaining, 0h verified. No fabricated additional day/forecast.
+PASS: Fourteen proposed issue operations have exact drafts and authorization guard; existing #25 assignee preserved; no board IDs fabricated.
+PASS: application/config unchanged from Stage 3 closing commit 0029a09.
+PASS: Sprint 2 history unchanged from Stage 3 closing commit 0029a09.
+PASS: historical reports/acceptance/CSV unchanged from Stage 3 closing commit 0029a09.
+PASS: All previously tracked evidence unchanged; new results confined to evidence/stage4/.
+PASS: Current branch sprint3/final-delivery; main remains 9dba86d, Stage 3 branch remains 0029a09. No app/build/deployment configuration changed.
+
+Assurance: document/structure checks only. No manual/browser/production pass, five-person contribution proof, board mutation or submission inferred. Human review remains pending.

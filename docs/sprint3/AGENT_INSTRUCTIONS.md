@@ -5,6 +5,18 @@ and source at the **current HEAD** before editing. The December 4 baseline is
 not a live status feed. Sprint 2 artifacts remain historical evidence, and
 their proposed owners and architecture are not current Sprint 3 assignments.
 
+## Stage 4 authorization and local handoff
+
+The user explicitly authorized Stage 4 on `sprint3/final-delivery`, starting from
+clean `0029a09`. Claimed local documentation/evidence scope is S3-04/14/15/16/17/18/20/21;
+Codex is the AI assistant, human owners remain unassigned. See `final/README.md`
+for the final package. Application source is frozen at `97c4968`; preserve all
+historical evidence. Stage 4 ends after verified local documentation commits.
+No remote mutations, push, main merge, deployment or submission are authorized.
+Named presentation roles are proposed; do not infer authorship or human reviews.
+The older Stage 3 authorization paragraph below is historical, superseded only
+for the explicitly requested local Stage 4 documentation scope.
+
 ## Authorized scope and claiming work
 
 Stage 1 is audit/planning only and stops before application implementation.

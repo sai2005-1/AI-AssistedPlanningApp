@@ -1,3 +1,16 @@
+# Stage 4 named recording scripts
+
+The user supplied Julian, Sai, Tyler, Chris and Cos. Proposed named roles are in
+[Product recording A](final/scripts/recording-a-product.md) and
+[Team process recording B](final/scripts/recording-b-team-process.md), with
+[Julian's individual files](final/README.md#recordings--scripts-prepared-videos-not-recorded).
+All roles require team confirmation and imply no implementation credit.
+Use current branch `sprint3/final-delivery`. The historical Stage 3 setup,
+fixture and troubleshooting instructions below remain relevant; no successful
+manual demonstration or recording is claimed. Runtime preflight remains required.
+
+---
+
 # Reproducible five-person demonstration and recording guide
 
 Prepared for Stage 3 on December 5, 2026. **Guide/fixture generation is tested;

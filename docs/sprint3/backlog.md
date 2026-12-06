@@ -1,3 +1,29 @@
+# Stage 4 — current remaining work and proposed synchronization
+
+The [final prioritized sync plan](final/github-sync-plan.md) and fourteen exact
+body drafts cover existing #2/#3/#4/#9/#18/#19/#25 and seven new follow-up proposals.
+No issues were changed or created. Historical #26/#27 and closed Sprint 2 issues
+remain untouched. Actual Project URL/field/status mapping is still unavailable.
+
+P1 gates: human review and approved Make/browser delivery (S3-14/17/21), deployment
+and provider policy assurance (S3-05/09/11), real five-person contribution evidence,
+team ownership/dates/capacity and board confirmation (S3-04/15), actual manual
+checks/videos/reflections and personal submission (S3-18/20). P2 functional gaps:
+original syllabus preview table, exam design/timing, drag/drop/toast, legacy
+associations and directory policy. P3 usability follow-ups remain scoped and
+unverified. Dependencies and acceptance criteria are in the proposed issue bodies.
+
+The user supplied the roster Julian/Sai/Tyler/Chris/Cos; GitHub identity mapping,
+implementation lane ownership and recording roles require team confirmation.
+[Named recording scripts](final/README.md#recordings--scripts-prepared-videos-not-recorded)
+are proposals, not contribution credit. The [final chart](final/burndown.svg)
+uses the same two actual CSV observations; same-day packaging creates no new
+burndown row and no verified completion credit. Core estimate remains 68h;
+additional scope unestimated. No tasks are promoted to verified by documentation.
+Historical checkpoints follow unchanged.
+
+---
+
 # Sprint 3 backlog and Stage 2 sequence
 
 ## Stage 3 current close checkpoint

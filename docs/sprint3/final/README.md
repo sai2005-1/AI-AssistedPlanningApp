@@ -1,0 +1,52 @@
+# Signal Sprint 3 — final submission package
+
+**Local documentation package complete; submission readiness is conditional.**
+Prepared December 5, 2026 on `sprint3/final-delivery`, branched from Stage 3
+`0029a09`. Application source remains `97c4968`; original baseline is `9dba86d`.
+No push, main merge, deployment, remote issue/Project mutation or coursework
+submission has been performed. Keep this index with its relative directory tree
+so evidence links continue to work. Full course format/AI rules require confirmation.
+
+## Professor-facing artifacts
+
+| Deliverable | Location | Evidence / remaining gate |
+| --- | --- | --- |
+| Final Sprint 3 report | [Report](report.md) | Cohesive overview, implementation, decisions, testing, management, reflection and AI attribution |
+| Security analysis | [Current McCumber analysis](security-analysis.md) | Six concerns, consequences/severity, 27 Cube intersections, prioritized mitigations and residual risks; [history](../security-analysis.md) preserved |
+| Rubric traceability | [All 13 criteria](rubric-traceability.md) | Exact 20/40/20/20 possible-point grouping; no awarded grades |
+| Verification | [Results and assurance boundaries](verification.md) | 368 ordinary / 0 expected failures / 19 emulator passes; build blocked by Make context |
+| Acceptance | [62-row matrix](../acceptance-matrix.md) | 37 automated, 7 implemented/unverified, 10 partial, 8 blocked; zero current manual demonstrations |
+| Sprint backlog and tracker | [Backlog](../backlog.md), [progress.json](../progress.json) | Human acceptance/ownership gates remain explicit |
+| Actual burndown | [Chart](burndown.svg), [source CSV](../burndown.csv) | Two observed dates; core estimate 68h, zero human-verified completion; added scope unestimated |
+| GitHub synchronization | [Proposed exact operations](github-sync-plan.md), [structured plan](github-sync-plan.json) | Fourteen issue-body drafts; read-only snapshot; remote writes require authorization |
+| Individual contributions | [Five-person worksheet](contribution-evidence.md), [actual local history](../evidence/stage4/local-commits.txt) | Five identities/substantive Sprint 3 evidence not yet confirmed |
+| Remaining manual acceptance | [Unchecked checklist](manual-acceptance-checklist.md) | Actual runtime, signed-in browser/restart, operator and human review needed |
+
+## Recordings — scripts prepared, videos not recorded
+
+| Required recording | Full five-person script | Julian's standalone script |
+| --- | --- | --- |
+| A: Product, 5–10 minutes (target 8:30) | [Julian → Sai → Tyler → Chris → Cos](scripts/recording-a-product.md) | [Product](scripts/julian-product.md) |
+| B: Team process/dynamic presentation, 7–10 minutes (target 8:45) | [Five segments, questions and shared reflection](scripts/recording-b-team-process.md) | [Team process](scripts/julian-team-process.md) |
+
+All named roles are **subject to team confirmation**, not implementation credit.
+The [existing setup/fixture/troubleshooting guide](../demonstration-guide.md)
+remains the detailed rehearsal reference. Runtime preflight must succeed before
+claiming a product demonstration. Manual results, video URLs and actual human
+reflection must be supplied by participants, not fabricated by this package.
+
+## Evidence trail and immediate actions
+
+[Stage 1 baseline](../baseline-verification.md), [Stage 2 report](../stage2-report.md),
+[Stage 3 report](../stage3-report.md), [critical review](../stage3-review.md) and
+[Stage 4 evidence](../evidence/stage4/final-results.json) distinguish local tests
+from emulators, manual acceptance and production assurance. Historical Sprint 2
+and Stages 1–3 evidence remain preserved. [Package validation](../evidence/stage4/package-validation.txt)
+checks assembly and source preservation; it does not award acceptance or grades.
+
+Julian must follow the [personal submission checklist](julian-checklist.md): confirm
+course policy and five actual contributions, arrange approved runtime/human review,
+record real manual acceptance and both videos, approve any desired GitHub updates
+separately, then review and upload the final coursework personally. Current major
+gaps are Make/browser delivery, original acceptance differences, five-person
+contribution evidence, actual Project status, genuine team reflection and videos.

@@ -1,0 +1,202 @@
+{
+  "observed_at_utc": "2026-12-06T01:45:35.451Z",
+  "source": "Read-only connected GitHub tools; no remote modifications",
+  "repository": {
+    "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp",
+    "default_branch": "main",
+    "has_projects": true,
+    "open_issues_count": 9,
+    "pushed_at": "2026-11-16T05:04:22Z"
+  },
+  "labels": [
+    "accessibility",
+    "bug",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "question",
+    "wontfix"
+  ],
+  "issues": [
+    {
+      "number": 26,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/26",
+      "title": "Sprint 2: verify five meaningful individual Git contributions (R07)",
+      "body": "## Sprint 2 — Five meaningful contributors (R07, 5 points)\n\nThe rubric requires **five distinct team members**, each with at least one meaningful Sprint 2 commit under their own GitHub identity, with commit/Issue traceability.\n\n### Evidence already verified on `main` (November 15, 2026)\n- [x] **`robertsjulian`** — Gemini Advisor feature, [PR #17](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/17), [commit `248a564`](https://github.com/sai2005-1/AI-AssistedPlanningApp/commit/248a56411c93dfd84d8f1a9c333e2efa55c375c3)\n- [x] **`Mythical84`** — Firebase Auth/Firestore integration, [PR #20](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/20), [commit `e16b273`](https://github.com/sai2005-1/AI-AssistedPlanningApp/commit/e16b273e54)\n- [x] **`sai2005-1`** — Team features, diagrams and Firebase work, [commit `8dd2e0f`](https://github.com/sai2005-1/AI-AssistedPlanningApp/commit/8dd2e0f298b35932caa0c5f97cb3e83c0c5bb782)\n- [x] **`MichealNotAfton`** — Theme customizer, [PR #24](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/24), [commit `3a74d2f`](https://github.com/sai2005-1/AI-AssistedPlanningApp/commit/3a74d2fae030c42bfd017fb16ff8648b4fff6ee3)\n\n*The mapping of these four GitHub usernames to the five named team members has not been independently confirmed. Figma bot commits do not count as student contributions.*\n\n### Remaining actions\n- [ ] Confirm all five students' GitHub usernames and which student owns `MichealNotAfton`.\n- [ ] Identify the fifth teammate's real, substantive Sprint 2 commit/PR, or have them implement and submit their own assigned work through the normal review process.\n- [ ] Confirm each contribution satisfies the rubric and is tied to a relevant Sprint 2 task/Issue.\n- [ ] Update `docs/sprint2/progress.json` task T26 with verified links, without retroactively inventing reviews or approvals.\n- [ ] Close this issue only after all five identities and contributions are verified.\n\n**Status:** 4/5 GitHub identities with substantive-looking merged code changes located; a fifth is not verified. This is an evidence audit, not an award of rubric points.",
+      "state": "open",
+      "assignees": [
+        "robertsjulian"
+      ],
+      "updated_at": "2026-11-16T05:12:33Z"
+    },
+    {
+      "number": 8,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/8",
+      "title": "Work on a AI ChatBot",
+      "body": "Want a working chat bot to complete human prompted tasks\n",
+      "state": "closed",
+      "assignees": [
+        "robertsjulian"
+      ],
+      "updated_at": "2026-11-16T05:11:56Z"
+    },
+    {
+      "number": 6,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/6",
+      "title": "Work on import .ics",
+      "body": null,
+      "state": "closed",
+      "assignees": [
+        "robertsjulian"
+      ],
+      "updated_at": "2026-11-16T05:11:30Z"
+    },
+    {
+      "number": 27,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/27",
+      "title": "Testing-Report.md",
+      "body": "Testing scope\n\nI completed testing and troubleshooting for Signal’s login, sign-up, and dashboard features. I used the project editor’s built-in Browser preview on Windows and inspected records in the CMS tab.\n\nTest results\n\n| Test | Expected result | Observed result | Status |\n\n| --- | --- | --- | --- |\n\n| Load the local app | The Signal dashboard opens. | The dashboard loaded successfully. | Passed |\n\n| Log in | The app signs me in with valid credentials. | I logged in successfully. | Passed |\n\n| Log out | The app ends my signed-in session. | I logged out successfully. | Passed |\n\n- The dashboard loaded and displayed its predefined entries.\n  \n- I opened an existing task in the CMS and viewed details such as its status and priority score.\n\n- The sign-up form appeared to save the information I entered. This was a total success\n  \n\n\nTroubleshooting summary\n\nDuring my initial test in the Figma preview, the workspace stayed closed when I tried to sign in with both an existing account and a newly registered account. \nI recorded sign-in as the highest-priority issue because it blocked access to the workspace.\nAfter pulling the latest changes from main, I retested Signal locally. The dashboard loaded, and I was able to sign in and sign out successfully. \nand I imported a schedule using Use URL under Calendar → Smart Import. All four checks passed on the local build",
+      "state": "open",
+      "assignees": [],
+      "updated_at": "2026-11-16T04:47:39Z"
+    },
+    {
+      "number": 25,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/25",
+      "title": "UI needs an x button for tabs",
+      "body": null,
+      "state": "open",
+      "assignees": [
+        "MichealNotAfton"
+      ],
+      "updated_at": "2026-11-16T03:18:39Z"
+    },
+    {
+      "number": 23,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/23",
+      "title": "Add Theme System",
+      "body": "it's what it sounds like, just add the theme system. (I'm gonna do it!)",
+      "state": "closed",
+      "assignees": [
+        "MichealNotAfton"
+      ],
+      "updated_at": "2026-11-16T02:58:49Z"
+    },
+    {
+      "number": 5,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5",
+      "title": "Importing Canvas .ics file",
+      "body": "User Story\nAs a student, I want to paste my class syllabus into the app so that all my due dates and tests are added to my calendar without typing them by hand.\n\nAdditional Details\nStudents can paste text directly or upload a syllabus file.\n\nThe tool looks for assignments, exams, and readings with their dates and times.\n\nIf a time is missing, it sets the due time to 11:59 PM.\n\nIf a date is confusing or missing, it shows a warning so the student can fix it.\n\nMeant to help students set up their schedule during the first week of classes.\n\nAcceptance Criteria\n[ ] Shows a text box to paste syllabus text and a button to upload a file, matching the Figma design.\n\n[ ] Clicking the submit button shows a loading spinner so the user knows it is working.\n\n[ ] Displays a table showing the found tasks, categories, dates, and times.\n\n[ ] Lets students edit the text, change dates, or delete any mistakes in the table.\n\n[ ] Shows a clear warning icon on any row where the date is incomplete.\n\n[ ] Clicking \"Save to Calendar\" adds all confirmed tasks to the student's schedule.\n\n[ ] Shows a message telling the user how many items were saved.\n\nDevelopment Tasks\n[ ] task: Build the input screen (text box, upload button) based on the Figma design.\n\n[ ] task: Write code to find task names, types, and dates from the text.\n\n[ ] task: Build the preview table where users can edit items before saving.\n\n[ ] task: Add checks for missing dates and show warning badges.\n\n[ ] task: Connect the save button to the user's calendar.\n\n[ ] task: Test with short, long, and messy syllabus samples.\n\n[ ] task: Review the code with team members and merge the pull request.\n\nDesign Reference\nFigma Prototype: https://scroll-font-26457270.figma.site/\n",
+      "state": "closed",
+      "assignees": [
+        "Mythical84"
+      ],
+      "updated_at": "2026-11-16T02:17:41Z"
+    },
+    {
+      "number": 10,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/10",
+      "title": "Create Signup & Login Page",
+      "body": null,
+      "state": "closed",
+      "assignees": [],
+      "updated_at": "2026-11-16T02:17:05Z"
+    },
+    {
+      "number": 7,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/7",
+      "title": "Retrieve Data from the file",
+      "body": null,
+      "state": "closed",
+      "assignees": [],
+      "updated_at": "2026-11-16T02:03:25Z"
+    },
+    {
+      "number": 15,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/15",
+      "title": "Migrate database to work with firebase firestore",
+      "body": null,
+      "state": "closed",
+      "assignees": [
+        "Mythical84"
+      ],
+      "updated_at": "2026-11-16T02:01:45Z"
+    },
+    {
+      "number": 18,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/18",
+      "title": "Move quick add and score anatomy from designated tabs to popup windows",
+      "body": null,
+      "state": "open",
+      "assignees": [],
+      "updated_at": "2026-11-16T00:37:15Z"
+    },
+    {
+      "number": 19,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+      "title": "Have canvas ics import automatically determine what classes the user is taking and ensure quick add gives the ability to add created tasks to these classes",
+      "body": null,
+      "state": "open",
+      "assignees": [],
+      "updated_at": "2026-11-16T00:35:32Z"
+    },
+    {
+      "number": 1,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/1",
+      "title": "Importing Canvas .ics file",
+      "body": "**User Story**\nAs a student, I want to paste my class syllabus into the app so that all my due dates and tests are added to my calendar without typing them by hand.\n\n**Additional Details**\nStudents can paste text directly or upload a syllabus file.\n\nThe tool looks for assignments, exams, and readings with their dates and times.\n\nIf a time is missing, it sets the due time to 11:59 PM.\n\nIf a date is confusing or missing, it shows a warning so the student can fix it.\n\nMeant to help students set up their schedule during the first week of classes.\n\n**Acceptance Criteria**\n[ ] Shows a text box to paste syllabus text and a button to upload a file, matching the Figma design.\n\n[ ] Clicking the submit button shows a loading spinner so the user knows it is working.\n\n[ ] Displays a table showing the found tasks, categories, dates, and times.\n\n[ ] Lets students edit the text, change dates, or delete any mistakes in the table.\n\n[ ] Shows a clear warning icon on any row where the date is incomplete.\n\n[ ] Clicking \"Save to Calendar\" adds all confirmed tasks to the student's schedule.\n\n[ ] Shows a message telling the user how many items were saved.\n\n**Development Tasks**\n[ ] task: Build the input screen (text box, upload button) based on the Figma design.\n\n[ ] task: Write code to find task names, types, and dates from the text.\n\n[ ] task: Build the preview table where users can edit items before saving.\n\n[ ] task: Add checks for missing dates and show warning badges.\n\n[ ] task: Connect the save button to the user's calendar.\n\n[ ] task: Test with short, long, and messy syllabus samples.\n\n[ ] task: Review the code with team members and merge the pull request.\n\n**Design Reference**\nFigma Prototype: https://scroll-font-26457270.figma.site/",
+      "state": "closed",
+      "assignees": [
+        "sai2005-1"
+      ],
+      "updated_at": "2026-11-04T02:47:48Z"
+    },
+    {
+      "number": 9,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/9",
+      "title": "Work on the UI/UX design of the application",
+      "body": null,
+      "state": "open",
+      "assignees": [],
+      "updated_at": "2026-11-04T02:34:19Z"
+    },
+    {
+      "number": 4,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+      "title": "Team Deliverable Allocation & Sub-Task Delegation",
+      "body": "# [PBI]: Team Deliverable Allocation & Sub-Task Delegation\n\n### User Story\nAs a student collaborating on a team technical proposal,\nI want to assign sub-deliverables and interim deadlines to specific team members,\nSo that group project responsibilities are transparent and completed before the 72-hour internal peer-review freeze.\n\n### Additional Details & Constraints\n- Sub-deliverable hierarchy: Epic Project $\\rightarrow$ Sub-Deliverables (e.g., Literature Review, Methodology, Slide Deck) $\\rightarrow$ Assignee.\n- Interim milestones must be automatically validated to ensure they precede the internal 72-hour review freeze deadline.\n\n### Acceptance Criteria\n- [ ] Interface allows adding and selecting project collaborators by name or username.\n- [ ] User can create, edit, and decompose a master project deliverable into sub-tasks.\n- [ ] Each sub-task accepts a distinct assignee, description, and target deadline.\n- [ ] Visual indicator flags any sub-task deadline set past the internal 72-hour review freeze date.\n- [ ] Deliverable board displays a swimlane or status card view categorized by assignee.\n\n### Development Tasks\n- [ ] `task`: Implement team member selection and sub-task creation modal from Figma specs.\n- [ ] `task`: Build deadline constraint checker (verifying date $\\le$ final deadline minus 72 hours).\n- [ ] `task`: Create deliverable list/card components showing member badges and status chips.\n- [ ] `task`: Write unit tests for member assignment state persistence and deadline validation logic.\n\n### Design Reference\n- **Figma Prototype**: https://scroll-font-26457270.figma.site (Team Deliverables Frame)\n\n---\n**Labels**: `size:small`, `enhancement`  \n**Iteration**: `Sprint 1`  \n**Assignee**: `Unassigned`",
+      "state": "open",
+      "assignees": [],
+      "updated_at": "2026-11-04T00:07:06Z"
+    },
+    {
+      "number": 3,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
+      "title": "Conflict-Aware Focus Block Auto-Rescheduler",
+      "body": "# [PBI]: Conflict-Aware Focus Block Auto-Rescheduler\n\n### User Story\nAs a busy student encountering an unexpected schedule conflict,\nI want to trigger an automated reschedule of an affected focus block,\nSo that low-priority study blocks are dynamically shifted to open slots later in the week without altering hard, fixed deadlines.\n\n### Additional Details & Constraints\n- Fixed events (classes, exams, medical appointments, hard deadlines) are immutable.\n- Flexible events (focus blocks, study hours) can be moved within the current calendar week (Monday–Sunday).\n- The operation must execute before 12:00 PM on the conflict day to prevent missed work.\n\n### Acceptance Criteria\n- [ ] Detecting or dragging an event over an existing block triggers a conflict alert with an \"Auto-Reschedule\" button.\n- [ ] System scans the remainder of the calendar week for unallocated slots matching the block's duration.\n- [ ] System shifts the flexible block to the earliest viable opening without displacing hard deadlines.\n- [ ] User receives an undo toast notification showing the original time slot and the new time slot.\n- [ ] If no open slots exist, the system informs the user and suggests split-session alternatives.\n\n### Development Tasks\n- [ ] `task`: Implement collision detection logic for calendar time slots.\n- [ ] `task`: Build the auto-rescheduling slot finder algorithm.\n- [ ] `task`: Add the conflict resolution banner and interactive trigger to the calendar view.\n- [ ] `task`: Write automated unit tests for collision detection and schedule rebalancing.\n\n### Design Reference\n- **Figma Prototype**: https://scroll-font-26457270.figma.site (Calendar / Conflict Resolution Frame)\n\n---\n**Labels**: `size:medium`, `enhancement`  \n**Iteration**: `Sprint 1`  \n**Assignee**: `Unassigned`",
+      "state": "open",
+      "assignees": [],
+      "updated_at": "2026-11-03T20:31:20Z"
+    },
+    {
+      "number": 2,
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
+      "title": "Spaced Repetition Exam Study Plan Generator",
+      "body": "# [PBI]: Spaced Repetition Exam Study Plan Generator\n\n### User Story\nAs a student preparing for an upcoming midterm exam,\nI want the system to generate a 10-day spaced repetition study schedule with daily 2-hour focus blocks and micro-reviews,\nSo that I can systematically cover all exam content without last-minute cramming.\n\n### Additional Details & Constraints\n- The user provides an exam date (14 days out) and core topic areas.\n- The system must allocate 2 hours per day across a 10-day active study window, reserving the final 48 hours for comprehensive mock review.\n- Daily sessions must feature micro-review tags (e.g., active recall prompt, summary cards).\n\n### Acceptance Criteria\n- [ ] Input modal accepts Exam Name, Exam Date, Target Hours/Day (default 2 hrs), and Topics.\n- [ ] Algorithm generates a discrete 10-day chronological breakdown populated with daily review goals.\n- [ ] Blocks are visually mapped into the calendar view as distinct focus blocks.\n- [ ] Each block includes expandable micro-review check items.\n- [ ] Re-generating the plan prompts the user before overwriting existing scheduled blocks.\n\n### Development Tasks\n- [ ] `task`: Build exam configuration input modal based on Figma design.\n- [ ] `task`: Implement 10-day spaced schedule generation algorithm.\n- [ ] `task`: Render focus blocks with micro-review metadata in the weekly calendar UI.\n- [ ] `task`: Write tests verifying block distribution logic and edge case date handling.\n\n### Design Reference\n- **Figma Prototype**: https://scroll-font-26457270.figma.site (Exam Prep / Study Plan Frame)\n\n---\n**Labels**: `size:medium`, `enhancement`  \n**Iteration**: `Sprint 1`  \n**Assignee**: `Unassigned`",
+      "state": "open",
+      "assignees": [],
+      "updated_at": "2026-11-03T20:30:59Z"
+    }
+  ],
+  "project_board": {
+    "status": "unverified",
+    "available_project_tools": [],
+    "gh_cli": "not installed (command -v gh exit 1)",
+    "board_url": null,
+    "field_ids": null,
+    "note": "Repository has_projects=true is a capability flag, not a verified board or status mapping."
+  }
+}

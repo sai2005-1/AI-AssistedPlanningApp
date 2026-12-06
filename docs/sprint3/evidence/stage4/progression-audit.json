@@ -1,0 +1,53 @@
+{
+  "audited_at_utc": "2026-12-06T01:55:53.528580+00:00",
+  "baseline_commit": "9dba86d",
+  "baseline_expected_failure_assertions": 5,
+  "current_expected_failure_assertions": 0,
+  "stages": [
+    {
+      "stage": "Stage 1",
+      "ordinary_passes": 220,
+      "expected_failures": 5,
+      "normal_run_skips": 3,
+      "emulator_passes": 3,
+      "checks": "docs/sprint3/evidence/01-test.txt",
+      "emulator": "docs/sprint3/evidence/08-firebase-retry.txt",
+      "checks_sha256": "cf6fcc0d4bc44cc8c6791ee8d5c9004d4f70b2522df9275b097aae05dd3de6c6",
+      "emulator_sha256": "ac545c0124bc6a2216ef115b7d34281dd67d2704abc27bcfdcf93cf8d97c680a"
+    },
+    {
+      "stage": "Stage 2",
+      "ordinary_passes": 324,
+      "expected_failures": 0,
+      "normal_run_skips": 13,
+      "emulator_passes": 13,
+      "checks": "docs/sprint3/evidence/20-final-checks.txt",
+      "emulator": "docs/sprint3/evidence/21-final-firebase.txt",
+      "checks_sha256": "031677e254fdd5e83a936e6e65b31184c79fc0aa5acb46c64288457253d2053b",
+      "emulator_sha256": "29ec137cf84934cc0d160649d596ce62ed326df16d52d0bc7c552acdd7fd0622"
+    },
+    {
+      "stage": "Stage 3",
+      "ordinary_passes": 368,
+      "expected_failures": 0,
+      "normal_run_skips": 19,
+      "emulator_passes": 19,
+      "checks": "docs/sprint3/evidence/stage3/19-final-checks.txt",
+      "emulator": "docs/sprint3/evidence/stage3/20-final-firebase.txt",
+      "checks_sha256": "67a37e2ccdf18d0964a69bd2d82ebc519b186098838f097e22a1b37e1a1ade64",
+      "emulator_sha256": "d3de538cd30a7518bf7565e7157949e3d81af39fac7e19a1f18b77383bb7405a"
+    },
+    {
+      "stage": "Stage 4",
+      "ordinary_passes": 368,
+      "expected_failures": 0,
+      "normal_run_skips": 19,
+      "emulator_passes": 19,
+      "checks": "docs/sprint3/evidence/stage4/01-final-checks.txt",
+      "emulator": "docs/sprint3/evidence/stage4/02-final-firebase.txt",
+      "checks_sha256": "78bd48aec41fdf1201f7a3883834b098f31b24ea50cbd83b84eb01b27597d6b5",
+      "emulator_sha256": "4a16cd03ef519dbc4afd4e18cacc94023affbfe3e946b23bfb9f04601efb5d7f"
+    }
+  ],
+  "note": "Stored Stage 1 summary separates ordinary and expected failures. Hashes record files actually read; historical outputs unchanged."
+}

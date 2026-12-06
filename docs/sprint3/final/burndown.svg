@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">Signal Sprint 3 recorded burndown observations</title>
+<desc id="desc">December 4 and 5, 2026: 68 estimated core hours remaining on both dates; zero human-verified completion. Additional scope unestimated. No ideal line or forecast.</desc>
+<rect width="900" height="430" fill="#f8fafc"/>
+<g font-family="Arial, sans-serif" fill="#172554">
+<text x="40" y="35" font-size="23">Signal Sprint 3 — actual recorded observations</text>
+<text x="40" y="62" font-size="14">Estimated core hours remaining (not hours spent); human acceptance pending</text>
+<path d="M130 260.0H780" stroke="#cbd5e1"/>
+<text x="95" y="265.0" font-size="14">0</text>
+<path d="M130 210.0H780" stroke="#cbd5e1"/>
+<text x="95" y="215.0" font-size="14">20</text>
+<path d="M130 160.0H780" stroke="#cbd5e1"/>
+<text x="95" y="165.0" font-size="14">40</text>
+<path d="M130 110.0H780" stroke="#cbd5e1"/>
+<text x="95" y="115.0" font-size="14">60</text>
+<path d="M130 60.0H780" stroke="#cbd5e1"/>
+<text x="95" y="65.0" font-size="14">80</text>
+<polyline points="170,90.0 670,90.0" fill="none" stroke="#2563eb" stroke-width="4"/>
+<circle cx="170" cy="90.0" r="6" fill="#2563eb"/>
+<text x="158" y="74.0" font-size="18">68h</text>
+<text x="126" y="290" font-size="14">2026-12-04</text>
+<circle cx="670" cy="90.0" r="6" fill="#2563eb"/>
+<text x="658" y="74.0" font-size="18">68h</text>
+<text x="626" y="290" font-size="14">2026-12-05</text>
+<text x="40" y="335" font-size="15">Scope: 68 provisional core hours. Completed verified: 0h. Two observations only.</text>
+<text x="40" y="360" font-size="14">Added exam/rescheduling scope remains unestimated; sprint dates/capacity unconfirmed.</text>
+<text x="40" y="385" font-size="14">No ideal line, fabricated intermediate dates, retroactive burn or forecast.</text>
+<text x="40" y="410" font-size="13">Source: docs/sprint3/burndown.csv; historical observations preserved.</text>
+</g></svg>
