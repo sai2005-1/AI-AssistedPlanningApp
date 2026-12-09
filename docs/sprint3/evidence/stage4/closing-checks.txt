@@ -1,0 +1,47 @@
+Stage 4 closing checks
+Package commit: 02e26aa321e719a06d59330beecae0dbdb0f8d72
+Application source: 97c49687b8542b0fbf2fecb38a1a1dd97416caec
+Scope: documentation/evidence closure only; full app suite is in 01-final-checks.txt and 02-final-firebase.txt.
+
+2026-12-06T01:59:34.654690+00:00
+$ pnpm lint
+
+> figma-make-app@0.0.0 lint <repo>
+> eslint src scripts *.mjs *.ts --max-warnings 0
+
+
+exit=0
+
+2026-12-06T01:59:36.945040+00:00
+$ pnpm format:check
+
+> figma-make-app@0.0.0 format:check <repo>
+> oxfmt --check "src/lib/**/*.{ts,tsx}" "src/app/(frontend)/*.{ts,tsx}" vitest.config.ts eslint.config.mjs scripts/check-test-isolation.mjs
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 21ms on 59 files using 8 threads.
+
+exit=0
+
+2026-12-06T01:59:37.349049+00:00
+$ node scripts/validate-sprint3-progress.mjs
+OK: 21 tasks, 13 criteria, 100 possible points; dependency, evidence and burndown checks passed. No rubric points awarded; claims require human review.
+
+exit=0
+
+2026-12-06T01:59:37.403995+00:00
+$ git diff --check
+
+exit=0
+
+2026-12-06T01:59:37.435911+00:00
+$ git diff --exit-code 0029a09 -- src scripts AGENTS.md package.json pnpm-lock.yaml firestore.rules firestore.indexes.json next.config.ts docs/sprint2
+
+exit=0
+
+2026-12-06T01:59:37.459805+00:00
+$ git diff --exit-code 0029a09 -- docs/sprint3/stage2-report.md docs/sprint3/stage3-report.md docs/sprint3/stage3-review.md docs/sprint3/acceptance-matrix.md docs/sprint3/baseline-verification.md docs/sprint3/burndown.csv docs/sprint3/burndown-stage3.svg
+
+exit=0

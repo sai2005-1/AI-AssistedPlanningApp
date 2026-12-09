@@ -43,10 +43,12 @@ export default async function HomePage() {
   const calendarEvents: CalendarEventView[] = events.map((event) => ({
     allDay: Boolean(event.allDay),
     completed: Boolean(event.completed),
+    flexible: event.flexible === true,
     end: event.end,
     id: String(event.id),
     kind: event.kind ?? 'other',
     location: event.location ?? undefined,
+    microReviews: event.microReviews,
     start: event.start,
     title: event.title,
   }))

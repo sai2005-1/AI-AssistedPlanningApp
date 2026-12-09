@@ -1,0 +1,70 @@
+Source HEAD: 91c79fb98321bea896ca70d7840f54dc648f62b9
+
+2026-12-05T01:59:21.464162+00:00
+$ pnpm test
+
+> figma-make-app@0.0.0 test <repo>
+> vitest run
+
+
+ RUN  v5.1.0 <repo>
+
+
+ Test Files  16 passed | 4 skipped (20)
+      Tests  324 passed | 13 skipped (337)
+   Start at  01:59:21
+   Duration  913ms (import 50%, environment 24%, tests 18%, transform 6%, worker 2%)
+
+    Isolate  20 workers spawned · ~150ms startup each (spawn + environment, per file)
+             at least ~279ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+exit=0
+
+2026-12-05T01:59:22.901797+00:00
+$ pnpm lint
+
+> figma-make-app@0.0.0 lint <repo>
+> eslint src scripts *.mjs *.ts --max-warnings 0
+
+
+exit=0
+
+2026-12-05T01:59:24.191923+00:00
+$ pnpm format:check
+
+> figma-make-app@0.0.0 format:check <repo>
+> oxfmt --check "src/lib/**/*.{ts,tsx}" "src/app/(frontend)/*.{ts,tsx}" vitest.config.ts eslint.config.mjs scripts/check-test-isolation.mjs
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 14ms on 56 files using 8 threads.
+
+exit=0
+
+2026-12-05T01:59:24.449488+00:00
+$ pnpm test:isolation
+
+> figma-make-app@0.0.0 test:isolation <repo>
+> node scripts/check-test-isolation.mjs
+
+Test isolation passed: 20 dedicated test files; no embedded tests.
+
+exit=0
+
+2026-12-05T01:59:24.858025+00:00
+$ pnpm exec tsc --noEmit --incremental false
+
+exit=0
+
+2026-12-05T01:59:28.602206+00:00
+$ git diff --check
+
+exit=0
+
+2026-12-05T01:59:28.637610+00:00
+$ node scripts/validate-sprint3-progress.mjs
+OK: 21 tasks, 13 criteria, 100 possible points; dependency, evidence and burndown checks passed. No rubric points awarded; claims require human review.
+
+exit=0

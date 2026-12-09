@@ -20,6 +20,8 @@ import {
   createWorkflowAction,
   importCalendarAction,
   replanTasksAction,
+  rescheduleFocusAction,
+  undoFocusAction,
   setCalendarEventCompletedAction,
   setTaskCompletedAction,
   updateCourseAction,
@@ -35,6 +37,12 @@ import {
 } from '../../lib/advisor-chat'
 
 import TeamDeliverables from './team-deliverables'
+import ExamPlanner from './exam-planner'
+import {
+  overlaps,
+  scheduledTaskEvents,
+  isFlexibleStudyBlock,
+} from '@/lib/focus-rescheduler'
 
 import type { AssignmentType, ClassLevel } from '@/lib/scoring'
 
@@ -75,6 +83,8 @@ export type TaskView = {
 }
 
 export type CalendarEventView = {
+  flexible?: boolean
+  microReviews?: string[]
   allDay: boolean
   completed: boolean
   end: string
@@ -737,17 +747,22 @@ function ScoreScreen({ task }: { task?: TaskView }) {
   )
 }
 
-function CalendarScreen({
+export function CalendarScreen({
+  tasks = [],
+  courses,
   events,
 
   onImported,
 }: {
+  tasks?: TaskView[]
+  courses: AppCourse[]
   events: CalendarEventView[]
 
   onImported: (message: string) => void
 }) {
   const [pending, startTransition] = useTransition()
 
+  const [undo, setUndo] = useState<{ eventId: string; token: string }>()
   const [completingId, setCompletingId] = useState<string>()
 
   const [status, setStatus] = useState(
@@ -756,6 +771,10 @@ function CalendarScreen({
 
   const fileRef = useRef<HTMLInputElement>(null)
 
+  const conflictEvents = [
+    ...events,
+    ...scheduledTaskEvents(tasks, new Set(events.map((event) => event.id))),
+  ]
   const upcomingEvents = events.filter((event) => !event.completed)
 
   function importCalendar(formData: FormData) {
@@ -770,6 +789,38 @@ function CalendarScreen({
         setStatus(
           'The import connection was interrupted. Retry once; existing events will be skipped.',
         )
+      }
+    })
+  }
+
+  function moveFocus(id: string) {
+    startTransition(async () => {
+      try {
+        const result = await rescheduleFocusAction(id)
+        setStatus(result.ok ? result.message : result.error)
+        if (result.ok) {
+          setUndo(result.data)
+          onImported(result.message)
+        }
+      } catch {
+        setStatus(
+          'The reschedule could not be completed. Refresh and check your calendar.',
+        )
+      }
+    })
+  }
+  function undoFocus() {
+    if (!undo) return
+    startTransition(async () => {
+      try {
+        const result = await undoFocusAction(undo.eventId, undo.token)
+        setStatus(result.ok ? result.message : result.error)
+        if (result.ok) {
+          setUndo(undefined)
+          onImported(result.message)
+        }
+      } catch {
+        setStatus('Undo could not be completed. Refresh and check your calendar.')
       }
     })
   }
@@ -821,10 +872,38 @@ function CalendarScreen({
               type="text"
             />
           </label>
+          <label className="my-3 grid gap-2 text-xs text-[var(--muted)]">
+            Course for events without a clear course code
+            <select
+              name="courseId"
+              className="rounded border border-[var(--line)] bg-[#0f1012] px-3 py-2 text-white"
+            >
+              <option value="">Leave unrecognized events unlinked</option>
+              {courses.map((course) => (
+                <option key={course.id} value={course.id}>
+                  {course.code} · {course.name}
+                </option>
+              ))}
+            </select>
+            <span>
+              Clear course codes are detected automatically. For ambiguous feeds, add the
+              course in Courses and select it here before importing.
+            </span>
+          </label>
           <Button disabled={pending} tone="primary" type="submit">
             {pending ? 'Parsing schedule…' : 'Import calendar'}
           </Button>
         </form>
+        {undo && (
+          <button
+            type="button"
+            disabled={pending}
+            onClick={undoFocus}
+            className="mt-3 rounded border border-[var(--line)] px-3 py-2 text-sm"
+          >
+            Undo reschedule
+          </button>
+        )}
         <div className="import-status">
           <div>
             <i>SYS</i>
@@ -870,7 +949,41 @@ function CalendarScreen({
                     </small>
                     <strong>{event.title}</strong>
                     {event.location && <span>{event.location}</span>}
+                    {event.microReviews?.length ? (
+                      <details className="mt-2 text-xs">
+                        <summary>Micro-review goals</summary>
+                        <ul className="list-inside list-disc">
+                          {event.microReviews.map((item) => (
+                            <li key={item}>
+                              <label>
+                                <input type="checkbox" className="mr-2" />
+                                {item}
+                              </label>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : null}
                   </div>
+                  {isFlexibleStudyBlock(event) &&
+                    conflictEvents.some(
+                      (other) =>
+                        other.id !== event.id &&
+                        !(isFlexibleStudyBlock(other) && other.completed) &&
+                        overlaps(event, other),
+                    ) && (
+                      <div className="grid gap-1 text-xs text-[var(--red)]">
+                        <span>Calendar conflict · reschedule before noon</span>
+                        <button
+                          type="button"
+                          disabled={pending}
+                          onClick={() => moveFocus(event.id)}
+                          className="rounded border border-[var(--line)] px-2 py-1"
+                        >
+                          Auto-reschedule
+                        </button>
+                      </div>
+                    )}
                   {event.kind === 'deadline' ? (
                     <button
                       className="complete-toggle"
@@ -898,7 +1011,7 @@ function CalendarScreen({
   )
 }
 
-function TimeScreen({
+export function TimeScreen({
   events,
 
   onReplanned,
@@ -941,7 +1054,7 @@ function TimeScreen({
 
       const intervals = events
 
-        .filter((event) => event.kind !== 'deadline' && !event.completed)
+        .filter((event) => !(isFlexibleStudyBlock(event) && event.completed))
 
         .map((event) => [
           Math.max(windowStart.getTime(), new Date(event.start).getTime()),
@@ -1166,7 +1279,7 @@ function parseQuickTask(value: string) {
   }
 }
 
-function QuickAdd({
+export function QuickAdd({
   courses,
   onAdded,
 
@@ -1198,7 +1311,12 @@ function QuickAdd({
     startTransition(async () => {
       const result = await createTaskAction({
         ...parseQuickTask(value),
-        ...(courseId ? { courseId } : {}),
+        ...(courseId
+          ? {
+              courseId,
+              classLevel: courses.find((course) => course.id === courseId)!.level,
+            }
+          : {}),
       })
 
       setStatus(result.ok ? result.message : result.error)
@@ -1523,8 +1641,12 @@ export function AdvisorScreen({
         <p className="px-4 pb-2 text-xs leading-relaxed text-[var(--muted)]">
           In Gemini mode, your submitted prompts and recent AI conversation are processed
           by Google. Stored tasks and calendar records are not attached. Share only
-          details you choose. AI advice is not saved to your plan.
+          details you choose. Do not send passwords, student IDs, private calendar feed
+          links, health information, or other sensitive details. Clear chat removes local
+          history; it does not delete information already processed by Google. AI advice
+          is not saved to your plan.
         </p>
+        <ExamPlanner onSaved={onChanged} />
         <div className="chat-log" aria-live="polite">
           {messages.map((message) => (
             <div className={`chat-bubble chat-bubble--${message.role}`} key={message.id}>
@@ -1977,7 +2099,12 @@ export default function SignalApp({
             <ScoreScreen task={upcomingTasks[selected] ?? upcomingTasks[0]} />
           )}
           {screen === 'calendar' && (
-            <CalendarScreen events={events} onImported={refresh} />
+            <CalendarScreen
+              courses={courses}
+              events={events}
+              tasks={tasks}
+              onImported={refresh}
+            />
           )}
           {screen === 'time' && (
             <TimeScreen events={events} onReplanned={refresh} tasks={tasks} />

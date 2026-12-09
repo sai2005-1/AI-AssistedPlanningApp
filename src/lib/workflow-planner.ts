@@ -1,3 +1,4 @@
+import { wallToDate } from './calendar-time'
 import type { AssignmentType, ClassLevel } from './scoring'
 
 export type PlannedTask = {
@@ -11,6 +12,10 @@ export type PlannedTask = {
 }
 
 export type PlannedEvent = {
+  flexible?: boolean
+  description?: string
+  microReviews?: string[]
+  timeZone?: string
   allDay: boolean
   end: string
   kind: 'deadline' | 'study'
@@ -19,6 +24,7 @@ export type PlannedEvent = {
 }
 
 export type WorkflowPlan = {
+  key?: string
   events: PlannedEvent[]
   label: string
   tasks: PlannedTask[]
@@ -113,35 +119,107 @@ export function buildSyllabusPlan(prompt: string, now = new Date()): WorkflowPla
 }
 
 export function buildExamPlan(prompt: string, now = new Date()): WorkflowPlan {
-  const examDate = dateFromText(prompt, now) ?? addHours(now, 24 * 14)
-  const exam = atTime(examDate, 9)
-  const kickoff = new Date(exam)
-  kickoff.setDate(kickoff.getDate() - 14)
-  kickoff.setHours(8, 0, 0, 0)
-  const offsets = [0, 2, 4, 6, 7, 8, 9, 10, 11, 13]
-  const topic =
-    cleanTitle(prompt.replace(/\bin\s+(?:two|2)\s+weeks?\b/i, '')) || 'Midterm'
-  const tasks: PlannedTask[] = offsets.map((offset, index) => {
-    const session = new Date(kickoff)
-    session.setDate(session.getDate() + offset)
-    return {
+  const field = (name: string) =>
+    prompt.match(new RegExp(`^(?:${name})[ \t]*:[ \t]*([^\n]*)`, 'im'))?.[1].trim()
+  const explicitDate = field('date')
+  const dateValue = explicitDate ?? prompt.match(/\b\d{4}-\d{2}-\d{2}\b/)?.[0]
+  if (dateValue) {
+    const check = new Date(`${dateValue}T00:00:00Z`)
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(dateValue) ||
+      !Number.isFinite(check.getTime()) ||
+      check.toISOString().slice(0, 10) !== dateValue
+    )
+      throw new Error('Enter a valid exam date in YYYY-MM-DD format.')
+  } else if (explicitDate !== undefined) throw new Error('Enter an exam date.')
+  const examDate = dateValue
+    ? new Date(`${dateValue}T09:00:00Z`)
+    : (dateFromText(prompt, now) ?? addHours(now, 24 * 14))
+  const kickoff = new Date(examDate)
+  kickoff.setUTCDate(kickoff.getUTCDate() - 14)
+  kickoff.setUTCHours(8, 0, 0, 0)
+  const zone = field('time zone') || 'UTC'
+  const firstWall = new Date(kickoff)
+  firstWall.setUTCDate(firstWall.getUTCDate() + 2)
+  const first = wallToDate(firstWall, zone)
+  if (!first) throw new Error('Choose a valid IANA time zone.')
+  if (first.getTime() <= now.getTime())
+    throw new Error(
+      'Choose an exam at least 13 days away to fit ten study days and the final mock reviews.',
+    )
+  const topicText = field('topics?')
+  if (topicText !== undefined && !topicText) throw new Error('Enter at least one topic.')
+  const topics = (topicText ?? 'Core concepts')
+    .split(/[,;]+/)
+    .map((topic) => topic.trim().slice(0, 100))
+    .filter(Boolean)
+  if (!topics.length) throw new Error('Enter at least one topic.')
+  if (topics.length > 20)
+    throw new Error('Use at most 20 topics, or combine related topic areas.')
+  const hours = Number(field('hours(?:/day)?') ?? 2)
+  if (!Number.isFinite(hours) || hours < 0.5 || hours > 8)
+    throw new Error('Choose between 0.5 and 8 study hours per day.')
+  const nameField = field('exam(?: name)?|name')
+  if (nameField !== undefined && !nameField) throw new Error('Enter an exam name.')
+  const examName =
+    (
+      nameField ??
+      cleanTitle(prompt.split('\n')[0].replace(/\bin\s+(?:two|2)\s+weeks?\b/i, ''))
+    )
+      .trim()
+      .slice(0, 160) || 'Midterm'
+  const topicGroups = Array.from({ length: 10 }, (_, day) => {
+    const group = topics.filter((_, topicIndex) => topicIndex % 10 === day)
+    return group.length ? group.join(', ') : topics[day % topics.length]
+  })
+  const tasks: PlannedTask[] = []
+  const events: PlannedEvent[] = []
+  for (let index = 0; index < 12; index++) {
+    const wall = new Date(kickoff)
+    wall.setUTCDate(wall.getUTCDate() + index + 2)
+    const session = wallToDate(wall, zone)
+    if (!session) throw new Error('A planned time is not valid in this time zone.')
+    const mock = index >= 10
+    const topic = topicGroups[index % 10]
+    const previous = topicGroups[(index + 9) % 10]
+    const title = mock
+      ? `${examName} · Mock review ${index - 9}/2`
+      : `${examName} · Day ${index + 1}/10 · ${topic}`
+    const microReviews = mock
+      ? ['Complete a timed mock exam', 'Review mistakes and summary cards']
+      : [
+          `Active recall: ${topic}`,
+          `Spaced recall: ${previous}`,
+          'Make or review summary cards',
+        ]
+    const end = addHours(session, hours).toISOString()
+    tasks.push({
       assignmentType: 'exam',
       classLevel: '3000',
       consequence: 92,
-      dueDate: addHours(session, 2).toISOString(),
-      estimatedMinutes: 120,
+      dueDate: end,
+      estimatedMinutes: hours * 60,
       goalAlignment: 88,
-      title: `${topic} · Session ${index + 1}/10 · micro-review`,
-    }
-  })
-  const events: PlannedEvent[] = tasks.map((task) => ({
-    allDay: false,
-    end: task.dueDate,
-    kind: 'study',
-    start: addHours(new Date(task.dueDate), -2).toISOString(),
-    title: task.title,
-  }))
-  return { events, label: 'spaced-repetition sessions', tasks }
+      title,
+    })
+    events.push({
+      allDay: false,
+      start: session.toISOString(),
+      end,
+      kind: 'study',
+      flexible: true,
+      title,
+      description: microReviews.join('\n'),
+      microReviews,
+      timeZone: zone,
+    })
+  }
+  return {
+    key: `exam:${examDate.toISOString().slice(0, 10)}:${examName.toLowerCase()}`,
+    events,
+    label: 'exam study and mock-review sessions',
+    tasks,
+  }
 }
 
 function membersFromPrompt(prompt: string) {

@@ -1,0 +1,25 @@
+Stage 2 preview/production observations, December 4, 2026 America/New_York.
+No production endpoint was probed or deployment attempted.
+
+Browser skill bootstrap for http://localhost:3000:
+  Result: No browser is available.
+  Followed bootstrap-troubleshooting; agent.browsers.list() returned [].
+
+curl --max-time 10 -I http://localhost:3000:
+  Sandbox exit: 7, could not connect.
+  Approved outside-sandbox retry exit: 7, could not connect.
+  No dev server was started and no authenticated route was visited.
+
+figma make verify-deploy:
+  Exit: 127
+  zsh: command not found: figma
+  No production route table or production route verification is available.
+
+pnpm build:
+  Exit: 1 before compilation.
+  Platform environment ID could not be resolved; see 19-build-context.txt.
+  No platform secret was read/requested or replaced with a dummy value.
+
+S3-21 Verify production delivery remains pending/blocked. Local mocked UI and
+emulator tests do not replace authenticated preview, retained-data restart,
+production verification, screenshots, or human/Figma acceptance.

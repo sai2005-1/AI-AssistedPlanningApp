@@ -1,0 +1,150 @@
+Stage 1 artifact validation
+UTC: 2026-12-04T22:33:44.707842+00:00
+Audited source HEAD: 9dba86d07e956d5b8f11a1e4bde4b1337fc0e79d
+No application changes; these checks validate planning artifacts.
+
+Valid tracker
+Command: node scripts/validate-sprint3-progress.mjs
+Exit: 0
+OK: 21 tasks, 13 criteria, 100 possible points; dependency, evidence and burndown checks passed. No rubric points awarded; claims require human review.
+
+Expected rejection: duplicate task
+Command: node scripts/validate-sprint3-progress.mjs /private/tmp/signal-sprint3-i95a3zk0/invalid.json
+Exit: 1
+FAIL: Tasks must be nonempty with unique IDs
+FAIL: S3-01: asymmetric mapping R01
+FAIL: S3-01: asymmetric mapping R02
+FAIL: S3-01: asymmetric mapping R03
+FAIL: S3-01: asymmetric mapping R04
+FAIL: R01: invalid/asymmetric task S3-02
+FAIL: R02: invalid/asymmetric task S3-02
+FAIL: R03: invalid/asymmetric task S3-02
+FAIL: R04: invalid/asymmetric task S3-02
+FAIL: R12: invalid/asymmetric task S3-02
+
+Expected rejection: incorrect weights
+Command: node scripts/validate-sprint3-progress.mjs /private/tmp/signal-sprint3-i95a3zk0/invalid.json
+Exit: 1
+FAIL: Rubric must total 100
+FAIL: R01: incorrect weight
+
+Expected rejection: unmapped rubric
+Command: node scripts/validate-sprint3-progress.mjs /private/tmp/signal-sprint3-i95a3zk0/invalid.json
+Exit: 1
+FAIL: S3-02: asymmetric mapping R01
+FAIL: R01: unmapped criterion
+
+Expected rejection: unknown dependency
+Command: node scripts/validate-sprint3-progress.mjs /private/tmp/signal-sprint3-i95a3zk0/invalid.json
+Exit: 1
+FAIL: S3-01: invalid dependency S3-99
+
+Expected rejection: dependency cycle
+Command: node scripts/validate-sprint3-progress.mjs /private/tmp/signal-sprint3-i95a3zk0/invalid.json
+Exit: 1
+FAIL: Dependency cycle at S3-01
+
+Expected rejection: unsupported verification
+Command: node scripts/validate-sprint3-progress.mjs /private/tmp/signal-sprint3-i95a3zk0/invalid.json
+Exit: 1
+FAIL: S3-01: verified without passing evidence
+FAIL: S3-01: verified without owner and commit/PR
+
+Expected rejection: fabricated awarded points
+Command: node scripts/validate-sprint3-progress.mjs /private/tmp/signal-sprint3-i95a3zk0/invalid.json
+Exit: 1
+FAIL: R01: only instructor awards points
+
+Expected rejection: missing evidence
+Command: node scripts/validate-sprint3-progress.mjs /private/tmp/signal-sprint3-i95a3zk0/invalid.json
+Exit: 1
+FAIL: S3-01: missing evidence docs/sprint3/nonexistent.txt
+
+Expected rejection: unknown rubric
+Command: node scripts/validate-sprint3-progress.mjs /private/tmp/signal-sprint3-i95a3zk0/invalid.json
+Exit: 1
+FAIL: S3-01: unknown rubric R99
+FAIL: S3-01: asymmetric mapping R99
+FAIL: R06: invalid/asymmetric task S3-01
+FAIL: R11: invalid/asymmetric task S3-01
+FAIL: R12: invalid/asymmetric task S3-01
+
+Expected rejection: burndown mismatch
+Command: node scripts/validate-sprint3-progress.mjs /private/tmp/signal-sprint3-i95a3zk0/invalid.json
+Exit: 1
+FAIL: Current task effort differs from burndown scope
+
+PASS: local Markdown links resolve; 21 unique tasks and exact 13 rubric weights checked; lane estimates total 68 hours. All criterion points_awarded remain null; no verified task or criterion.
+Final lint
+Command: pnpm lint
+Exit: 0
+
+> figma-make-app@0.0.0 lint <repo>
+> eslint src scripts *.mjs *.ts --max-warnings 0
+
+
+Final format check
+Command: pnpm format:check
+Exit: 0
+
+> figma-make-app@0.0.0 format:check <repo>
+> oxfmt --check "src/lib/**/*.{ts,tsx}" "src/app/(frontend)/*.{ts,tsx}" vitest.config.ts eslint.config.mjs scripts/check-test-isolation.mjs
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 23ms on 41 files using 8 threads.
+
+Final isolation check
+Command: pnpm test:isolation
+Exit: 0
+
+> figma-make-app@0.0.0 test:isolation <repo>
+> node scripts/check-test-isolation.mjs
+
+Test isolation passed: 11 dedicated test files; no embedded tests.
+
+Final whitespace check
+Command: git diff --check
+Exit: 0
+
+Scope review: git diff --name-only contains only AGENTS.md; new paths are docs/sprint3 and scripts/validate-sprint3-progress.mjs. App source unchanged.
+
+Final artifact recheck after validator formatting and documentation review
+UTC: 2026-12-04T22:35:21.864247+00:00
+PASS rejection: duplicate task
+PASS rejection: incorrect weights
+PASS rejection: unmapped criterion
+PASS rejection: unknown dependency
+PASS rejection: cycle
+PASS rejection: unsupported verification
+PASS rejection: awarded points
+PASS rejection: missing evidence
+PASS rejection: unknown rubric
+PASS rejection: burndown mismatch
+Command: node scripts/validate-sprint3-progress.mjs
+Exit: 0
+OK: 21 tasks, 13 criteria, 100 possible points; dependency, evidence and burndown checks passed. No rubric points awarded; claims require human review.
+
+
+Command: pnpm lint
+Exit: 0
+
+> figma-make-app@0.0.0 lint <repo>
+> eslint src scripts *.mjs *.ts --max-warnings 0
+
+
+
+Command: pnpm exec oxfmt --check scripts/validate-sprint3-progress.mjs
+Exit: 0
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 8ms on 1 files using 8 threads.
+
+
+Command: git diff --check
+Exit: 0
+
+
+PASS: all local Markdown links resolve after final edits; rubric category totals are 20/40/20/20; no task/criterion is verified.

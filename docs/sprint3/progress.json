@@ -1,0 +1,1654 @@
+{
+  "tracker_version": "1.0.0",
+  "created_on": "2026-12-04",
+  "last_updated_on": "2026-12-08",
+  "state": "local_visual_smoke_user_reported_individual_acceptance_pending",
+  "assignment": {
+    "name": "ITSC 3155 Signal Sprint 3",
+    "total_points": 100,
+    "rubric_source": "User-supplied Stage 1 request, read 2026-12-04; full course submission/AI policy not provided"
+  },
+  "repo": {
+    "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp",
+    "audited_head_sha": "9dba86d07e956d5b8f11a1e4bde4b1337fc0e79d",
+    "audited_branch": "main",
+    "work_branch": "sprint3/final-delivery",
+    "audited_on": "2026-12-04",
+    "initial_worktree": "clean",
+    "current_architecture": "Firebase Auth and Firestore for app accounts/personal/team records; Figma-managed Payload registers Admins only."
+  },
+  "sprint": {
+    "start_on": null,
+    "end_on": null,
+    "scope_approved": false,
+    "effort_unit": "estimated hours; provisional planning estimates, not actual time spent",
+    "initial_remaining_hours": 68,
+    "burndown_path": "docs/sprint3/burndown.csv",
+    "unestimated_scope_additions": [
+      "User-authorized Issue #2 exam configuration/topic/mock-review and Issue #3 conflict/undo follow-ups; effort not estimated by team. Existing 68h burndown is estimated core scope only."
+    ]
+  },
+  "lanes": [
+    {
+      "id": "A",
+      "owner": "unassigned",
+      "focus": "Calendar URL security and resource bounds"
+    },
+    {
+      "id": "B",
+      "owner": "unassigned",
+      "focus": "ICS correctness and course linkage"
+    },
+    {
+      "id": "C",
+      "owner": "unassigned",
+      "focus": "Authorization and Team Deliverables"
+    },
+    {
+      "id": "D",
+      "owner": "unassigned",
+      "focus": "Advisor quota and privacy"
+    },
+    {
+      "id": "E",
+      "owner": "unassigned",
+      "focus": "Integration, evidence and sprint coordination"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "R01",
+      "category": "Security Analysis",
+      "criterion": "Identify at least three application-specific security concerns",
+      "max_points": 6,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-02"
+      ],
+      "acceptance_criteria": [
+        "Identify at least three application-specific security concerns with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/security-analysis.md",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R02",
+      "category": "Security Analysis",
+      "criterion": "Apply McCumber\u2019s Cube",
+      "max_points": 6,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-02"
+      ],
+      "acceptance_criteria": [
+        "Apply McCumber\u2019s Cube with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/security-analysis.md",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R03",
+      "category": "Security Analysis",
+      "criterion": "Evaluate consequences and severity",
+      "max_points": 4,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-02",
+        "S3-17"
+      ],
+      "acceptance_criteria": [
+        "Evaluate consequences and severity with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/security-analysis.md",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R04",
+      "category": "Security Analysis",
+      "criterion": "Propose and prioritize mitigations",
+      "max_points": 4,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-02",
+        "S3-05",
+        "S3-06",
+        "S3-09",
+        "S3-11",
+        "S3-12",
+        "S3-17"
+      ],
+      "acceptance_criteria": [
+        "Propose and prioritize mitigations with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/security-analysis.md",
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R05",
+      "category": "Implementation Progress",
+      "criterion": "Demonstrated user-story functionality",
+      "max_points": 20,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-05",
+        "S3-06",
+        "S3-07",
+        "S3-08",
+        "S3-10",
+        "S3-11",
+        "S3-12",
+        "S3-13",
+        "S3-20",
+        "S3-21"
+      ],
+      "acceptance_criteria": [
+        "Demonstrated user-story functionality with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R06",
+      "category": "Implementation Progress",
+      "criterion": "Code quality, integration, and testing",
+      "max_points": 15,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-01",
+        "S3-05",
+        "S3-06",
+        "S3-07",
+        "S3-08",
+        "S3-09",
+        "S3-10",
+        "S3-11",
+        "S3-12",
+        "S3-13",
+        "S3-14",
+        "S3-21"
+      ],
+      "acceptance_criteria": [
+        "Code quality, integration, and testing with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R07",
+      "category": "Implementation Progress",
+      "criterion": "Individual GitHub commit contributions",
+      "max_points": 5,
+      "points_awarded": null,
+      "status": "not_started",
+      "work_item_ids": [
+        "S3-15",
+        "S3-20"
+      ],
+      "acceptance_criteria": [
+        "Individual GitHub commit contributions with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R08",
+      "category": "Sprint Management",
+      "criterion": "Updated backlog and GitHub Issues/Project board",
+      "max_points": 10,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-03",
+        "S3-04",
+        "S3-19",
+        "S3-20"
+      ],
+      "acceptance_criteria": [
+        "Updated backlog and GitHub Issues/Project board with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R09",
+      "category": "Sprint Management",
+      "criterion": "Burndown reflecting actual progress",
+      "max_points": 5,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-03",
+        "S3-16"
+      ],
+      "acceptance_criteria": [
+        "Burndown reflecting actual progress with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R10",
+      "category": "Sprint Management",
+      "criterion": "Prioritize and manage remaining tasks",
+      "max_points": 5,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-03",
+        "S3-04",
+        "S3-16",
+        "S3-18",
+        "S3-19"
+      ],
+      "acceptance_criteria": [
+        "Prioritize and manage remaining tasks with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R11",
+      "category": "Sprint Documentation",
+      "criterion": "Implementation progress and supporting evidence",
+      "max_points": 8,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-01",
+        "S3-10",
+        "S3-14",
+        "S3-15",
+        "S3-20",
+        "S3-21"
+      ],
+      "acceptance_criteria": [
+        "Implementation progress and supporting evidence with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R12",
+      "category": "Sprint Documentation",
+      "criterion": "Technical challenges and engineering decisions",
+      "max_points": 7,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-01",
+        "S3-02",
+        "S3-12",
+        "S3-17"
+      ],
+      "acceptance_criteria": [
+        "Technical challenges and engineering decisions with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    },
+    {
+      "id": "R13",
+      "category": "Sprint Documentation",
+      "criterion": "Reflection and next steps",
+      "max_points": 5,
+      "points_awarded": null,
+      "status": "partial",
+      "work_item_ids": [
+        "S3-03",
+        "S3-18",
+        "S3-20"
+      ],
+      "acceptance_criteria": [
+        "Reflection and next steps with current Sprint 3 evidence and teammate review."
+      ],
+      "evidence": [
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "S3-01",
+      "rubric_ids": [
+        "R06",
+        "R11",
+        "R12"
+      ],
+      "description": "Audit current source, GitHub context, and run existing baseline checks",
+      "acceptance_criteria": [
+        "Record audited HEAD, source/test distinction, all six requested commands and emulator attempt/retry.",
+        "Explain stale Sprint 2 architecture and environmental limits; teammate reviews and commits evidence."
+      ],
+      "priority": "P1",
+      "depends_on": [],
+      "estimated_hours": 0,
+      "owner": "unassigned",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/baseline-verification.md",
+        "docs/sprint3/evidence/"
+      ],
+      "stage": 1,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/baseline-verification.md",
+        "docs/sprint3/evidence/baseline-results.json",
+        "docs/sprint3/evidence/github-snapshot.json",
+        "docs/sprint3/evidence/09-stage1-validation.txt"
+      ],
+      "github_issues": [],
+      "pull_requests": [],
+      "commits": [
+        "ec9841e"
+      ],
+      "last_updated_on": "2026-12-04"
+    },
+    {
+      "id": "S3-02",
+      "rubric_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R12"
+      ],
+      "description": "Review application-specific security and map all Cube dimensions",
+      "acceptance_criteria": [
+        "Retain at least three supported findings with source lines, safeguards, impact, severity, priority and verification plan.",
+        "Cover confidentiality/integrity/availability, storage/transmission/processing and technology/practices/education; human review recorded."
+      ],
+      "priority": "P1",
+      "depends_on": [],
+      "estimated_hours": 0,
+      "owner": "unassigned",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/security-analysis.md"
+      ],
+      "stage": 1,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/security-analysis.md",
+        "docs/sprint3/evidence/09-stage1-validation.txt",
+        "docs/sprint3/evidence/10-address-helper-characterization.txt",
+        "docs/sprint3/final/security-analysis.md",
+        "docs/sprint3/final/rubric-traceability.md"
+      ],
+      "github_issues": [],
+      "pull_requests": [],
+      "commits": [
+        "ec9841e"
+      ],
+      "last_updated_on": "2026-12-05"
+    },
+    {
+      "id": "S3-03",
+      "rubric_ids": [
+        "R08",
+        "R09",
+        "R10",
+        "R13"
+      ],
+      "description": "Initialize Sprint 3 rubric tracker, validator, backlog, and honest burndown",
+      "acceptance_criteria": [
+        "All 13 criteria total 100 with bidirectional task mapping; validate tracker and rejection cases.",
+        "Record one actual initial burndown observation; review documentation and commit planning branch."
+      ],
+      "priority": "P1",
+      "depends_on": [],
+      "estimated_hours": 0,
+      "owner": "unassigned",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/",
+        "scripts/validate-sprint3-progress.mjs",
+        "AGENTS.md"
+      ],
+      "stage": 1,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/progress.json",
+        "docs/sprint3/backlog.md",
+        "docs/sprint3/burndown.csv",
+        "docs/sprint3/evidence/09-stage1-validation.txt"
+      ],
+      "github_issues": [],
+      "pull_requests": [],
+      "commits": [
+        "ec9841e"
+      ],
+      "last_updated_on": "2026-12-04"
+    },
+    {
+      "id": "S3-04",
+      "rubric_ids": [
+        "R08",
+        "R10"
+      ],
+      "description": "Confirm five owners, sprint dates, scope and GitHub board mapping",
+      "acceptance_criteria": [
+        "Five teammates claim lanes under their own identities; record start/end dates and capacity.",
+        "Create/link one Sprint 3 Issue per implementation task, transfer acceptance criteria, and record Project URL/status mapping or precise access blocker.",
+        "Retain existing Issue #25 assignee; do not relabel historical work as Sprint 3 completion."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-03"
+      ],
+      "estimated_hours": 2,
+      "owner": "unassigned",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/progress.json",
+        "docs/sprint3/backlog.md"
+      ],
+      "stage": 2,
+      "implementation_status": "partial",
+      "verification_status": "blocked",
+      "evidence": [
+        "docs/sprint3/evidence/stage4/github-snapshot.json",
+        "docs/sprint3/final/github-sync-plan.md",
+        "docs/sprint3/evidence/stage4/closing-checks.txt"
+      ],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/25",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/26"
+      ],
+      "pull_requests": [],
+      "commits": [
+        "02e26aa"
+      ],
+      "last_updated_on": "2026-12-05",
+      "blocker": "Roster supplied (Julian, Sai, Tyler, Chris, Cos). GitHub identity mapping, actual lane claims, dates/capacity and Project URL/fields remain unconfirmed. Exact local issue drafts exist; no remote modification authorized."
+    },
+    {
+      "id": "S3-05",
+      "rubric_ids": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "description": "S01: constrain calendar URL destinations and bind DNS validation to the connection",
+      "acceptance_criteria": [
+        "Validate HTTP(S), credentials, hosts and public unicast IPv4/IPv6 at every redirect; cover mapped IPv6 and reserved ranges.",
+        "Connect using a vetted mechanism bound to validated DNS answers, retaining HTTPS hostname/certificate checks.",
+        "Mock DNS/fetch only: private/mixed answers, changed answers, invalid schemes, redirects and legitimate calendar success; no external probes."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-04"
+      ],
+      "estimated_hours": 6,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "A",
+      "files": [
+        "src/app/(frontend)/actions.ts",
+        "src/lib/calendar-source.ts (new)",
+        "src/lib/calendar-source.test.ts (new)"
+      ],
+      "stage": 2,
+      "implementation_status": "implemented",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/11-calendar-network.txt",
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json"
+      ],
+      "github_issues": [],
+      "pull_requests": [],
+      "commits": [
+        "9977710",
+        "91c79fb"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/implementation-and-security",
+      "blocker": "Human review/PR and deployment egress evidence pending; no remote push authorized."
+    },
+    {
+      "id": "S3-06",
+      "rubric_ids": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "description": "S06: enforce streaming and parser work limits for calendar import",
+      "acceptance_criteria": [
+        "Abort at an actual byte limit while streaming, including absent/false Content-Length and multibyte bodies; bound DNS plus total redirect duration.",
+        "Stop parser expansion before accumulating beyond documented global event/work limits; give a structured truncation/rejection result.",
+        "Exercise oversized stream cancellation and many recurring events locally; coordinate parser edits with lane B after S3-08."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-05",
+        "S3-08"
+      ],
+      "estimated_hours": 4,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "A",
+      "files": [
+        "src/lib/calendar-source.ts (new)",
+        "src/lib/calendar-source.test.ts (new)",
+        "src/lib/ics.ts",
+        "src/lib/ics.test.ts"
+      ],
+      "stage": 2,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/12-calendar-integrity.txt",
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json",
+        "docs/sprint3/external-review-report.md",
+        "docs/sprint3/evidence/external-review/final-results.json"
+      ],
+      "github_issues": [],
+      "pull_requests": [],
+      "commits": [
+        "12c1a0a",
+        "91c79fb",
+        "97c4968",
+        "96ed820"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/final-delivery",
+      "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending."
+    },
+    {
+      "id": "S3-07",
+      "rubric_ids": [
+        "R05",
+        "R06"
+      ],
+      "description": "S02: correct calendar timezone and impossible-date handling",
+      "acceptance_criteria": [
+        "Honor TZID and explicitly define floating/date-only behavior without host-dependent drift.",
+        "Reject impossible dates instead of JavaScript normalization.",
+        "Convert the matching two expected failures to normal passing assertions; cover DST, UTC, offsets and invalid TZIDs under at least two host timezones."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-04"
+      ],
+      "estimated_hours": 6,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "B",
+      "files": [
+        "src/lib/ics.ts",
+        "src/lib/ics.test.ts"
+      ],
+      "stage": 2,
+      "implementation_status": "implemented",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/12-calendar-integrity.txt",
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json"
+      ],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5"
+      ],
+      "pull_requests": [],
+      "commits": [
+        "12c1a0a",
+        "91c79fb"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/implementation-and-security",
+      "blocker": "Human review/PR and synthetic browser persistence demonstration pending."
+    },
+    {
+      "id": "S3-08",
+      "rubric_ids": [
+        "R05",
+        "R06"
+      ],
+      "description": "S02: correct recurrence exclusions, intervals, and escaped text",
+      "acceptance_criteria": [
+        "Honor DAILY/WEEKLY INTERVAL including BYDAY; EXDATE removes the matching recurrence instants and preserves COUNT semantics.",
+        "Decode escaped text once, preserving literal backslash+n.",
+        "Convert the remaining three expected failures to ordinary passing assertions; keep count/horizon/cap regressions."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-07"
+      ],
+      "estimated_hours": 5,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "B",
+      "files": [
+        "src/lib/ics.ts",
+        "src/lib/ics.test.ts"
+      ],
+      "stage": 2,
+      "implementation_status": "implemented",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/12-calendar-integrity.txt",
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json"
+      ],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5"
+      ],
+      "pull_requests": [],
+      "commits": [
+        "12c1a0a",
+        "91c79fb"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/implementation-and-security",
+      "blocker": "Human review/PR and synthetic browser persistence demonstration pending."
+    },
+    {
+      "id": "S3-09",
+      "rubric_ids": [
+        "R04",
+        "R06"
+      ],
+      "description": "S05: prove Firebase ownership and team authorization boundaries",
+      "acceptance_criteria": [
+        "Emulator tests cover two users, foreign task/course/event writes and reads, missing/revoked sessions and mismatched profile mappings.",
+        "Cover owner/member/nonmember board access, detail edits, assignee-only status, cross-project parents, cycles and 72-hour boundary.",
+        "Verify deny-all client rules separately from Admin repository authorization; capture actual command, HEAD and results."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-04"
+      ],
+      "estimated_hours": 6,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "C",
+      "files": [
+        "src/lib/app-data.test.ts",
+        "src/lib/firebase-auth.test.ts",
+        "src/lib/team-deliverables.test.ts (new)",
+        "src/app/(frontend)/advisor-firebase-auth.test.ts"
+      ],
+      "stage": 2,
+      "implementation_status": "implemented",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/13-security-emulator.txt",
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json"
+      ],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/10",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/15"
+      ],
+      "pull_requests": [],
+      "commits": [
+        "0a71d85",
+        "91c79fb"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/implementation-and-security",
+      "blocker": "Human review, authenticated browser, deployed rules/IAM and provider policy verification remain pending."
+    },
+    {
+      "id": "S3-10",
+      "rubric_ids": [
+        "R05",
+        "R06",
+        "R11"
+      ],
+      "description": "Demonstrate Team Deliverables acceptance and fix observed gaps",
+      "acceptance_criteria": [
+        "Use synthetic users to discover/add members, create/edit projects and nested deliverables, and show assignee lanes and freeze warnings.",
+        "Test unindexed new-account discovery; choose and document smallest existing-directory improvement if acceptance fails.",
+        "Demonstrate persistence across application restart with database retained; attach dated screenshots and exact tested commit.",
+        "Keep project-boundary invariants and equality at the 72-hour freeze unless the team resolves Issue #4 wording differently."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-09"
+      ],
+      "estimated_hours": 6,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "C",
+      "files": [
+        "src/app/(frontend)/team-deliverables.tsx",
+        "src/app/(frontend)/team-actions.ts",
+        "src/lib/team-deliverables.ts",
+        "docs/sprint3/team-acceptance.md (new)",
+        "src/lib/team-deliverables.ts",
+        "src/lib/team-deliverables.test.ts"
+      ],
+      "stage": 2,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/13-security-emulator.txt",
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json"
+      ],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4"
+      ],
+      "pull_requests": [],
+      "commits": [
+        "0a71d85",
+        "91c79fb",
+        "97c4968"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/implementation-and-security",
+      "blocker": "Repository role/allocation/deadline and new-account exact-username discovery tests pass. Full browser/Figma and persistence-across-application-restart demonstration remain pending."
+    },
+    {
+      "id": "S3-11",
+      "rubric_ids": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "description": "S03: enforce a shared advisor request budget",
+      "acceptance_criteria": [
+        "Use existing Firestore with atomic per-user windows, or record approved platform equivalent; no new datastore without approval.",
+        "Two isolated action instances share the ten-request/minute limit; concurrent calls cannot overrun it; test expiry and service failure.",
+        "Fail safely without paid calls on budget service failure, keep local commands usable, and document provider quota configuration as an operator action."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-04"
+      ],
+      "estimated_hours": 5,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "D",
+      "files": [
+        "src/app/(frontend)/advisor-actions.ts",
+        "src/app/(frontend)/advisor-actions.test.ts",
+        "src/lib/advisor-rate-limit.ts (new)",
+        "src/lib/advisor-rate-limit.test.ts (new)",
+        "docs/gemini-setup.md"
+      ],
+      "stage": 2,
+      "implementation_status": "implemented",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/13-security-emulator.txt",
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json"
+      ],
+      "github_issues": [],
+      "pull_requests": [],
+      "commits": [
+        "0a71d85"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/implementation-and-security",
+      "blocker": "Human review, authenticated browser, deployed rules/IAM and provider policy verification remain pending."
+    },
+    {
+      "id": "S3-12",
+      "rubric_ids": [
+        "R04",
+        "R05",
+        "R06",
+        "R12"
+      ],
+      "description": "S04: improve voluntary Gemini disclosure protections",
+      "acceptance_criteria": [
+        "Before send, clearly warn against sharing passwords, student IDs, private calendar feed links and sensitive personal details; retain local-only option.",
+        "Document confirmed provider project data handling and unresolved tier/retention choices without claiming redaction guarantees.",
+        "Mock SDK test confirms stored records/local results never attach, clear-chat removes resend history, and no automatic save path is added."
+      ],
+      "priority": "P2",
+      "depends_on": [
+        "S3-11"
+      ],
+      "estimated_hours": 3,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "D",
+      "files": [
+        "src/app/(frontend)/signal-app.tsx",
+        "src/app/(frontend)/signal-advisor.test.tsx",
+        "docs/gemini-setup.md"
+      ],
+      "stage": 2,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/13-security-emulator.txt",
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json"
+      ],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/8"
+      ],
+      "pull_requests": [],
+      "commits": [
+        "0a71d85"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/implementation-and-security",
+      "blocker": "Privacy UI and payload/approval tests pass; actual provider tier/data retention policy requires human confirmation."
+    },
+    {
+      "id": "S3-13",
+      "rubric_ids": [
+        "R05",
+        "R06"
+      ],
+      "description": "Complete import-to-course and Quick Add association for Issue #19",
+      "acceptance_criteria": [
+        "Extract course candidates from synthetic Canvas events and let the user confirm ambiguous names/codes.",
+        "Reimport is idempotent; created tasks link only to the authenticated owner\u2019s courses; manually created tasks can choose those courses.",
+        "Test malformed course levels with finite scoring and avoid silently changing existing data; coordinate data edits after C finishes S3-09."
+      ],
+      "priority": "P2",
+      "depends_on": [
+        "S3-08",
+        "S3-09"
+      ],
+      "estimated_hours": 6,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "B",
+      "files": [
+        "src/lib/app-data.ts",
+        "src/lib/calendar-task.ts",
+        "src/lib/app-data.test.ts",
+        "src/app/(frontend)/signal-app.tsx"
+      ],
+      "stage": 2,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/14-courses-emulator.txt",
+        "docs/sprint3/evidence/15-courses-quality.txt",
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json",
+        "docs/sprint3/external-review-report.md",
+        "docs/sprint3/evidence/external-review/final-results.json"
+      ],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19"
+      ],
+      "pull_requests": [],
+      "commits": [
+        "88dd74a",
+        "97c4968",
+        "96ed820"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/final-delivery",
+      "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending."
+    },
+    {
+      "id": "S3-14",
+      "rubric_ids": [
+        "R06",
+        "R11"
+      ],
+      "description": "Run final integration, quality and regression checks at reviewed HEAD",
+      "acceptance_criteria": [
+        "Run six baseline checks plus emulator suites with exact HEAD, UTC timestamps, outputs and exit codes.",
+        "Require zero unexpected failures; all five parser regressions must be ordinary passing tests; document intentional skips.",
+        "Review combined changes for secrets, input validation, architecture preservation and merge regressions."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-06",
+        "S3-10",
+        "S3-12",
+        "S3-13"
+      ],
+      "estimated_hours": 4,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/baseline-verification.md",
+        "docs/sprint3/evidence/"
+      ],
+      "stage": 2,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json",
+        "docs/sprint3/evidence/stage4/final-results.json",
+        "docs/sprint3/final/verification.md",
+        "docs/sprint3/evidence/stage4/closing-checks.txt",
+        "docs/sprint3/external-review-report.md",
+        "docs/sprint3/evidence/external-review/final-results.json",
+        "docs/sprint3/final/manual-smoke-report.md",
+        "docs/sprint3/final/integration-handoff.md",
+        "docs/sprint3/evidence/manual-handoff/github-snapshot.json"
+      ],
+      "github_issues": [],
+      "pull_requests": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
+      ],
+      "commits": [
+        "91c79fb",
+        "97c4968",
+        "02e26aa",
+        "96ed820"
+      ],
+      "last_updated_on": "2026-12-08",
+      "branch": "sprint3/final-delivery",
+      "blocker": "Julian reports successful local emulator boot, authenticated access and visual smoke only. Individual functional, isolation/edge/restart checks and human code/security review remain unverified. Make/production assurance and team/contribution/board/recording/submission gates remain pending; see current handoff."
+    },
+    {
+      "id": "S3-15",
+      "rubric_ids": [
+        "R07",
+        "R11"
+      ],
+      "description": "Collect five meaningful individual Sprint 3 contributions",
+      "acceptance_criteria": [
+        "Record five confirmed identities with substantive commits, Issue/PR links, files and individual test/review evidence.",
+        "Each contributor authors and reviews their work using their own identity; AI assistance is disclosed and Sprint 2 commits remain historical."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-04"
+      ],
+      "estimated_hours": 2,
+      "owner": "unassigned",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/progress.json",
+        "docs/sprint3/contributions.md (new)"
+      ],
+      "stage": 2,
+      "implementation_status": "not_started",
+      "verification_status": "not_run",
+      "evidence": [
+        "docs/sprint3/final/contribution-evidence.md",
+        "docs/sprint3/evidence/stage4/local-commits.txt"
+      ],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/26"
+      ],
+      "pull_requests": [],
+      "commits": [],
+      "last_updated_on": "2026-12-05",
+      "blocker": "Worksheet and actual author metadata audited, but five meaningful individual Sprint 3 contributions/confirmed identities and review links remain unestablished. No teammate credit inferred."
+    },
+    {
+      "id": "S3-16",
+      "rubric_ids": [
+        "R09",
+        "R10"
+      ],
+      "description": "Maintain measured burndown and chart",
+      "acceptance_criteria": [
+        "Append observed dates only; remaining effort decreases only for verified accepted tasks.",
+        "Record scope additions/removals and reestimates separately; derive chart from CSV and explain forecast assumptions.",
+        "At sprint close reconcile task completion and remaining effort; never invent past daily rows."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-04"
+      ],
+      "estimated_hours": 2,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/burndown.csv",
+        "docs/sprint3/progress.json",
+        "docs/sprint3/burndown-chart.svg (new)"
+      ],
+      "stage": 2,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json",
+        "docs/sprint3/burndown.csv",
+        "docs/sprint3/burndown-stage3.svg",
+        "docs/sprint3/final/burndown.svg",
+        "docs/sprint3/evidence/stage4/closing-checks.txt"
+      ],
+      "github_issues": [],
+      "pull_requests": [],
+      "commits": [
+        "02e26aa"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/integration-and-verification",
+      "blocker": "Final chart derives unchanged two actual observations. Same-day documentation does not invent another row or burn. 68h provisional core remaining; added scope unestimated; dates/capacity/human acceptance pending."
+    },
+    {
+      "id": "S3-17",
+      "rubric_ids": [
+        "R03",
+        "R04",
+        "R12"
+      ],
+      "description": "Record technical decisions, challenges and security disposition",
+      "acceptance_criteria": [
+        "Explain actual DNS pinning choice, parser semantics, shared quota tradeoffs, Firebase/Payload boundary and encountered failures.",
+        "For each retained finding link mitigation PR/tests or explicitly accepted residual risk with named human decision evidence.",
+        "Reconcile stale architecture/UML references without rewriting historical Sprint 2 evidence."
+      ],
+      "priority": "P2",
+      "depends_on": [
+        "S3-14"
+      ],
+      "estimated_hours": 2,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/security-analysis.md",
+        "docs/sprint3/decisions.md (new)"
+      ],
+      "stage": 2,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json",
+        "docs/sprint3/final/report.md",
+        "docs/sprint3/final/security-analysis.md",
+        "docs/sprint3/evidence/stage4/closing-checks.txt",
+        "docs/sprint3/external-review-report.md",
+        "docs/sprint3/evidence/external-review/final-results.json"
+      ],
+      "github_issues": [],
+      "pull_requests": [],
+      "commits": [
+        "91c79fb",
+        "97c4968",
+        "02e26aa",
+        "96ed820"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/final-delivery",
+      "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending."
+    },
+    {
+      "id": "S3-18",
+      "rubric_ids": [
+        "R10",
+        "R13"
+      ],
+      "description": "Write sprint reflection and prioritized next steps",
+      "acceptance_criteria": [
+        "Compare committed scope with observed completed work and evidence; include what worked, what failed and resulting process changes.",
+        "Team supplies real reflection; label AI drafting and missing human input; carry unresolved work with owners/priorities."
+      ],
+      "priority": "P2",
+      "depends_on": [
+        "S3-14",
+        "S3-16"
+      ],
+      "estimated_hours": 3,
+      "owner": "unassigned",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/reflection.md (new)",
+        "docs/sprint3/backlog.md"
+      ],
+      "stage": 2,
+      "implementation_status": "partial",
+      "verification_status": "blocked",
+      "evidence": [
+        "docs/sprint3/final/report.md",
+        "docs/sprint3/final/scripts/recording-b-team-process.md",
+        "docs/sprint3/evidence/stage4/closing-checks.txt"
+      ],
+      "github_issues": [],
+      "pull_requests": [],
+      "commits": [
+        "02e26aa"
+      ],
+      "last_updated_on": "2026-12-05",
+      "blocker": "AI-assisted engineering reflection and next-step prompts drafted; genuine five-person retrospective and confirmed experiences/owners still missing."
+    },
+    {
+      "id": "S3-19",
+      "rubric_ids": [
+        "R08",
+        "R10"
+      ],
+      "description": "Review remaining work and implement explicitly authorized bounded Issue #2/#3 follow-ups",
+      "acceptance_criteria": [
+        "Review priorities at kickoff and integration checkpoints using risk, rubric coverage and capacity.",
+        "Explicitly defer broader syllabus, exam-plan, rescheduler and modal rewrites unless core tasks finish and owners accept additional scope."
+      ],
+      "priority": "P2",
+      "depends_on": [
+        "S3-04"
+      ],
+      "estimated_hours": 1,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/backlog.md",
+        "docs/sprint3/progress.json",
+        "src/lib/workflow-planner.ts",
+        "src/lib/app-data.ts",
+        "src/lib/focus-rescheduler.ts",
+        "src/app/(frontend)/exam-planner.tsx",
+        "src/app/(frontend)/signal-app.tsx",
+        "src/app/(frontend)/actions.ts",
+        "firestore.indexes.json"
+      ],
+      "stage": 2,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/evidence/18-story-quality.txt",
+        "docs/sprint3/evidence/17-final-emulator.txt",
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json"
+      ],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/18",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/25"
+      ],
+      "pull_requests": [],
+      "commits": [
+        "91c79fb",
+        "97c4968"
+      ],
+      "last_updated_on": "2026-12-05",
+      "branch": "sprint3/implementation-and-security",
+      "user_authorization": "Stage 2 user request explicitly prioritizes Issues #2 and #3. Local implementation follows core security, parser, authorization and course packages; no team capacity or extra estimate inferred.",
+      "blocker": "Stage 3 local corrections/review/verification and reports exist. Human review, actual browser/production acceptance, incomplete original criteria and team/submission evidence remain pending. No remote write or deployment authorized.",
+      "user_story_followups": [
+        {
+          "issue": 2,
+          "status": "implemented_local_review_pending",
+          "behavior": "Configured topic/hour/timezone preview; ten study days plus final two mock reviews; explicit atomic replacement approval; persisted expandable goals."
+        },
+        {
+          "issue": 3,
+          "status": "partial",
+          "behavior": "Conflict alert/button, earliest complete current-week slot, block-zone noon gate, hard-event preservation, transactional undo and no-slot feedback. Drag interaction and browser demo pending."
+        }
+      ]
+    },
+    {
+      "id": "S3-20",
+      "rubric_ids": [
+        "R05",
+        "R07",
+        "R08",
+        "R11",
+        "R13"
+      ],
+      "description": "Assemble implementation evidence and criterion-by-criterion submission",
+      "acceptance_criteria": [
+        "Link before/after user-story behavior, demonstrations, test logs, PRs, five individual contributions and GitHub board snapshot.",
+        "Check every criterion against actual evidence; keep points_awarded null and disclose unresolved criteria.",
+        "Include rubric source (user-supplied request) and accurate AI tool/prompt/author-review provenance."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-14",
+        "S3-15",
+        "S3-17",
+        "S3-18",
+        "S3-21"
+      ],
+      "estimated_hours": 2,
+      "owner": "Codex (AI assistance; human owner unassigned)",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/final/",
+        "docs/sprint3/evidence/stage4/",
+        "docs/sprint3/progress.json"
+      ],
+      "stage": 2,
+      "implementation_status": "partial",
+      "verification_status": "local_checks_passed_review_pending",
+      "evidence": [
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/20-final-checks.txt",
+        "docs/sprint3/evidence/21-final-firebase.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json",
+        "docs/sprint3/final/README.md",
+        "docs/sprint3/final/rubric-traceability.md",
+        "docs/sprint3/final/scripts/recording-a-product.md",
+        "docs/sprint3/final/scripts/recording-b-team-process.md",
+        "docs/sprint3/final/julian-checklist.md",
+        "docs/sprint3/evidence/stage4/closing-checks.txt",
+        "docs/sprint3/external-review-report.md",
+        "docs/sprint3/evidence/external-review/final-results.json",
+        "docs/sprint3/final/manual-smoke-report.md",
+        "docs/sprint3/final/integration-handoff.md",
+        "docs/sprint3/evidence/manual-handoff/github-snapshot.json"
+      ],
+      "github_issues": [],
+      "pull_requests": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
+      ],
+      "commits": [
+        "91c79fb",
+        "97c4968",
+        "02e26aa",
+        "96ed820"
+      ],
+      "last_updated_on": "2026-12-08",
+      "blocker": "Julian reports successful local emulator boot, authenticated access and visual smoke only. Individual functional, isolation/edge/restart checks and human code/security review remain unverified. Make/production assurance and team/contribution/board/recording/submission gates remain pending; see current handoff.",
+      "branch": "sprint3/final-delivery"
+    },
+    {
+      "id": "S3-21",
+      "rubric_ids": [
+        "R05",
+        "R06",
+        "R11"
+      ],
+      "description": "Verify frontend and production delivery in the connected Make environment",
+      "acceptance_criteria": [
+        "Preview every changed user flow/route and fix runtime/build errors; capture authenticated tests with synthetic users.",
+        "Run figma make verify-deploy, inspect production route table and visit all generated public routes; keep fixed pages static and preserve intentionally authenticated page behavior.",
+        "Verify requested CMS images if any; report missing platform context as blocked, never add dummy backend secrets or substitute source inspection."
+      ],
+      "priority": "P1",
+      "depends_on": [
+        "S3-14"
+      ],
+      "estimated_hours": 3,
+      "owner": "unassigned",
+      "proposed_lane": "E",
+      "files": [
+        "docs/sprint3/evidence/"
+      ],
+      "stage": 2,
+      "implementation_status": "blocked",
+      "verification_status": "blocked",
+      "evidence": [
+        "docs/sprint3/stage2-report.md",
+        "docs/sprint3/evidence/19-build-context.txt",
+        "docs/sprint3/evidence/23-preview-blockers.txt",
+        "docs/sprint3/stage3-report.md",
+        "docs/sprint3/evidence/stage3/final-results.json",
+        "docs/sprint3/evidence/stage3/18-preview-observations.txt",
+        "docs/sprint3/final/manual-acceptance-checklist.md",
+        "docs/sprint3/evidence/stage4/final-results.json",
+        "docs/sprint3/evidence/stage4/closing-checks.txt",
+        "docs/sprint3/final/manual-smoke-report.md",
+        "docs/sprint3/final/integration-handoff.md",
+        "docs/sprint3/evidence/manual-handoff/github-snapshot.json"
+      ],
+      "github_issues": [],
+      "pull_requests": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
+      ],
+      "commits": [
+        "02e26aa"
+      ],
+      "last_updated_on": "2026-12-08",
+      "blocker": "Julian reports successful local emulator boot, authenticated access and visual smoke only. Individual functional, isolation/edge/restart checks and human code/security review remain unverified. Make/production assurance and team/contribution/board/recording/submission gates remain pending; see current handoff."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B01",
+      "description": "Stage 4 read-only snapshot confirms repository Project capability only. Project tools unavailable, gh absent; actual board URL/items/fields/status mapping and authorization required.",
+      "task_ids": [
+        "S3-04",
+        "S3-20"
+      ]
+    },
+    {
+      "id": "B02",
+      "description": "Five-person roster supplied; GitHub identities, lane claims, sprint dates/capacity and provider/operator policies still require human confirmation.",
+      "task_ids": [
+        "S3-04",
+        "S3-12"
+      ]
+    },
+    {
+      "id": "B03",
+      "description": "payload-framework skill absent after local search; obtain before any Payload work. No Payload changes in Stage 1.",
+      "task_ids": [
+        "S3-21"
+      ]
+    },
+    {
+      "id": "B04",
+      "description": "Local boot/authenticated visual smoke now user-reported successful; individual browser criteria/restart and Make/production verification remain unverified. See final/manual-smoke-report.md.",
+      "task_ids": [
+        "S3-21"
+      ]
+    }
+  ],
+  "change_log": [
+    {
+      "on": "2026-12-04",
+      "actor": "Codex AI assistant at user request",
+      "description": "Created Stage 1 audit, security review and proposed Sprint 3 scope; ran local checks and Firebase emulators; no substantive app changes or new student commits.",
+      "evidence": [
+        "docs/sprint3/baseline-verification.md",
+        "docs/sprint3/evidence/baseline-results.json",
+        "docs/sprint3/evidence/09-stage1-validation.txt"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "author": "Codex",
+      "change": "User explicitly authorized Stage 2 and local commits only. Sequential AI implementation claims S3-05\u201314,17,19; no human assignments inferred. S3-04 team dates/board remains pending and does not block authorized local work."
+    },
+    {
+      "date": "2026-12-04",
+      "author": "Codex",
+      "change": "S3-05 committed 9977710; S3-06/07/08 local mocked regression and quality checks pass. All five expected failures corrected; no claim of full RFC support or production egress verification."
+    },
+    {
+      "date": "2026-12-04",
+      "author": "Codex",
+      "change": "S3-09/10/11 emulator role matrix and concurrent shared Firestore quota pass (7 tests). S3-12 adds sensitive-data examples and clear-chat limits. Human verification and provider policy remain pending."
+    },
+    {
+      "date": "2026-12-04",
+      "author": "Codex",
+      "change": "S3-13 adds owner-scoped course detection/confirmation and Quick Add levels; concurrent import and UI tests pass. S3-21 preview/production gate blocked by unavailable browser/runtime/CLI; no production claim."
+    },
+    {
+      "date": "2026-12-04",
+      "author": "Codex",
+      "change": "Explicit Stage 2 scope extends S3-19 to bounded #2/#3 follow-ups, with unestimated added scope recorded separately from the 68h baseline. Adds configured exam preview/replacement and focus conflict/undo. S3-10 exact username lookup fixes new-account directory discovery without changing auth or exposing private profiles. Final verification pending source commit."
+    },
+    {
+      "date": "2026-12-04",
+      "author": "Codex",
+      "change": "Stage 2 stops after local implementation. Tested source 91c79fb: 324 ordinary passes, zero expected failures, 13 emulator-only skips all passing separately; all requested quality checks pass. Build/Make/browser delivery blocked. No verified task/points or human contribution/review inferred. Closing report, decisions, demonstration and Stage 3 recommendations recorded; no Stage 3 execution or remote writes."
+    },
+    {
+      "date": "2026-12-04",
+      "author": "Codex",
+      "change": "User explicitly authorizes Stage 3. Clean baseline 8ac3d9c; integration-and-verification branch created. Claims S3-14/17/20 review/corrections and keeps S3-21 delivery gate pending. Stage 2 evidence preserved."
+    },
+    {
+      "date": "2026-12-05",
+      "author": "Codex",
+      "change": "Stage 3 reproduced and corrected V01\u2013V10: missing task allocations, orphaned-course race, completion lost update, exclusion/identity work amplification, unsupported overrides, action/date guards, stale exam approval, topic omission and capacity mismatch. Before-fix runs retained. No authorization bypass demonstrated, no human review or manual/production acceptance inferred."
+    },
+    {
+      "date": "2026-12-05",
+      "author": "Codex",
+      "change": "Stage 3 stops after corrections at 97c4968: 368 ordinary passes, zero expected failures, 19 emulator passes; all required quality gates pass. Build/preview/production and manual acceptance blocked. Added criterion-level matrix, five-person two-recording guide and tested local fixture generator; no recordings or human assignments invented. Actual second burndown observation remains 68h with zero human-verified completion; all awarded points null."
+    },
+    {
+      "date": "2026-12-05",
+      "author": "Codex",
+      "change": "User explicitly authorized Stage 4 local documentation/final-delivery branch. Initial tree clean at 0029a09. Team roster supplied; recording roles remain proposed, GitHub identity/contribution mapping unconfirmed. No app changes, remote writes, deployment or coursework submission authorized."
+    },
+    {
+      "date": "2026-12-05",
+      "author": "Codex",
+      "change": "Stage 4 consolidated professor-facing report, six-concern McCumber analysis, thirteen-criterion rubric mapping, exact read-only GitHub proposals, actual two-observation chart, named timed five-person scripts and two standalone Julian files. Full rerun: 368 ordinary, 0 expected failures, 19 emulator passes; quality gates pass, build blocked on Make context. No app changes, human/manual claims, verified completions, awarded points, remote mutations, deployment or submission."
+    },
+    {
+      "date": "2026-12-05",
+      "author": "Codex",
+      "change": "Committed verified local Stage 4 package at 02e26aa (43 documentation/evidence files). Closing checks record source/history preservation and tracker quality. Local package assembled; all human/manual/production/team/remote/submission gates remain pending. No source changes or awarded points."
+    },
+    {
+      "date": "2026-12-05",
+      "author": "Codex",
+      "change": "User reports three external-review hypotheses at published c6d7655. Claim targeted S3-06/13/14/17/20 follow-up; tests first, no human contribution/approval inferred. Existing stage evidence preserved. Branch-only correction push authorized."
+    },
+    {
+      "date": "2026-12-05",
+      "author": "Codex",
+      "change": "96ed820 corrects all three reproduced external-review defects: transactionally removes obsolete allocations, requires explicitly flexible app-generated blocks for moves/Undo, and rejects unsupported RDATE before persistence. New before logs: 8 unit/UI plus 3 emulator failures; final 376 ordinary/0 expected failures/23 emulator passes. All quality gates pass; Make build remains blocked. No manual/human acceptance or verified-hour burn invented. Branch-only push authorized after secret scan."
+    },
+    {
+      "date": "2026-12-08",
+      "author": "Codex",
+      "change": "Claim documentation-only S3-14/20/21 handoff at b669309 on sprint3/final-delivery, PR #29; reread historical Issue #27 and current #2/#3/#4/#19/#25. Julian explicitly confirms boot/authenticated access/visual inspection with no obvious errors, not individual functional checks. Actual run timestamp/terminal transcript unavailable. Preserve historical evidence/statuses/points/burndown; no verified completion. User authorizes documentation push and draft PR update only."
+    }
+  ],
+  "stage2_report": "docs/sprint3/stage2-report.md",
+  "tested_source_commit": "96ed820",
+  "stage3": {
+    "baseline_commit": "8ac3d9c",
+    "branch": "sprint3/integration-and-verification",
+    "reviewer": "Codex; fresh critical pass, not a second human reviewer",
+    "task_reference": [
+      "S3-14",
+      "S3-17",
+      "S3-20",
+      "S3-21"
+    ],
+    "status": "complete_local_review_manual_and_delivery_blocked",
+    "human_owners": "unassigned",
+    "scope": "Independent regression review and fixes to existing implementation; no push, merge, deployment or Stage 4.",
+    "findings": "docs/sprint3/stage3-review.md",
+    "claimed_files": [
+      "src/lib/app-data.ts",
+      "src/lib/ics.ts",
+      "src/lib/focus-rescheduler.ts",
+      "src/lib/workflow-planner.ts",
+      "src/lib/user-date.ts",
+      "src/app/(frontend)/actions.ts",
+      "src/app/(frontend)/team-actions.ts",
+      "src/app/(frontend)/signal-app.tsx",
+      "src/app/(frontend)/exam-planner.tsx",
+      "corresponding regression test files",
+      "scripts/generate-sprint3-demo.mjs",
+      "docs/sprint3/"
+    ],
+    "source_commit": "97c49687b8542b0fbf2fecb38a1a1dd97416caec",
+    "report": "docs/sprint3/stage3-report.md",
+    "acceptance_matrix": "docs/sprint3/acceptance-matrix.md",
+    "demonstration_guide": "docs/sprint3/demonstration-guide.md",
+    "final_results": "docs/sprint3/evidence/stage3/final-results.json",
+    "ordinary_passes": 368,
+    "expected_failures": 0,
+    "emulator_passes": 19,
+    "manual_demonstrations": 0,
+    "findings_corrected": [
+      "V01",
+      "V02",
+      "V03",
+      "V04",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10"
+    ],
+    "recordings": {
+      "product_required_minutes": "5\u201310",
+      "team_process_required_minutes": "7\u201310",
+      "prepared_plans": "8:30 and 8:45; five unassigned slots each",
+      "recorded": false
+    },
+    "human_review": "pending; Codex also assisted Stage 2, no independent human review inferred",
+    "grade": "No awarded or predicted grade",
+    "stop_boundary": "Stage 3 complete locally; no Stage 4, push, merge, deployment or publication",
+    "acceptance_status_counts": {
+      "Automated": 37,
+      "Implemented, unverified": 7,
+      "Outstanding / blocked": 8,
+      "Partial": 10
+    }
+  },
+  "stage4": {
+    "baseline_commit": "0029a09f704c414480f752cec886185fd3be1e19",
+    "branch": "sprint3/final-delivery",
+    "application_source_commit": "97c49687b8542b0fbf2fecb38a1a1dd97416caec",
+    "scope": "Documentation, evidence consolidation, rubric traceability, proposed remote synchronization and recording preparation only",
+    "status": "local_documentation_package_complete_submission_gates_pending",
+    "team_roster_supplied_by_user": [
+      "Julian",
+      "Sai",
+      "Tyler",
+      "Chris",
+      "Cos"
+    ],
+    "presentation_assignments": "proposed; subject to team confirmation; not implementation contribution claims",
+    "remote_modifications": "not_authorized",
+    "submission": "not_authorized",
+    "deployment": "not_authorized",
+    "task_reference": [
+      "S3-04",
+      "S3-14",
+      "S3-15",
+      "S3-16",
+      "S3-17",
+      "S3-18",
+      "S3-20",
+      "S3-21"
+    ],
+    "initial_worktree": "clean at 0029a09",
+    "application_source_unchanged_from": "97c49687b8542b0fbf2fecb38a1a1dd97416caec",
+    "submission_index": "docs/sprint3/final/README.md",
+    "verification": "docs/sprint3/evidence/stage4/final-results.json",
+    "github_snapshot": "docs/sprint3/evidence/stage4/github-snapshot.json",
+    "github_sync_plan": "docs/sprint3/final/github-sync-plan.json",
+    "ordinary_passes": 368,
+    "expected_failures": 0,
+    "normal_run_skips": 19,
+    "emulator_passes": 19,
+    "human_manual_demonstrations": 0,
+    "production_delivery": "blocked; unavailable Make context",
+    "burndown": "same two actual observations; no new same-day row; 68h provisional core remaining; added scope unestimated",
+    "rubric_points": "all null; no awarded grades",
+    "human_review": "pending",
+    "remaining_gates": [
+      "Full course instructions/AI policy",
+      "Human source/security review",
+      "Actual approved browser/manual/restart/production evidence",
+      "Five confirmed identities and meaningful contributions",
+      "Actual Project mapping and authorized remote synchronization",
+      "Genuine reflections and both recordings",
+      "Personal human submission"
+    ],
+    "package_commit": "02e26aa321e719a06d59330beecae0dbdb0f8d72",
+    "closing_evidence": "docs/sprint3/evidence/stage4/closing-checks.txt"
+  },
+  "external_review_corrections": {
+    "baseline": "c6d7655c9a16bd1fa4cbe7260d89452e956c50d0",
+    "branch": "sprint3/final-delivery",
+    "owner": "Codex (AI assistance; human reviewer unassigned)",
+    "tasks": [
+      "S3-06",
+      "S3-13",
+      "S3-14",
+      "S3-17",
+      "S3-20"
+    ],
+    "scope": "Reproduce/correct stale allocations, implicit imported-event flexibility and ignored RDATE. User authorizes targeted corrections and branch-only push; no merge/deploy/force push.",
+    "status": "all_three_reproduced_and_corrected_local_checks_passed_human_review_pending",
+    "source_commit": "96ed820",
+    "report": "docs/sprint3/external-review-report.md",
+    "results": "docs/sprint3/evidence/external-review/final-results.json",
+    "ordinary_passes": 376,
+    "expected_failures": 0,
+    "normal_run_skips": 23,
+    "emulator_passes": 23,
+    "manual_acceptance": "not performed",
+    "build": "blocked on Make context",
+    "push": "authorized for sprint3/final-delivery only after secret scan"
+  },
+  "manual_integration_handoff": {
+    "recorded_on": "2026-12-08",
+    "actor": "Codex (AI documentation assistance)",
+    "tasks": [
+      "S3-14",
+      "S3-20",
+      "S3-21"
+    ],
+    "baseline_commit": "b669309f26fc487adfa9ebeb11a7078a17133fd1",
+    "branch": "sprint3/final-delivery",
+    "pull_request": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29",
+    "tester": "Julian (user-reported)",
+    "run_timestamp": null,
+    "runtime": "pnpm dev:emulator; authenticated local browser; actual service transcript unavailable",
+    "result": "successful local boot and visual smoke; no obvious errors reported",
+    "individual_functional_checks": "unverified",
+    "retained_database_restart": "unverified",
+    "production": "unverified; historical Make context block unresolved",
+    "report": "docs/sprint3/final/manual-smoke-report.md",
+    "integration": "docs/sprint3/final/integration-handoff.md",
+    "authority": "documentation commit/push to sprint3/final-delivery and PR #29 body update only; preserve draft; no merge/deploy/issues/board/submission",
+    "verified_task_credit_added": 0
+  }
+}

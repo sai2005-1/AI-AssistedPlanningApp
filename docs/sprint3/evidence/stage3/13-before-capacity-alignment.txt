@@ -1,0 +1,30 @@
+
+ RUN  v5.1.0 <repo>
+
+ ❯ src/app/(frontend)/signal-course.test.tsx (5 tests | 1 failed) 234ms
+   × counts a fixed exam as occupied time in the capacity forecast 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/(frontend)/signal-course.test.tsx > counts a fixed exam as occupied time in the capacity forecast
+AssertionError: expected 'MON12h free' to contain '11h free'
+
+Expected: "11h free"
+Received: "MON12h free"
+
+ ❯ src/app/(frontend)/signal-course.test.tsx:212:62
+    210|       root.render(<TimeScreen events={events} tasks={[]} onReplanned={…
+    211|     )
+    212|     expect(host.querySelector('.timeline-row')?.textContent).toContain…
+       |                                                              ^
+    213|   } finally {
+    214|     await act(async () => root.unmount())
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  01:11:02
+   Duration  1.38s (environment 53%, tests 20%, transform 16%, import 10%, worker 1%)
+

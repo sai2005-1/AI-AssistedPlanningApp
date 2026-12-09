@@ -1,0 +1,39 @@
+2026-12-06T01:36:16.478795+00:00
+All Sprint 3 Markdown local links: passed.
+Burndown SVG parses as XML and derives from the two real CSV observations.
+Acceptance status counts: {"Automated": 37, "Implemented, unverified": 7, "Outstanding / blocked": 8, "Partial": 10}; no Manual rows.
+No awarded points or fully verified tasks inferred.
+Fixture semantic check: initial tsx run exit 1, sandbox IPC listen EPERM; approved outside-sandbox retry exit 0. Generated calendars parse as 1/1/2 events; course detection and 12-block exam verified, with no backend/provider access.
+
+$ pnpm lint
+
+> figma-make-app@0.0.0 lint <repo>
+> eslint src scripts *.mjs *.ts --max-warnings 0
+
+
+exit=0
+
+$ pnpm format:check
+
+> figma-make-app@0.0.0 format:check <repo>
+> oxfmt --check "src/lib/**/*.{ts,tsx}" "src/app/(frontend)/*.{ts,tsx}" vitest.config.ts eslint.config.mjs scripts/check-test-isolation.mjs
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 16ms on 59 files using 8 threads.
+
+exit=0
+
+$ git diff --check
+
+exit=0
+
+$ node scripts/validate-sprint3-progress.mjs
+OK: 21 tasks, 13 criteria, 100 possible points; dependency, evidence and burndown checks passed. No rubric points awarded; claims require human review.
+
+exit=0
+
+$ git diff --quiet 97c4968 -- src scripts
+
+exit=0

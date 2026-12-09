@@ -1,7 +1,9 @@
 'use server'
 
-import { lookup } from 'node:dns/promises'
-import { parseICS } from '@/lib/ics'
+import { readCalendarSource } from '@/lib/calendar-source'
+import { PlanningError } from '@/lib/focus-rescheduler'
+import { parseUserDate } from '@/lib/user-date'
+import { parseCalendar } from '@/lib/ics'
 import type { AssignmentType, ClassLevel } from '@/lib/scoring'
 import { requireAppUser } from '@/lib/app-auth'
 import {
@@ -11,6 +13,8 @@ import {
   deleteUserCourse,
   importUserCalendar,
   replanUserTasks,
+  rescheduleUserFocus,
+  undoUserFocus,
   setUserEventCompleted,
   setUserTaskCompleted,
   updateUserCourse,
@@ -50,7 +54,6 @@ const taskTypes = new Set([
 ])
 const classLevels = new Set(['1000', '2000', '3000', '4000', 'graduate', 'independent'])
 const courseColors = new Set(['blue', 'green', 'gray'])
-const MAX_CALENDAR_BYTES = 5_000_000
 
 function asNumber(value: unknown, fallback: number, min = 0, max = 100) {
   const number = Number(value)
@@ -58,18 +61,55 @@ function asNumber(value: unknown, fallback: number, min = 0, max = 100) {
 }
 
 export async function createTaskAction(
-  input: NewTask,
+  value: unknown,
 ): Promise<ActionResult<{ id: string }>> {
   const appUser = await requireAppUser()
   if (!appUser) return { ok: false, error: 'Sign in to add tasks.' }
+  if (!value || typeof value !== 'object' || Array.isArray(value))
+    return { ok: false, error: 'The task details are invalid.' }
+  const values = value as Record<string, unknown>
+  const allowed = [
+    'title',
+    'assignmentType',
+    'classLevel',
+    'courseId',
+    'dueDate',
+    'estimatedMinutes',
+    'careerAlignment',
+    'consequence',
+    'goalAlignment',
+  ]
+  if (Object.keys(values).some((key) => !allowed.includes(key)))
+    return { ok: false, error: 'The task details contain unsupported fields.' }
+  if (
+    typeof values.estimatedMinutes !== 'number' ||
+    !Number.isFinite(values.estimatedMinutes)
+  )
+    return { ok: false, error: 'Enter a valid task duration.' }
+  for (const field of ['careerAlignment', 'consequence', 'goalAlignment']) {
+    if (
+      values[field] !== undefined &&
+      (typeof values[field] !== 'number' || !Number.isFinite(values[field]))
+    )
+      return { ok: false, error: 'The task scores must be finite numbers.' }
+  }
+  if (
+    values.courseId !== undefined &&
+    (typeof values.courseId !== 'string' ||
+      !/^[A-Za-z0-9_-]{1,128}$/.test(values.courseId))
+  )
+    return { ok: false, error: 'Choose a valid course.' }
+  if (values.dueDate !== undefined && typeof values.dueDate !== 'string')
+    return { ok: false, error: 'Enter a valid deadline.' }
+  const input = values as unknown as NewTask
   const title = typeof input.title === 'string' ? input.title.trim().slice(0, 160) : ''
   if (!title) return { ok: false, error: 'Give the task a title.' }
   if (!taskTypes.has(input.assignmentType))
     return { ok: false, error: 'Unknown assignment type.' }
   if (!classLevels.has(input.classLevel))
     return { ok: false, error: 'Unknown class level.' }
-  const dueDate = input.dueDate ? new Date(input.dueDate) : null
-  if (dueDate && Number.isNaN(dueDate.getTime())) {
+  const dueDate = input.dueDate ? parseUserDate(input.dueDate) : null
+  if (input.dueDate && !dueDate) {
     return { ok: false, error: 'The deadline could not be read.' }
   }
 
@@ -209,6 +249,7 @@ export async function deleteCourseAction(
 export async function createWorkflowAction(input: {
   prompt: string
   workflow: 'exam' | 'syllabus' | 'team'
+  replaceExisting?: boolean
 }): Promise<ActionResult<{ eventsCreated: number; tasksCreated: number }>> {
   const appUser = await requireAppUser()
   if (!appUser) return { ok: false, error: 'Sign in to build a plan.' }
@@ -227,7 +268,17 @@ export async function createWorkflowAction(input: {
       syllabus: buildSyllabusPlan,
       team: buildTeamPlan,
     }
-  const plan = builders[input.workflow](prompt)
+  if (input.replaceExisting !== undefined && typeof input.replaceExisting !== 'boolean')
+    return { ok: false, error: 'Invalid replacement approval.' }
+  let plan: WorkflowPlan
+  try {
+    plan = builders[input.workflow](prompt)
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : 'The plan could not be generated.',
+    }
+  }
   if (!plan.tasks.length) {
     return {
       ok: false,
@@ -236,14 +287,24 @@ export async function createWorkflowAction(input: {
   }
 
   try {
-    const result = await createWorkflow(appUser.id, plan)
+    const result = await createWorkflow(
+      appUser.id,
+      plan,
+      input.workflow === 'exam' && input.replaceExisting === true,
+    )
     return {
       ok: true,
       data: result,
       message: `Created ${result.tasksCreated} ${plan.label} and ${result.eventsCreated} calendar block${result.eventsCreated === 1 ? '' : 's'}.`,
     }
-  } catch {
-    return { ok: false, error: 'Signal could not save the generated plan.' }
+  } catch (error) {
+    return {
+      ok: false,
+      error:
+        error instanceof PlanningError
+          ? error.message
+          : 'Signal could not save the generated plan.',
+    }
   }
 }
 
@@ -251,7 +312,11 @@ export async function setTaskCompletedAction(
   id: string,
   completed: boolean,
 ): Promise<ActionResult<{ completed: boolean; id: string }>> {
-  if (!id || id.length > 100 || id.startsWith('calendar-')) {
+  if (
+    typeof id !== 'string' ||
+    !/^[A-Za-z0-9_-]{1,100}$/.test(id) ||
+    id.startsWith('calendar-')
+  ) {
     return { ok: false, error: 'That task is invalid.' }
   }
   try {
@@ -272,85 +337,6 @@ export async function setTaskCompletedAction(
   }
 }
 
-function isPrivateAddress(address: string) {
-  return (
-    address === '::1' ||
-    address.startsWith('fc') ||
-    address.startsWith('fd') ||
-    address.startsWith('fe80:') ||
-    /^127\./.test(address) ||
-    /^10\./.test(address) ||
-    /^192\.168\./.test(address) ||
-    /^169\.254\./.test(address) ||
-    /^172\.(1[6-9]|2\d|3[01])\./.test(address)
-  )
-}
-
-async function readCalendarSource(formData: FormData) {
-  const file = formData.get('file')
-  const urlValue = String(formData.get('url') ?? '').trim()
-
-  if (file instanceof File && file.size > 0) {
-    if (file.size > MAX_CALENDAR_BYTES)
-      throw new Error('Choose an .ics file smaller than 5 MB.')
-    const text = await file.text()
-    return {
-      isCanvas: /canvas|instructure/i.test(`${file.name}\n${text.slice(0, 2000)}`),
-      source: 'ics-file' as const,
-      text,
-    }
-  }
-  if (!urlValue) throw new Error('Choose an .ics file or enter a calendar URL.')
-
-  let url = new URL(urlValue.replace(/^webcal:\/\//i, 'https://'))
-  const isCanvas =
-    /(^|\.)instructure\.com$/i.test(url.hostname) || /canvas/i.test(url.hostname)
-  if (!['http:', 'https:'].includes(url.protocol))
-    throw new Error('Use an HTTP or HTTPS calendar URL.')
-
-  let response: Response | undefined
-  for (let redirect = 0; redirect < 4; redirect += 1) {
-    if (url.hostname === 'localhost' || url.hostname.endsWith('.local')) {
-      throw new Error('Local network calendar URLs are not supported.')
-    }
-    const addresses = await lookup(url.hostname, { all: true })
-    if (addresses.some(({ address }) => isPrivateAddress(address))) {
-      throw new Error('Private network calendar URLs are not supported.')
-    }
-    response = await fetch(url, {
-      headers: {
-        Accept: 'text/calendar,text/plain;q=0.9',
-        'User-Agent': 'Signal Calendar Importer',
-      },
-      redirect: 'manual',
-      signal: AbortSignal.timeout(20_000),
-    })
-    if (![301, 302, 303, 307, 308].includes(response.status)) break
-    const location = response.headers.get('location')
-    if (!location) throw new Error('Calendar server returned an invalid redirect.')
-    url = new URL(location, url)
-  }
-  if (!response) throw new Error('Calendar server did not respond.')
-  if ([301, 302, 303, 307, 308].includes(response.status)) {
-    throw new Error('Calendar feed redirected too many times.')
-  }
-  if (!response.ok) throw new Error(`Calendar server returned ${response.status}.`)
-  const length = Number(response.headers.get('content-length') ?? 0)
-  if (length > MAX_CALENDAR_BYTES)
-    throw new Error('Calendar response is larger than 5 MB.')
-  const text = await response.text()
-  if (text.length > MAX_CALENDAR_BYTES)
-    throw new Error('Calendar response is larger than 5 MB.')
-  if (/<(?:!doctype\s+)?html/i.test(text)) {
-    throw new Error(
-      isCanvas
-        ? 'Canvas returned a web page instead of a calendar. Copy the Calendar Feed link from Canvas Calendar settings, not the browser page URL.'
-        : 'That URL returned a web page instead of an .ics calendar.',
-    )
-  }
-  return { isCanvas, source: 'ics-url' as const, text }
-}
-
 export async function importCalendarAction(formData: FormData): Promise<
   ActionResult<{
     created: number
@@ -363,7 +349,13 @@ export async function importCalendarAction(formData: FormData): Promise<
     const appUser = await requireAppUser()
     if (!appUser) return { ok: false, error: 'Sign in to import a calendar.' }
     const calendar = await readCalendarSource(formData)
-    const events = parseICS(calendar.text)
+    const { events, truncated } = parseCalendar(calendar.text)
+    if (truncated)
+      return {
+        ok: false,
+        error:
+          'Calendar exceeds the 100-per-series, 1,000 total occurrence, or 5,000 source-event limit. Export a smaller date range and try again.',
+      }
     if (!events.length) {
       return {
         ok: false,
@@ -373,7 +365,18 @@ export async function importCalendarAction(formData: FormData): Promise<
       }
     }
 
-    const result = await importUserCalendar(appUser.id, events, calendar.source)
+    const courseIdValue = formData.get('courseId')
+    if (
+      courseIdValue &&
+      (typeof courseIdValue !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(courseIdValue))
+    )
+      return { ok: false, error: 'Choose a valid course.' }
+    const result = await importUserCalendar(
+      appUser.id,
+      events,
+      calendar.source,
+      typeof courseIdValue === 'string' ? courseIdValue : undefined,
+    )
     return {
       ok: true,
       data: {
@@ -396,7 +399,7 @@ export async function setCalendarEventCompletedAction(
   id: string,
   completed: boolean,
 ): Promise<ActionResult<{ completed: boolean; id: string }>> {
-  if (!id || id.length > 100)
+  if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,100}$/.test(id))
     return { ok: false, error: 'That calendar event is invalid.' }
   try {
     const appUser = await requireAppUser()
@@ -432,5 +435,57 @@ export async function replanTasksAction(
     }
   } catch {
     return { ok: false, error: 'Signal could not replan the workload right now.' }
+  }
+}
+
+export async function rescheduleFocusAction(
+  id: string,
+): Promise<
+  ActionResult<{ eventId: string; token: string; previousStart: string; start: string }>
+> {
+  try {
+    const user = await requireAppUser()
+    if (!user) return { ok: false, error: 'Sign in to reschedule.' }
+    if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(id))
+      return { ok: false, error: 'Invalid study block.' }
+    const data = await rescheduleUserFocus(user.id, id)
+    return {
+      ok: true,
+      data,
+      message: `Moved focus block from ${data.previousStart} to ${data.start}. Undo is available.`,
+    }
+  } catch (error) {
+    return {
+      ok: false,
+      error:
+        error instanceof PlanningError
+          ? error.message
+          : 'Rescheduling failed. Try again.',
+    }
+  }
+}
+export async function undoFocusAction(id: string, token: string): Promise<ActionResult> {
+  try {
+    const user = await requireAppUser()
+    if (!user) return { ok: false, error: 'Sign in to undo.' }
+    if (
+      typeof id !== 'string' ||
+      typeof token !== 'string' ||
+      !/^[A-Za-z0-9_-]{1,128}$/.test(id) ||
+      !/^[A-Za-z0-9-]{36}$/.test(token)
+    )
+      return { ok: false, error: 'Invalid undo request.' }
+    await undoUserFocus(user.id, id, token)
+    return {
+      ok: true,
+      data: undefined,
+      message:
+        'Original focus time restored. Check the original conflict before proceeding.',
+    }
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof PlanningError ? error.message : 'Undo failed. Try again.',
+    }
   }
 }

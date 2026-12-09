@@ -61,7 +61,7 @@ describe('taskDataFromCalendarAssignment', () => {
     ['ITSC 3155 Project', '3000'],
     ['ITCS 4155 Paper', '4000'],
     ['No course code', '3000'],
-    ['itsc 2214 lab', '3000'],
+    ['itsc 2214 lab', '2000'],
   ])('infers the current course level for %j', (title, classLevel) => {
     expect(taskDataFromCalendarAssignment({ ...event, title }).classLevel).toBe(
       classLevel,
@@ -104,11 +104,10 @@ describe('taskDataFromCalendarAssignment', () => {
 })
 
 describe('calendar-task current limitations (characterization, not desired requirements)', () => {
-  it('currently emits an unsupported 5000 class level for a graduate course code', () => {
-    // The production cast does not validate against the ClassLevel union.
+  it('maps a graduate course code to the supported graduate level', () => {
     expect(
       taskDataFromCalendarAssignment({ ...event, title: 'ITCS 5155 Paper' }).classLevel,
-    ).toBe('5000')
+    ).toBe('graduate')
   })
 
   it('currently matches keyword substrings rather than whole words', () => {

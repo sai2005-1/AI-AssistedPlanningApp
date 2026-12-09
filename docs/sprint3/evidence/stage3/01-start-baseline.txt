@@ -1,0 +1,116 @@
+2026-12-05T02:24:10.154815+00:00
+Initial worktree at 8ac3d9c was clean; tracker change below begins Stage 3.
+
+$ git log --oneline 9dba86d..HEAD
+8ac3d9c docs: close Sprint 3 Stage 2 with test evidence and pending delivery gates
+91c79fb feat: configure exam plans and reschedule conflicting focus blocks safely
+88dd74a feat: link calendar courses and quick tasks with atomic import identities
+0a71d85 security: share advisor quota and prove account and team isolation
+12c1a0a fix: preserve calendar timezone and recurrence integrity with work budgets
+9977710 fix: pin calendar connections and bound remote response streams
+ec9841e docs: establish Sprint 3 planning and security baseline
+
+exit=0
+
+$ git diff --stat 9dba86d..HEAD
+ AGENTS.md                                          |   11 +
+ docs/gemini-setup.md                               |   15 +-
+ docs/sprint3/AGENT_INSTRUCTIONS.md                 |   85 ++
+ docs/sprint3/README.md                             |   93 ++
+ docs/sprint3/backlog.md                            |  154 +++
+ docs/sprint3/baseline-verification.md              |  109 ++
+ docs/sprint3/burndown.csv                          |    2 +
+ docs/sprint3/evidence/01-test.txt                  |   16 +
+ docs/sprint3/evidence/02-lint.txt                  |    7 +
+ docs/sprint3/evidence/03-format.txt                |   11 +
+ docs/sprint3/evidence/04-isolation.txt             |    8 +
+ docs/sprint3/evidence/05-typecheck.txt             |    3 +
+ docs/sprint3/evidence/06-diff.txt                  |    3 +
+ docs/sprint3/evidence/07-firebase.txt              |  109 ++
+ docs/sprint3/evidence/08-firebase-retry.txt        |   84 ++
+ docs/sprint3/evidence/09-stage1-validation.txt     |  150 +++
+ .../10-address-helper-characterization.txt         |   35 +
+ docs/sprint3/evidence/11-calendar-network.txt      |   30 +
+ docs/sprint3/evidence/12-calendar-integrity.txt    |   30 +
+ docs/sprint3/evidence/13-security-emulator.txt     |   15 +
+ docs/sprint3/evidence/14-courses-emulator.txt      |   35 +
+ docs/sprint3/evidence/15-courses-quality.txt       |   30 +
+ .../evidence/16-story-integration-emulator.txt     |   31 +
+ docs/sprint3/evidence/17-final-emulator.txt        |   31 +
+ .../evidence/17a-discovery-test-registration.txt   |   54 +
+ docs/sprint3/evidence/18-story-quality.txt         |   58 +
+ docs/sprint3/evidence/19-build-context.txt         |   16 +
+ docs/sprint3/evidence/20-final-checks.txt          |   70 ++
+ docs/sprint3/evidence/21-final-firebase.txt        |   36 +
+ docs/sprint3/evidence/22-closing-docs.txt          |   19 +
+ docs/sprint3/evidence/23-preview-blockers.txt      |   25 +
+ docs/sprint3/evidence/baseline-results.json        |   44 +
+ docs/sprint3/evidence/final-results.json           |   62 +
+ docs/sprint3/evidence/github-snapshot.json         |  208 ++++
+ docs/sprint3/evidence/implementation-files.txt     |   47 +
+ docs/sprint3/fixtures/canvas-synthetic.ics         |   13 +
+ docs/sprint3/progress.json                         | 1298 ++++++++++++++++++++
+ docs/sprint3/security-analysis.md                  |  276 +++++
+ docs/sprint3/stage2-report.md                      |  226 ++++
+ firestore.indexes.json                             |   10 +-
+ package.json                                       |    2 +-
+ scripts/validate-sprint3-progress.mjs              |  237 ++++
+ src/app/(frontend)/actions.ts                      |  189 +--
+ src/app/(frontend)/advisor-actions.test.ts         |   22 +-
+ src/app/(frontend)/advisor-actions.ts              |   22 +-
+ src/app/(frontend)/advisor-firebase-auth.test.ts   |    5 +-
+ src/app/(frontend)/exam-planner.test.tsx           |   49 +
+ src/app/(frontend)/exam-planner.tsx                |  146 +++
+ src/app/(frontend)/page.tsx                        |    1 +
+ src/app/(frontend)/signal-advisor.test.tsx         |    4 +-
+ src/app/(frontend)/signal-app.tsx                  |  121 +-
+ src/app/(frontend)/signal-course.test.tsx          |  134 ++
+ src/lib/advisor-quota.test.ts                      |   46 +
+ src/lib/advisor-quota.ts                           |   37 +
+ src/lib/app-auth.test.ts                           |   66 +
+ src/lib/app-data.test.ts                           |  227 ++++
+ src/lib/app-data.ts                                |  340 ++++-
+ src/lib/calendar-course.test.ts                    |   21 +
+ src/lib/calendar-course.ts                         |   30 +
+ src/lib/calendar-source.test.ts                    |  154 +++
+ src/lib/calendar-source.ts                         |  194 +++
+ src/lib/calendar-task.test.ts                      |    7 +-
+ src/lib/calendar-task.ts                           |    9 +-
+ src/lib/calendar-time.ts                           |   66 +
+ src/lib/firebase-auth.test.ts                      |   31 +-
+ src/lib/focus-rescheduler.test.ts                  |   77 ++
+ src/lib/focus-rescheduler.ts                       |   86 ++
+ src/lib/ics.test.ts                                |  179 ++-
+ src/lib/ics.ts                                     |  208 +++-
+ src/lib/team-deliverables.test.ts                  |  200 +++
+ src/lib/team-deliverables.ts                       |   37 +-
+ src/lib/workflow-planner.test.ts                   |   58 +
+ src/lib/workflow-planner.ts                        |  121 +-
+ 73 files changed, 6422 insertions(+), 263 deletions(-)
+
+exit=0
+
+$ pnpm test
+
+> figma-make-app@0.0.0 test <repo>
+> vitest run
+
+
+ RUN  v5.1.0 <repo>
+
+
+ Test Files  16 passed | 4 skipped (20)
+      Tests  324 passed | 13 skipped (337)
+   Start at  02:24:11
+   Duration  1.05s (import 49%, environment 29%, tests 16%, transform 5%, worker 1%)
+
+    Isolate  20 workers spawned · ~170ms startup each (spawn + environment, per file)
+             at least ~316ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+exit=0
+
+$ node scripts/validate-sprint3-progress.mjs
+OK: 21 tasks, 13 criteria, 100 possible points; dependency, evidence and burndown checks passed. No rubric points awarded; claims require human review.
+
+exit=0

@@ -1,0 +1,30 @@
+
+ RUN  v5.1.0 <repo>
+
+ ❯ src/app/(frontend)/exam-planner.test.tsx (2 tests | 1 failed) 45ms
+   × invalidates preview and replacement approval when exam configuration changes 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/(frontend)/exam-planner.test.tsx > invalidates preview and replacement approval when exam configuration changes
+AssertionError: expected 'Configure exam study planExam nameExa…' not to contain 'Approve replacing exam plan'
+
+Expected: "Approve replacing exam plan"
+Received: "Configure exam study planExam nameExam dateTarget hours per dayTopics, separated by commasTime zonePreview study planReview the dates and goals, then approve saving.Ten daily focus blocks, followed by two comprehensive mock reviews in the final 48 hours. Expand a block to see its micro-review goals.12/13/2026, 8:00:00 AM · Original exam · Day 1/10 · ThreadsActive recall: ThreadsSpaced recall: ThreadsMake or review summary cards12/14/2026, 8:00:00 AM · Original exam · Day 2/10 · ThreadsActive recall: ThreadsSpaced recall: ThreadsMake or review summary cards12/15/2026, 8:00:00 AM · Original exam · Day 3/10 · ThreadsActive recall: ThreadsSpaced recall: ThreadsMake or review summary cards12/16/2026, 8:00:00 AM · Original exam · Day 4/10 · ThreadsActive recall: ThreadsSpaced recall: ThreadsMake or review summary cards12/17/2026, 8:00:00 AM · Original exam · Day 5/10 · ThreadsActive recall: ThreadsSpaced recall: ThreadsMake or review summary cards12/18/2026, 8:00:00 AM · Original exam · Day 6/10 · ThreadsActive recall: ThreadsSpaced recall: ThreadsMake or review summary cards12/19/2026, 8:00:00 AM · Original exam · Day 7/10 · ThreadsActive recall: ThreadsSpaced recall: ThreadsMake or review summary cards12/20/2026, 8:00:00 AM · Original exam · Day 8/10 · ThreadsActive recall: ThreadsSpaced recall: ThreadsMake or review summary cards12/21/2026, 8:00:00 AM · Original exam · Day 9/10 · ThreadsActive recall: ThreadsSpaced recall: ThreadsMake or review summary cards12/22/2026, 8:00:00 AM · Original exam · Day 10/10 · ThreadsActive recall: ThreadsSpaced recall: ThreadsMake or review summary cards12/23/2026, 8:00:00 AM · Original exam · Mock review 1/2Complete a timed mock examReview mistakes and summary cards12/24/2026, 8:00:00 AM · Original exam · Mock review 2/2Complete a timed mock examReview mistakes and summary cardsReplace any saved plan for this exam name and date. Its previous study blocks, tasks, and completion states will be removed.Approve replacing exam plan"
+
+ ❯ src/app/(frontend)/exam-planner.test.tsx:79:34
+     77|       input.dispatchEvent(new Event('input', { bubbles: true }))
+     78|     })
+     79|     expect(host.textContent).not.toContain('Approve replacing exam pla…
+       |                                  ^
+     80|     expect(host.textContent).not.toContain('Approve saving study block…
+     81|     expect(host.textContent).toContain('Preview the updated exam')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  02:34:26
+   Duration  421ms (environment 66%, tests 13%, transform 10%, import 9%, worker 2%)
+

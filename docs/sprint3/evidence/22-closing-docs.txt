@@ -1,0 +1,19 @@
+2026-12-05T02:05:52.650061+00:00
+Local Markdown links in closing report/README/backlog/security analysis: passed.
+
+$ node scripts/validate-sprint3-progress.mjs
+OK: 21 tasks, 13 criteria, 100 possible points; dependency, evidence and burndown checks passed. No rubric points awarded; claims require human review.
+
+exit=0
+
+$ pnpm lint
+
+> figma-make-app@0.0.0 lint <repo>
+> eslint src scripts *.mjs *.ts --max-warnings 0
+
+
+exit=0
+
+$ git diff --check
+
+exit=0

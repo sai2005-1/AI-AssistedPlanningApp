@@ -23,8 +23,11 @@ vi.mock('@/lib/firebase-admin', () => ({
 }))
 vi.mock('../../lib/gemini', () => ({ generateAdvisorReply: mocks.generate }))
 
+vi.mock('../../lib/advisor-quota', () => ({ takeAdvisorQuota: async () => true }))
+
 // Use the actual Gemini action AND Sai's actual requireAppUser implementation.
-// Only Firebase SDK I/O, cookies, and the Google adapter are mocked.
+// Firebase I/O, cookies, shared-quota admission, and the Google adapter are mocked.
+// Real shared-quota concurrency is covered by advisor-quota.test.ts.
 import { advisorChatAction } from './advisor-actions'
 
 beforeEach(() => {

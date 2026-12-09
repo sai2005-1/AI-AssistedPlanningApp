@@ -1,7 +1,10 @@
-import type { AssignmentType, ClassLevel } from './scoring'
+import type { AssignmentType } from './scoring'
+import { detectCalendarCourse } from './calendar-course'
 
 export type CalendarAssignmentInput = {
   completed?: boolean | null
+  courseId?: string
+  description?: string
   id: string | number
   start: string
   title: string
@@ -9,8 +12,7 @@ export type CalendarAssignmentInput = {
 
 export function taskDataFromCalendarAssignment(event: CalendarAssignmentInput) {
   const lower = event.title.toLowerCase()
-  const courseMatch = event.title.match(/\b[A-Z]{2,5}[- ](\d{4})\b/)
-  const classLevel = (courseMatch ? `${courseMatch[1][0]}000` : '3000') as ClassLevel
+  const classLevel = detectCalendarCourse(event)?.level ?? '3000'
   const assignmentType: AssignmentType =
     lower.includes('final') || lower.includes('midterm') || lower.includes('exam')
       ? 'exam'
@@ -41,6 +43,7 @@ export function taskDataFromCalendarAssignment(event: CalendarAssignmentInput) {
     calendarEventId: String(event.id),
     careerAlignment: assignmentType === 'lab' || assignmentType === 'project' ? 70 : 42,
     classLevel,
+    ...(event.courseId ? { courseId: event.courseId } : {}),
     consequence: assignmentType === 'exam' ? 92 : assignmentType === 'project' ? 84 : 72,
     dueDate: event.start,
     estimatedMinutes,

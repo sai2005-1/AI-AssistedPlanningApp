@@ -1,0 +1,35 @@
+Local source characterization — no DNS, fetch, or network operations
+UTC: 2026-12-04T22:34:46.181Z
+Source: src/app/(frontend)/actions.ts:275–287 at 9dba86d07e956d5b8f11a1e4bde4b1337fc0e79d
+Method: extract only existing pure helper, transpile TypeScript, execute in an empty VM context.
+[
+  {
+    "address": "127.0.0.1",
+    "blockedByExistingHelper": true
+  },
+  {
+    "address": "10.0.0.1",
+    "blockedByExistingHelper": true
+  },
+  {
+    "address": "::1",
+    "blockedByExistingHelper": true
+  },
+  {
+    "address": "0.0.0.0",
+    "blockedByExistingHelper": false
+  },
+  {
+    "address": "::",
+    "blockedByExistingHelper": false
+  },
+  {
+    "address": "::ffff:127.0.0.1",
+    "blockedByExistingHelper": false
+  },
+  {
+    "address": "::ffff:10.0.0.1",
+    "blockedByExistingHelper": false
+  }
+]
+This demonstrates incomplete helper classification only. It does not establish that any destination is reachable or an exploit succeeds in deployment.

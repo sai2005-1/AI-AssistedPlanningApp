@@ -1,0 +1,219 @@
+{
+  "observed_at_utc": "2026-12-09 01:29:20 UTC",
+  "pr": {
+    "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29",
+    "number": 29,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "## Summary\nSprint 3 implementation, security hardening, regression review, and submission documentation for Signal. This draft is for team review and acceptance, not deployment or merge approval.\n\n- Harden calendar URL imports with validated destination addresses, pinned DNS resolution, redirect restrictions, shared timeout and streaming size limits.\n- Correct ICS escaping, timezone, recurrence interval/exclusion and invalid-date handling; bound parsing work and explicitly reject unsupported recurrence additions/overrides.\n- Detect and link imported courses, improve Quick Add course selection, and use deterministic identities and transactional persistence to prevent duplicate imports.\n- Enforce shared, transactional per-account Gemini quotas and expand account/team authorization and isolation tests.\n- Configure exam study plans, require fresh replacement approval, improve teammate discovery, and implement conflict-aware focus rescheduling with undo.\n- Clear obsolete task allocations when replanning cannot find a slot; only explicitly flexible app-generated study blocks can move. Imported and unmarked legacy events remain fixed.\n- Consolidate Sprint 3 security analysis (McCumber's Cube), backlog, actual burndown observations, rubric traceability, acceptance matrix and recording guides.\n\n## Verification\nReported local verification, with committed logs; tests were not independently rerun by the PR authoring assistant.\n\n| Check | Sprint 2 baseline | Sprint 3 final |\n| --- | ---: | ---: |\n| Ordinary passing tests | 220 | 376 |\n| Expected failures | 5 | 0 |\n| Firebase emulator passes | 3 | 23 |\n\nThe 23 emulator-only tests are skipped in the ordinary suite and pass separately. Lint, formatting, isolation, TypeScript, whitespace and tracker validation passed. The targeted external source review findings were reproduced, corrected and regression-tested. The production build remains blocked before compilation because the Make environment ID/context is unavailable; a successful production build or browser demonstration is not claimed.\n\nTested source: `96ed820dd8152f388c23d3ae7e9074ec7fb99825`; published review head: `b669309f26fc487adfa9ebeb11a7078a17133fd1`. The documentation follow-up did not alter source/test/config inputs.\n\n## Remaining acceptance and merge requirements\n- [ ] Team/human review of implementation, security and documented limitations.\n- [ ] Authenticated browser smoke tests, calendar import/reimport, course/task linkage, exam plan creation/replacement, conflict rescheduling/undo, team access, and restart/persistence checks using approved synthetic data.\n- [ ] Verify outstanding original story/Figma acceptance criteria; record unresolved gaps explicitly rather than marking them complete.\n- [ ] Establish approved Figma/Make build access and verify production build; confirm applicable deployment IAM/rules/indexes/egress and Gemini provider/privacy policy before deployment.\n- [ ] Confirm genuine individual contributions and team reflections; do not attribute unverified work.\n- [ ] Review and synchronize approved GitHub Issues and actual Project board status, using the proposed changes and recorded evidence.\n- [ ] Complete both five-person recordings (product demo 5\u201310 minutes; team process 7\u201310 minutes) and final coursework submission checklist.\n\n## Evidence and handoff\n- [Submission index](https://github.com/sai2005-1/AI-AssistedPlanningApp/blob/b669309f26fc487adfa9ebeb11a7078a17133fd1/docs/sprint3/final/README.md)\n- [Final report](https://github.com/sai2005-1/AI-AssistedPlanningApp/blob/b669309f26fc487adfa9ebeb11a7078a17133fd1/docs/sprint3/final/report.md)\n- [Acceptance matrix](https://github.com/sai2005-1/AI-AssistedPlanningApp/blob/b669309f26fc487adfa9ebeb11a7078a17133fd1/docs/sprint3/acceptance-matrix.md)\n- [External review corrections](https://github.com/sai2005-1/AI-AssistedPlanningApp/blob/b669309f26fc487adfa9ebeb11a7078a17133fd1/docs/sprint3/external-review-report.md)\n- [Final verification evidence](https://github.com/sai2005-1/AI-AssistedPlanningApp/blob/b669309f26fc487adfa9ebeb11a7078a17133fd1/docs/sprint3/evidence/external-review/final-results.json)\n- [Rubric traceability](https://github.com/sai2005-1/AI-AssistedPlanningApp/blob/b669309f26fc487adfa9ebeb11a7078a17133fd1/docs/sprint3/final/rubric-traceability.md)\n- [Manual acceptance checklist](https://github.com/sai2005-1/AI-AssistedPlanningApp/blob/b669309f26fc487adfa9ebeb11a7078a17133fd1/docs/sprint3/final/manual-acceptance-checklist.md)\n\nAI assistance is documented in the Sprint 3 evidence. No grade, team approval, manual acceptance, or production assurance is inferred from the automated results. Keep this PR in draft until the team agrees on the remaining review and acceptance gates. No merge or deployment is authorized by creation of this PR.",
+    "title": "Sprint 3: implementation, security hardening, and verification",
+    "base": "main",
+    "base_sha": "9dba86d07e956d5b8f11a1e4bde4b1337fc0e79d",
+    "head": "sprint3/final-delivery",
+    "head_sha": "b669309f26fc487adfa9ebeb11a7078a17133fd1",
+    "head_repo_id": 1444777329,
+    "head_repo_full_name": "sai2005-1/AI-AssistedPlanningApp",
+    "merge_commit_sha": "7b08fc81584ca030ada036abc2863aee8c07f319",
+    "user": {
+      "login": "robertsjulian",
+      "name": "robertsjulian",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/229246202?v=4",
+      "id": 229246202
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "comments": [],
+    "created_at": "2026-12-06T03:30:11Z",
+    "updated_at": "2026-12-06T03:30:11Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 13,
+    "changed_files": 157,
+    "additions": 13526,
+    "deletions": 356,
+    "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29",
+    "display_title": "Sprint 3: implementation, security hardening, and verification"
+  },
+  "reviews": {
+    "reviews": []
+  },
+  "review_threads": {
+    "review_threads": []
+  },
+  "issues": [
+    {
+      "issue": {
+        "id": 6190624039,
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
+        "title": "Spaced Repetition Exam Study Plan Generator",
+        "issue_number": 2,
+        "body": "# [PBI]: Spaced Repetition Exam Study Plan Generator\n\n### User Story\nAs a student preparing for an upcoming midterm exam,\nI want the system to generate a 10-day spaced repetition study schedule with daily 2-hour focus blocks and micro-reviews,\nSo that I can systematically cover all exam content without last-minute cramming.\n\n### Additional Details & Constraints\n- The user provides an exam date (14 days out) and core topic areas.\n- The system must allocate 2 hours per day across a 10-day active study window, reserving the final 48 hours for comprehensive mock review.\n- Daily sessions must feature micro-review tags (e.g., active recall prompt, summary cards).\n\n### Acceptance Criteria\n- [ ] Input modal accepts Exam Name, Exam Date, Target Hours/Day (default 2 hrs), and Topics.\n- [ ] Algorithm generates a discrete 10-day chronological breakdown populated with daily review goals.\n- [ ] Blocks are visually mapped into the calendar view as distinct focus blocks.\n- [ ] Each block includes expandable micro-review check items.\n- [ ] Re-generating the plan prompts the user before overwriting existing scheduled blocks.\n\n### Development Tasks\n- [ ] `task`: Build exam configuration input modal based on Figma design.\n- [ ] `task`: Implement 10-day spaced schedule generation algorithm.\n- [ ] `task`: Render focus blocks with micro-review metadata in the weekly calendar UI.\n- [ ] `task`: Write tests verifying block distribution logic and edge case date handling.\n\n### Design Reference\n- **Figma Prototype**: https://scroll-font-26457270.figma.site (Exam Prep / Study Plan Frame)\n\n---\n**Labels**: `size:medium`, `enhancement`  \n**Iteration**: `Sprint 1`  \n**Assignee**: `Unassigned`",
+        "state": "open",
+        "user": {
+          "login": "sai2005-1",
+          "name": "sai2005-1",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+          "id": 148645679
+        },
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": 0,
+        "created_at": "2026-11-03T20:30:59Z",
+        "updated_at": "2026-11-03T20:30:59Z",
+        "closed_at": null,
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
+        "display_title": "Spaced Repetition Exam Study Plan Generator"
+      },
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
+      "title": "Spaced Repetition Exam Study Plan Generator",
+      "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/2",
+      "display_title": "Spaced Repetition Exam Study Plan Generator"
+    },
+    {
+      "issue": {
+        "id": 6190629142,
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
+        "title": "Conflict-Aware Focus Block Auto-Rescheduler",
+        "issue_number": 3,
+        "body": "# [PBI]: Conflict-Aware Focus Block Auto-Rescheduler\n\n### User Story\nAs a busy student encountering an unexpected schedule conflict,\nI want to trigger an automated reschedule of an affected focus block,\nSo that low-priority study blocks are dynamically shifted to open slots later in the week without altering hard, fixed deadlines.\n\n### Additional Details & Constraints\n- Fixed events (classes, exams, medical appointments, hard deadlines) are immutable.\n- Flexible events (focus blocks, study hours) can be moved within the current calendar week (Monday\u2013Sunday).\n- The operation must execute before 12:00 PM on the conflict day to prevent missed work.\n\n### Acceptance Criteria\n- [ ] Detecting or dragging an event over an existing block triggers a conflict alert with an \"Auto-Reschedule\" button.\n- [ ] System scans the remainder of the calendar week for unallocated slots matching the block's duration.\n- [ ] System shifts the flexible block to the earliest viable opening without displacing hard deadlines.\n- [ ] User receives an undo toast notification showing the original time slot and the new time slot.\n- [ ] If no open slots exist, the system informs the user and suggests split-session alternatives.\n\n### Development Tasks\n- [ ] `task`: Implement collision detection logic for calendar time slots.\n- [ ] `task`: Build the auto-rescheduling slot finder algorithm.\n- [ ] `task`: Add the conflict resolution banner and interactive trigger to the calendar view.\n- [ ] `task`: Write automated unit tests for collision detection and schedule rebalancing.\n\n### Design Reference\n- **Figma Prototype**: https://scroll-font-26457270.figma.site (Calendar / Conflict Resolution Frame)\n\n---\n**Labels**: `size:medium`, `enhancement`  \n**Iteration**: `Sprint 1`  \n**Assignee**: `Unassigned`",
+        "state": "open",
+        "user": {
+          "login": "sai2005-1",
+          "name": "sai2005-1",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+          "id": 148645679
+        },
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": 0,
+        "created_at": "2026-11-03T20:31:20Z",
+        "updated_at": "2026-11-03T20:31:20Z",
+        "closed_at": null,
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
+        "display_title": "Conflict-Aware Focus Block Auto-Rescheduler"
+      },
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
+      "title": "Conflict-Aware Focus Block Auto-Rescheduler",
+      "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/3",
+      "display_title": "Conflict-Aware Focus Block Auto-Rescheduler"
+    },
+    {
+      "issue": {
+        "id": 6190635077,
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+        "title": "Team Deliverable Allocation & Sub-Task Delegation",
+        "issue_number": 4,
+        "body": "# [PBI]: Team Deliverable Allocation & Sub-Task Delegation\n\n### User Story\nAs a student collaborating on a team technical proposal,\nI want to assign sub-deliverables and interim deadlines to specific team members,\nSo that group project responsibilities are transparent and completed before the 72-hour internal peer-review freeze.\n\n### Additional Details & Constraints\n- Sub-deliverable hierarchy: Epic Project $\\rightarrow$ Sub-Deliverables (e.g., Literature Review, Methodology, Slide Deck) $\\rightarrow$ Assignee.\n- Interim milestones must be automatically validated to ensure they precede the internal 72-hour review freeze deadline.\n\n### Acceptance Criteria\n- [ ] Interface allows adding and selecting project collaborators by name or username.\n- [ ] User can create, edit, and decompose a master project deliverable into sub-tasks.\n- [ ] Each sub-task accepts a distinct assignee, description, and target deadline.\n- [ ] Visual indicator flags any sub-task deadline set past the internal 72-hour review freeze date.\n- [ ] Deliverable board displays a swimlane or status card view categorized by assignee.\n\n### Development Tasks\n- [ ] `task`: Implement team member selection and sub-task creation modal from Figma specs.\n- [ ] `task`: Build deadline constraint checker (verifying date $\\le$ final deadline minus 72 hours).\n- [ ] `task`: Create deliverable list/card components showing member badges and status chips.\n- [ ] `task`: Write unit tests for member assignment state persistence and deadline validation logic.\n\n### Design Reference\n- **Figma Prototype**: https://scroll-font-26457270.figma.site (Team Deliverables Frame)\n\n---\n**Labels**: `size:small`, `enhancement`  \n**Iteration**: `Sprint 1`  \n**Assignee**: `Unassigned`",
+        "state": "open",
+        "user": {
+          "login": "sai2005-1",
+          "name": "sai2005-1",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/148645679?v=4",
+          "id": 148645679
+        },
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": 0,
+        "created_at": "2026-11-03T20:31:44Z",
+        "updated_at": "2026-11-04T00:07:06Z",
+        "closed_at": null,
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+        "display_title": "Team Deliverable Allocation & Sub-Task Delegation"
+      },
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+      "title": "Team Deliverable Allocation & Sub-Task Delegation",
+      "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
+      "display_title": "Team Deliverable Allocation & Sub-Task Delegation"
+    },
+    {
+      "issue": {
+        "id": 6411667109,
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+        "title": "Have canvas ics import automatically determine what classes the user is taking and ensure quick add gives the ability to add created tasks to these classes",
+        "issue_number": 19,
+        "body": null,
+        "state": "open",
+        "user": {
+          "login": "Mythical84",
+          "name": "Mythical84",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/72699774?v=4",
+          "id": 72699774
+        },
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": 0,
+        "created_at": "2026-11-16T00:35:32Z",
+        "updated_at": "2026-11-16T00:35:32Z",
+        "closed_at": null,
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+        "display_title": "Have canvas ics import automatically determine what classes the user is taking and ensure quick add gives the ability to add created tasks to these classes"
+      },
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+      "title": "Have canvas ics import automatically determine what classes the user is taking and ensure quick add gives the ability to add created tasks to these classes",
+      "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+      "display_title": "Have canvas ics import automatically determine what classes the user is taking and ensure quick add gives the ability to add created tasks to these classes"
+    },
+    {
+      "issue": {
+        "id": 6413434886,
+        "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/25",
+        "title": "UI needs an x button for tabs",
+        "issue_number": 25,
+        "body": null,
+        "state": "open",
+        "user": {
+          "login": "MichealNotAfton",
+          "name": "MichealNotAfton",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/322642819?v=4",
+          "id": 322642819
+        },
+        "assignees": [
+          {
+            "login": "MichealNotAfton",
+            "name": "MichealNotAfton",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/322642819?v=4",
+            "id": 322642819
+          }
+        ],
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": 0,
+        "created_at": "2026-11-16T03:18:32Z",
+        "updated_at": "2026-11-16T03:18:39Z",
+        "closed_at": null,
+        "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/25",
+        "display_title": "UI needs an x button for tabs"
+      },
+      "url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/25",
+      "title": "UI needs an x button for tabs",
+      "display_url": "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/25",
+      "display_title": "UI needs an x button for tabs"
+    }
+  ],
+  "ci": {
+    "statuses": []
+  },
+  "check_runs": {
+    "commit_sha": "b669309f26fc487adfa9ebeb11a7078a17133fd1",
+    "total_count": 0,
+    "check_runs": []
+  }
+}

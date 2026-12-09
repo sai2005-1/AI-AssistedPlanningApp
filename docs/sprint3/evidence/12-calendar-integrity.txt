@@ -1,0 +1,30 @@
+Packages A/B; parent 9977710; implementation working tree. 2026-12-04T22:59:21.241742+00:00
+
+$ pnpm exec vitest run src/lib/ics.test.ts src/lib/calendar-source.test.ts
+
+ RUN  v5.1.0 <repo>
+
+
+ Test Files  2 passed (2)
+      Tests  98 passed (98)
+   Start at  22:59:21
+   Duration  251ms (tests 79%, import 13%, transform 5%, worker 3%)
+
+
+exit=0
+
+$ pnpm exec tsc --noEmit --incremental false
+
+exit=0
+
+$ pnpm lint
+
+> figma-make-app@0.0.0 lint <repo>
+> eslint src scripts *.mjs *.ts --max-warnings 0
+
+
+exit=0
+
+$ git diff --check
+
+exit=0

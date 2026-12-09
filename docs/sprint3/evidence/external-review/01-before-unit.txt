@@ -1,0 +1,119 @@
+
+ RUN  v5.1.0 <repo>
+
+ ❯ src/app/(frontend)/actions-security.test.ts (17 tests | 1 failed) 69ms
+   × rejects an RDATE-containing feed before persisting any earlier event 53ms
+ ❯ src/lib/focus-rescheduler.test.ts (9 tests | 3 failed) 107ms
+   × does not infer flexibility from a study label (undefined) 8ms
+   × does not infer flexibility from a study label (false) 2ms
+   × keeps completed external review commitments occupied 2ms
+ ❯ src/lib/ics.test.ts (66 tests | 3 failed) 235ms
+   ❯ external review: explicit recurrence dates (3)
+     × rejects unsupported RDATE:20261209T150000Z instead of silently losing occurrences 7ms
+     × rejects unsupported RDATE;VALUE=DATE:20261209 instead of silently losing occurrences 1ms
+     × rejects unsupported RDATE;VALUE=PERIOD:20261209T150000Z/PT1H instead of silently losing occurrences 1ms
+ ❯ src/app/(frontend)/signal-course.test.tsx (6 tests | 1 failed) 91ms
+   × does not offer rescheduling for imported or legacy study-labelled commitments 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/focus-rescheduler.test.ts > does not infer flexibility from a study label (undefined)
+ FAIL  src/lib/focus-rescheduler.test.ts > does not infer flexibility from a study label (false)
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ src/lib/focus-rescheduler.test.ts:80:76
+     78|
+     79| it.each([undefined, false])('does not infer flexibility from a study l…
+     80|   expect(() => rescheduleFocusBlock({ ...focus, flexible }, [fixed], n…
+       |                                                                            ^
+     81| })
+     82| it('keeps completed external review commitments occupied', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/lib/focus-rescheduler.test.ts > keeps completed external review commitments occupied
+Error: This study block has no calendar conflict.
+ ❯ rescheduleFocusBlock src/lib/focus-rescheduler.ts:55:11
+     53|   )
+     54|   if (!busy.some((event) => overlaps(target, event)))
+     55|     throw new PlanningError('This study block has no calendar conflict…
+       |           ^
+     56|   const day = new Date(Math.max(localNow.getTime(), localStart.getTime…
+     57|   day.setUTCHours(0, 0, 0, 0)
+ ❯ src/lib/focus-rescheduler.test.ts:84:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/lib/ics.test.ts > external review: explicit recurrence dates > rejects unsupported RDATE:20261209T150000Z instead of silently losing occurrences
+ FAIL  src/lib/ics.test.ts > external review: explicit recurrence dates > rejects unsupported RDATE;VALUE=DATE:20261209 instead of silently losing occurrences
+ FAIL  src/lib/ics.test.ts > external review: explicit recurrence dates > rejects unsupported RDATE;VALUE=PERIOD:20261209T150000Z/PT1H instead of silently losing occurrences
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ src/lib/ics.test.ts:512:70
+    510|   ])('rejects unsupported %s instead of silently losing occurrences', …
+    511|     expect(() => parseCalendar(calendar(event('UID:rdate', 'SUMMARY:Me…
+    512|       'DTSTART:20261207T150000Z', rdate, ...(rule ? [rule] : []))))).t…
+       |                                                                      ^
+    513|   })
+    514| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/app/(frontend)/actions-security.test.ts > rejects an RDATE-containing feed before persisting any earlier event
+AssertionError: expected { ok: false, …(1) } to match object { ok: false, error: StringMatching{…} }
+
+- Expected
++ Received
+
+  {
+-   "error": StringMatching /RDATE.*expanded/i,
++   "error": "Cannot read properties of undefined (reading 'created')",
+    "ok": false,
+  }
+
+ ❯ src/app/(frontend)/actions-security.test.ts:111:54
+    109|       'SUMMARY:Meeting', 'DTSTART:20270405T100000Z', 'RDATE:20270406T1…
+    110|       'END:VEVENT', 'END:VCALENDAR'].join('\r\n') })
+    111|   expect(await importCalendarAction(new FormData())).toMatchObject({ o…
+       |                                                      ^
+    112|   expect(mocks.importCalendar).not.toHaveBeenCalled()
+    113| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/app/(frontend)/signal-course.test.tsx > does not offer rescheduling for imported or legacy study-labelled commitments
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/app/(frontend)/signal-course.test.tsx:228:109
+    226|         end: '2027-04-05T10:00:00Z', allDay: false, completed: false }]
+    227|     await act(async () => root.render(<CalendarScreen courses={courses…
+    228|     expect([...host.querySelectorAll('button')].some((button) => butto…
+       |                                                                                                             ^
+    229|   } finally { await act(async () => root.unmount()) }
+    230| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  8 failed | 90 passed (98)
+   Start at  02:29:12
+   Duration  1.04s (environment 37%, tests 32%, transform 20%, import 9%, worker 2%)

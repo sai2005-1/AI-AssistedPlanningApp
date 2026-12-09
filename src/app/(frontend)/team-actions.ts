@@ -1,5 +1,6 @@
 'use server'
 
+import { parseUserDate } from '@/lib/user-date'
 import { FirestoreConfigurationError } from '@/lib/firebase-admin'
 
 import { requireAppUser, type AppUser } from '@/lib/app-auth'
@@ -72,9 +73,9 @@ function isoDate(value: unknown, label: string) {
     throw new InputError(`Enter a valid ${label}.`)
   }
 
-  const parsed = new Date(date)
+  const parsed = parseUserDate(date)
 
-  if (Number.isNaN(parsed.getTime())) throw new InputError(`Enter a valid ${label}.`)
+  if (!parsed) throw new InputError(`Enter a valid ${label}.`)
 
   return parsed.toISOString()
 }

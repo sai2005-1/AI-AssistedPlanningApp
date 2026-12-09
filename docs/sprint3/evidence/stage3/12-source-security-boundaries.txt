@@ -1,0 +1,12 @@
+2026-12-06T01:09:51.310132+00:00
+Static source audit only; no environment file or credential value read.
+Client modules scanned: src/lib/firebase-client.ts, src/app/(frontend)/exam-planner.tsx, src/app/(frontend)/team-deliverables.tsx, src/app/(frontend)/signal-app.tsx, src/app/(frontend)/auth-screen.tsx
+No direct Gemini/private Firebase credential or Admin SDK references found in those modules.
+src/lib/gemini.ts: server-only guard present
+src/lib/firebase-admin.ts: server-only guard present
+src/lib/advisor-quota.ts: server-only guard present
+src/lib/calendar-source.ts: server-only guard present
+src/lib/app-data.ts: server-only guard present
+src/lib/team-deliverables.ts: server-only guard present
+Public Firebase client configuration is intentionally public; not treated as an Admin credential.
+No client bundle or deployed IAM conclusion can be drawn while the production build is blocked.
