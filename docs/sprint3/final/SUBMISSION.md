@@ -2,14 +2,14 @@
 
 **ITSC 3155 — Fall 2026**
 
-## Four graded deliverables (100 possible points)
+## Deliverables
 
-| Deliverable | Possible points | Evidence |
-| --- | ---: | --- |
-| Security analysis | 20 | [McCumber's Cube security analysis](security-analysis.md) |
-| Implementation progress | 40 | [Repository](https://github.com/sai2005-1/AI-AssistedPlanningApp), [merged PR #29](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29), [verification](verification.md), [acceptance matrix](../acceptance-matrix.md), [contribution worksheet](contribution-evidence.md) |
-| Sprint management | 20 | [Project board](https://github.com/users/robertsjulian/projects/1), [GitHub Issues](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues), [backlog](../backlog.md), [burndown chart](burndown.svg), [source observations](../burndown.csv), [closeout mapping](closeout.md) |
-| Sprint documentation | 20 | [Final report](report.md), [rubric traceability](rubric-traceability.md), [submission index](README.md) |
+| Deliverable | Evidence |
+| --- | --- |
+| Security analysis | [McCumber's Cube security analysis](security-analysis.md) |
+| Implementation progress | [Repository](https://github.com/sai2005-1/AI-AssistedPlanningApp), [merged PR #29](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29), [verification](verification.md), [acceptance matrix](../acceptance-matrix.md), [contribution worksheet](contribution-evidence.md) |
+| Sprint management | [Project board](https://github.com/users/robertsjulian/projects/1), [GitHub Issues](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues), [backlog](../backlog.md), [burndown chart](burndown.svg), [source observations](../burndown.csv), [closeout mapping](closeout.md) |
+| Sprint documentation | [Final report](report.md), [rubric traceability](rubric-traceability.md), [submission index](README.md) |
 
 ## Presentation recordings
 
