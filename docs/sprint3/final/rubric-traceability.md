@@ -1,5 +1,13 @@
 # Final rubric traceability matrix
 
+## December 8 closeout — current status
+
+[PR #29](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29) was merged into `main` with history preserved at [`16bdc825`](https://github.com/sai2005-1/AI-AssistedPlanningApp/commit/16bdc8259eeb23b81103a28d8980ae7ceb9708a4). GitHub Issues #2, #3, #4, #9, #18, #19 and #25 were updated and #30–36 created; all 14 were re-read as open with the current evidence. [Signal — Sprint 3](https://github.com/users/robertsjulian/projects/1) was created on December 8, 2026, at 8:46:10 PM EST, according to the user's Codex CLI verification. It contains 14 unique open items with recorded priorities/statuses. The board is private; formal repository linking was rejected because the owners differ. Its overview links the repository and its items reference repository issues. The board is a late-sprint snapshot, not evidence of historical board maintenance. The private board was not independently accessible to this connector.
+
+Recorded verification remains 376 ordinary passes, zero expected failures and 23 separate emulator passes at source `96ed820`; Julian reported successful local boot, authenticated access and visual inspection, not individual functional acceptance. Retained-database restart, production/Make assurance, original acceptance gaps, human review, five-person contribution evidence, team reflections and recording links remain unresolved or unconfirmed. No additional verified hours, rubric points, deployment or coursework submission are claimed.
+
+See [submission page](SUBMISSION.md) and [closeout evidence](closeout.md). Earlier checkpoint statements below describe the state at the time, not current authorization or remote status.
+
 ## December 8 manual evidence and integration update
 
 Julian reports successful `pnpm dev:emulator` boot, authenticated browser access
@@ -42,9 +50,9 @@ The full course instructions/AI policy must still be checked by the team.
 
 | ID | Criterion | Possible points | Supporting evidence | Outstanding requirements |
 | --- | --- | ---: | --- | --- |
-| R08 | Updated backlog, GitHub Issues and Project board | 10 | [Local backlog](../backlog.md), [read-only snapshot](../evidence/stage4/github-snapshot.json), [exact sync proposals](github-sync-plan.md) | Remote writes unauthorized; board URL/IDs/fields/status mapping unavailable; team confirmation and actual board updates pending. |
+| R08 | Updated backlog, GitHub Issues and Project board | 10 | [Local backlog](../backlog.md), [Issues](https://github.com/sai2005-1/AI-AssistedPlanningApp/issues), [Project board](https://github.com/users/robertsjulian/projects/1), [closeout evidence](closeout.md) | Seven Issues updated and seven created; late board creation, private visibility, formal linking limitation and team confirmation remain disclosed. |
 | R09 | Actual burndown chart | 5 | [Chart](burndown.svg), [original observations](../burndown.csv) | Two real dated observations, zero human-verified completion; provisional estimates and unestimated additions disclosed. Team sprint dates/capacity unconfirmed. |
-| R10 | Prioritization and remaining tasks | 5 | [Prioritized follow-ups/dependencies](github-sync-plan.md), [tracker](../progress.json) | Human ownership, capacity and policy decisions; no retroactive assignments. |
+| R10 | Prioritization and remaining tasks | 5 | [Prioritized live follow-ups](closeout.md), [tracker](../progress.json) | Human ownership, capacity and policy decisions; no retroactive assignments. |
 
 ## Deliverable 4 — Sprint Documentation — 20 possible points
 
@@ -54,6 +62,6 @@ The full course instructions/AI policy must still be checked by the team.
 | R12 | Technical challenges and engineering decisions | 7 | [Report rationale](report.md#technical-challenges-and-engineering-decisions), [ten Stage 3 findings](../stage3-review.md), [three reproduced external-review defects](../external-review-report.md) | Human review and actual team discussion; same AI assisted implementation/review. |
 | R13 | Sprint reflection and next steps | 5 | [Engineering observations](report.md#reflection-next-steps-and-ai-attribution), [process script](scripts/recording-b-team-process.md), [personal checklist](julian-checklist.md) | Each member must supply genuine reflection; no invented retrospective, full AI policy/submission instructions absent. |
 
-Both required videos remain unrecorded: [Product, 8:30 plan](scripts/recording-a-product.md)
+Recording scripts are available; actual recording completion and URLs have not been confirmed in this closeout: [Product, 8:30 plan](scripts/recording-a-product.md)
 and [Team process/dynamic presentation, 8:45 plan](scripts/recording-b-team-process.md).
 All five named speaking roles are proposed and require team confirmation.

@@ -1,5 +1,9 @@
 # Julian's personal steps before submission
 
+## Current submission actions — December 8
+
+Merge and Issue/Project synchronization are complete as recorded in [closeout.md](closeout.md). Use the professor-facing [SUBMISSION.md](SUBMISSION.md). Confirm actual recording links and contribution/reflection evidence, review the private board's grader access or provide a screenshot/export, disclose outstanding acceptance and production checks, and submit personally. The earlier checklist below is a historical workflow; steps already executed do not require repetition.
+
 The local package is prepared, **not submitted or fully accepted**. Work through
 these steps personally with the team; keep actual outcomes and owners visible.
 

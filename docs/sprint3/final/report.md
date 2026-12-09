@@ -1,5 +1,13 @@
 # Signal — Sprint 3 final report
 
+## December 8 closeout — current status
+
+[PR #29](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29) was merged into `main` with history preserved at [`16bdc825`](https://github.com/sai2005-1/AI-AssistedPlanningApp/commit/16bdc8259eeb23b81103a28d8980ae7ceb9708a4). GitHub Issues #2, #3, #4, #9, #18, #19 and #25 were updated and #30–36 created; all 14 were re-read as open with the current evidence. [Signal — Sprint 3](https://github.com/users/robertsjulian/projects/1) was created on December 8, 2026, at 8:46:10 PM EST, according to the user's Codex CLI verification. It contains 14 unique open items with recorded priorities/statuses. The board is private; formal repository linking was rejected because the owners differ. Its overview links the repository and its items reference repository issues. The board is a late-sprint snapshot, not evidence of historical board maintenance. The private board was not independently accessible to this connector.
+
+Recorded verification remains 376 ordinary passes, zero expected failures and 23 separate emulator passes at source `96ed820`; Julian reported successful local boot, authenticated access and visual inspection, not individual functional acceptance. Retained-database restart, production/Make assurance, original acceptance gaps, human review, five-person contribution evidence, team reflections and recording links remain unresolved or unconfirmed. No additional verified hours, rubric points, deployment or coursework submission are claimed.
+
+See [submission page](SUBMISSION.md) and [closeout evidence](closeout.md). Earlier checkpoint statements below describe the state at the time, not current authorization or remote status.
+
 ## December 8 manual evidence and integration update
 
 Julian reports successful `pnpm dev:emulator` boot, authenticated browser access
@@ -150,13 +158,9 @@ not actual hours spent. Additional exam/rescheduling scope remains unestimated;
 sprint dates and capacity are not team-confirmed. The flat chart honestly exposes
 the verification gate instead of manufacturing an ideal trend.
 
-Fresh read-only GitHub review found nine open issues. The [synchronization plan](github-sync-plan.md)
-provides exact existing references, body drafts and new follow-up proposals.
-Board capability is enabled, but the actual board URL, fields and status mapping
-were unavailable. No remote issue or Project changes were made; the final-delivery branch was
-subsequently published with explicit authorization, and correction pushes use
-only that branch. Closed Sprint 2
-issues and historical evidence remain preserved.
+The [historical synchronization plan](github-sync-plan.md) recorded nine open issues before closeout. [PR #29](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29) was merged into `main` with history preserved at [`16bdc825`](https://github.com/sai2005-1/AI-AssistedPlanningApp/commit/16bdc8259eeb23b81103a28d8980ae7ceb9708a4). GitHub Issues #2, #3, #4, #9, #18, #19 and #25 were updated and #30–36 created; all 14 were re-read as open with the current evidence. [Signal — Sprint 3](https://github.com/users/robertsjulian/projects/1) was created on December 8, 2026, at 8:46:10 PM EST, according to the user's Codex CLI verification. It contains 14 unique open items with recorded priorities/statuses. The board is private; formal repository linking was rejected because the owners differ. Its overview links the repository and its items reference repository issues. The board is a late-sprint snapshot, not evidence of historical board maintenance. The private board was not independently accessible to this connector.
+
+Closed Sprint 2 issues and historical evidence remain preserved. Existing assignments were retained; no item was marked Done without acceptance. See [closeout evidence](closeout.md) for the status/priority mapping.
 
 The supplied roster is Julian, Sai, Tyler, Chris and Cos. Proposed speaking roles
 are distinct from contribution evidence. All nine pre-Stage-4 local Sprint 3
@@ -178,8 +182,7 @@ retrospective statements**. Each student must add their own actual reflection.
 Next priorities are human review, restored approved runtime context, synthetic
 manual acceptance, original-criteria decisions, five-person contribution evidence
 and both recordings. The [personal checklist](julian-checklist.md) and
-[submission index](README.md) identify the remaining actions. Remote publication,
-board edits, deployment and submission require separate authorization.
+[submission index](README.md) identify the remaining actions. Remote merge and Issue/Project synchronization are recorded above. Deployment and coursework submission remain separate actions. ChatGPT assisted the authorized merge, Issue synchronization and closeout documentation; Codex assisted the board creation and verification reported by Julian. Review and understand all AI-assisted work.
 
 OpenAI Codex assisted the audit, implementation, test generation/execution,
 critical review, synthetic fixtures, evidence consolidation and script drafting

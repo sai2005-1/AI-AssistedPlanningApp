@@ -2,7 +2,7 @@
   "tracker_version": "1.0.0",
   "created_on": "2026-12-04",
   "last_updated_on": "2026-12-08",
-  "state": "local_visual_smoke_user_reported_individual_acceptance_pending",
+  "state": "merged_issues_synchronized_board_cli_reported_submission_pending",
   "assignment": {
     "name": "ITSC 3155 Signal Sprint 3",
     "total_points": 100,
@@ -78,7 +78,7 @@
     {
       "id": "R02",
       "category": "Security Analysis",
-      "criterion": "Apply McCumber\u2019s Cube",
+      "criterion": "Apply McCumber’s Cube",
       "max_points": 6,
       "points_awarded": null,
       "status": "partial",
@@ -86,7 +86,7 @@
         "S3-02"
       ],
       "acceptance_criteria": [
-        "Apply McCumber\u2019s Cube with current Sprint 3 evidence and teammate review."
+        "Apply McCumber’s Cube with current Sprint 3 evidence and teammate review."
       ],
       "evidence": [
         "docs/sprint3/security-analysis.md",
@@ -137,7 +137,9 @@
         "docs/sprint3/security-analysis.md",
         "docs/sprint3/stage2-report.md",
         "docs/sprint3/stage3-report.md",
-        "docs/sprint3/final/rubric-traceability.md"
+        "docs/sprint3/final/rubric-traceability.md",
+        "docs/sprint3/final/closeout.md",
+        "docs/sprint3/final/SUBMISSION.md"
       ]
     },
     {
@@ -165,7 +167,9 @@
       "evidence": [
         "docs/sprint3/stage2-report.md",
         "docs/sprint3/stage3-report.md",
-        "docs/sprint3/final/rubric-traceability.md"
+        "docs/sprint3/final/rubric-traceability.md",
+        "docs/sprint3/final/closeout.md",
+        "docs/sprint3/final/SUBMISSION.md"
       ]
     },
     {
@@ -195,7 +199,9 @@
       "evidence": [
         "docs/sprint3/stage2-report.md",
         "docs/sprint3/stage3-report.md",
-        "docs/sprint3/final/rubric-traceability.md"
+        "docs/sprint3/final/rubric-traceability.md",
+        "docs/sprint3/final/closeout.md",
+        "docs/sprint3/final/SUBMISSION.md"
       ]
     },
     {
@@ -235,7 +241,11 @@
       "evidence": [
         "docs/sprint3/stage2-report.md",
         "docs/sprint3/stage3-report.md",
-        "docs/sprint3/final/rubric-traceability.md"
+        "docs/sprint3/final/rubric-traceability.md",
+        "docs/sprint3/final/closeout.md",
+        "docs/sprint3/final/SUBMISSION.md",
+        "https://github.com/users/robertsjulian/projects/1",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues"
       ]
     },
     {
@@ -277,7 +287,11 @@
       "evidence": [
         "docs/sprint3/stage2-report.md",
         "docs/sprint3/stage3-report.md",
-        "docs/sprint3/final/rubric-traceability.md"
+        "docs/sprint3/final/rubric-traceability.md",
+        "docs/sprint3/final/closeout.md",
+        "docs/sprint3/final/SUBMISSION.md",
+        "https://github.com/users/robertsjulian/projects/1",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues"
       ]
     },
     {
@@ -301,7 +315,9 @@
       "evidence": [
         "docs/sprint3/stage2-report.md",
         "docs/sprint3/stage3-report.md",
-        "docs/sprint3/final/rubric-traceability.md"
+        "docs/sprint3/final/rubric-traceability.md",
+        "docs/sprint3/final/closeout.md",
+        "docs/sprint3/final/SUBMISSION.md"
       ]
     },
     {
@@ -344,7 +360,9 @@
       "evidence": [
         "docs/sprint3/stage2-report.md",
         "docs/sprint3/stage3-report.md",
-        "docs/sprint3/final/rubric-traceability.md"
+        "docs/sprint3/final/rubric-traceability.md",
+        "docs/sprint3/final/closeout.md",
+        "docs/sprint3/final/SUBMISSION.md"
       ]
     }
   ],
@@ -493,20 +511,25 @@
       "evidence": [
         "docs/sprint3/evidence/stage4/github-snapshot.json",
         "docs/sprint3/final/github-sync-plan.md",
-        "docs/sprint3/evidence/stage4/closing-checks.txt"
+        "docs/sprint3/evidence/stage4/closing-checks.txt",
+        "docs/sprint3/final/closeout.md",
+        "https://github.com/users/robertsjulian/projects/1",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
       ],
       "github_issues": [
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/4",
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/25",
-        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/26"
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/26",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/34",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/36"
       ],
       "pull_requests": [],
       "commits": [
         "02e26aa"
       ],
-      "last_updated_on": "2026-12-05",
-      "blocker": "Roster supplied (Julian, Sai, Tyler, Chris, Cos). GitHub identity mapping, actual lane claims, dates/capacity and Project URL/fields remain unconfirmed. Exact local issue drafts exist; no remote modification authorized."
+      "last_updated_on": "2026-12-08",
+      "blocker": "Issue synchronization verified and private Project board created per Codex CLI report; grader access, formal link across owners, human identity/ownership/dates/capacity confirmation remain."
     },
     {
       "id": "S3-05",
@@ -544,15 +567,17 @@
         "docs/sprint3/stage3-report.md",
         "docs/sprint3/evidence/stage3/final-results.json"
       ],
-      "github_issues": [],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/30"
+      ],
       "pull_requests": [],
       "commits": [
         "9977710",
         "91c79fb"
       ],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "branch": "sprint3/implementation-and-security",
-      "blocker": "Human review/PR and deployment egress evidence pending; no remote push authorized."
+      "blocker": "Merged through PR #29; human review and deployment egress evidence pending."
     },
     {
       "id": "S3-06",
@@ -594,7 +619,10 @@
         "docs/sprint3/external-review-report.md",
         "docs/sprint3/evidence/external-review/final-results.json"
       ],
-      "github_issues": [],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/30",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/31"
+      ],
       "pull_requests": [],
       "commits": [
         "12c1a0a",
@@ -602,7 +630,7 @@
         "97c4968",
         "96ed820"
       ],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "branch": "sprint3/final-delivery",
       "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending."
     },
@@ -641,14 +669,15 @@
         "docs/sprint3/evidence/stage3/final-results.json"
       ],
       "github_issues": [
-        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5"
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/31"
       ],
       "pull_requests": [],
       "commits": [
         "12c1a0a",
         "91c79fb"
       ],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "branch": "sprint3/implementation-and-security",
       "blocker": "Human review/PR and synthetic browser persistence demonstration pending."
     },
@@ -687,14 +716,15 @@
         "docs/sprint3/evidence/stage3/final-results.json"
       ],
       "github_issues": [
-        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5"
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/5",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/31"
       ],
       "pull_requests": [],
       "commits": [
         "12c1a0a",
         "91c79fb"
       ],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "branch": "sprint3/implementation-and-security",
       "blocker": "Human review/PR and synthetic browser persistence demonstration pending."
     },
@@ -839,12 +869,14 @@
         "docs/sprint3/stage3-report.md",
         "docs/sprint3/evidence/stage3/final-results.json"
       ],
-      "github_issues": [],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/32"
+      ],
       "pull_requests": [],
       "commits": [
         "0a71d85"
       ],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "branch": "sprint3/implementation-and-security",
       "blocker": "Human review, authenticated browser, deployed rules/IAM and provider policy verification remain pending."
     },
@@ -886,13 +918,14 @@
         "docs/sprint3/evidence/stage3/final-results.json"
       ],
       "github_issues": [
-        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/8"
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/8",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/32"
       ],
       "pull_requests": [],
       "commits": [
         "0a71d85"
       ],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "branch": "sprint3/implementation-and-security",
       "blocker": "Privacy UI and payload/approval tests pass; actual provider tier/data retention policy requires human confirmation."
     },
@@ -905,7 +938,7 @@
       "description": "Complete import-to-course and Quick Add association for Issue #19",
       "acceptance_criteria": [
         "Extract course candidates from synthetic Canvas events and let the user confirm ambiguous names/codes.",
-        "Reimport is idempotent; created tasks link only to the authenticated owner\u2019s courses; manually created tasks can choose those courses.",
+        "Reimport is idempotent; created tasks link only to the authenticated owner’s courses; manually created tasks can choose those courses.",
         "Test malformed course levels with finite scoring and avoid silently changing existing data; coordinate data edits after C finishes S3-09."
       ],
       "priority": "P2",
@@ -937,7 +970,9 @@
         "docs/sprint3/evidence/external-review/final-results.json"
       ],
       "github_issues": [
-        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19"
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/19",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/31",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/35"
       ],
       "pull_requests": [],
       "commits": [
@@ -945,7 +980,7 @@
         "97c4968",
         "96ed820"
       ],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "branch": "sprint3/final-delivery",
       "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending."
     },
@@ -991,9 +1026,14 @@
         "docs/sprint3/evidence/external-review/final-results.json",
         "docs/sprint3/final/manual-smoke-report.md",
         "docs/sprint3/final/integration-handoff.md",
-        "docs/sprint3/evidence/manual-handoff/github-snapshot.json"
+        "docs/sprint3/evidence/manual-handoff/github-snapshot.json",
+        "docs/sprint3/final/closeout.md",
+        "https://github.com/users/robertsjulian/projects/1",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
       ],
-      "github_issues": [],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/33"
+      ],
       "pull_requests": [
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
       ],
@@ -1005,7 +1045,7 @@
       ],
       "last_updated_on": "2026-12-08",
       "branch": "sprint3/final-delivery",
-      "blocker": "Julian reports successful local emulator boot, authenticated access and visual smoke only. Individual functional, isolation/edge/restart checks and human code/security review remain unverified. Make/production assurance and team/contribution/board/recording/submission gates remain pending; see current handoff."
+      "blocker": "User-reported visual smoke only; individual functional, isolation/edge/restart, human code/security review, Make/production assurance, contribution/reflection/recording and submission gates remain. Merge and Issue synchronization verified; private board CLI verification reported; grader access pending."
     },
     {
       "id": "S3-15",
@@ -1037,11 +1077,12 @@
         "docs/sprint3/evidence/stage4/local-commits.txt"
       ],
       "github_issues": [
-        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/26"
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/26",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/34"
       ],
       "pull_requests": [],
       "commits": [],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "blocker": "Worksheet and actual author metadata audited, but five meaningful individual Sprint 3 contributions/confirmed identities and review links remain unestablished. No teammate credit inferred."
     },
     {
@@ -1127,7 +1168,10 @@
         "docs/sprint3/external-review-report.md",
         "docs/sprint3/evidence/external-review/final-results.json"
       ],
-      "github_issues": [],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/30",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/32"
+      ],
       "pull_requests": [],
       "commits": [
         "91c79fb",
@@ -1135,7 +1179,7 @@
         "02e26aa",
         "96ed820"
       ],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "branch": "sprint3/final-delivery",
       "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending."
     },
@@ -1170,12 +1214,14 @@
         "docs/sprint3/final/scripts/recording-b-team-process.md",
         "docs/sprint3/evidence/stage4/closing-checks.txt"
       ],
-      "github_issues": [],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/36"
+      ],
       "pull_requests": [],
       "commits": [
         "02e26aa"
       ],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "blocker": "AI-assisted engineering reflection and next-step prompts drafted; genuine five-person retrospective and confirmed experiences/owners still missing."
     },
     {
@@ -1230,10 +1276,10 @@
         "91c79fb",
         "97c4968"
       ],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "branch": "sprint3/implementation-and-security",
       "user_authorization": "Stage 2 user request explicitly prioritizes Issues #2 and #3. Local implementation follows core security, parser, authorization and course packages; no team capacity or extra estimate inferred.",
-      "blocker": "Stage 3 local corrections/review/verification and reports exist. Human review, actual browser/production acceptance, incomplete original criteria and team/submission evidence remain pending. No remote write or deployment authorized.",
+      "blocker": "Merged through PR #29; original acceptance gaps, browser/production and human review remain pending.",
       "user_story_followups": [
         {
           "issue": 2,
@@ -1297,9 +1343,15 @@
         "docs/sprint3/evidence/external-review/final-results.json",
         "docs/sprint3/final/manual-smoke-report.md",
         "docs/sprint3/final/integration-handoff.md",
-        "docs/sprint3/evidence/manual-handoff/github-snapshot.json"
+        "docs/sprint3/evidence/manual-handoff/github-snapshot.json",
+        "docs/sprint3/final/closeout.md",
+        "https://github.com/users/robertsjulian/projects/1",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
       ],
-      "github_issues": [],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/34",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/36"
+      ],
       "pull_requests": [
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
       ],
@@ -1310,7 +1362,7 @@
         "96ed820"
       ],
       "last_updated_on": "2026-12-08",
-      "blocker": "Julian reports successful local emulator boot, authenticated access and visual smoke only. Individual functional, isolation/edge/restart checks and human code/security review remain unverified. Make/production assurance and team/contribution/board/recording/submission gates remain pending; see current handoff.",
+      "blocker": "User-reported visual smoke only; individual functional, isolation/edge/restart, human code/security review, Make/production assurance, contribution/reflection/recording and submission gates remain. Merge and Issue synchronization verified; private board CLI verification reported; grader access pending.",
       "branch": "sprint3/final-delivery"
     },
     {
@@ -1351,9 +1403,16 @@
         "docs/sprint3/evidence/stage4/closing-checks.txt",
         "docs/sprint3/final/manual-smoke-report.md",
         "docs/sprint3/final/integration-handoff.md",
-        "docs/sprint3/evidence/manual-handoff/github-snapshot.json"
+        "docs/sprint3/evidence/manual-handoff/github-snapshot.json",
+        "docs/sprint3/final/closeout.md",
+        "https://github.com/users/robertsjulian/projects/1",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
       ],
-      "github_issues": [],
+      "github_issues": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/30",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/32",
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/issues/33"
+      ],
       "pull_requests": [
         "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
       ],
@@ -1361,13 +1420,13 @@
         "02e26aa"
       ],
       "last_updated_on": "2026-12-08",
-      "blocker": "Julian reports successful local emulator boot, authenticated access and visual smoke only. Individual functional, isolation/edge/restart checks and human code/security review remain unverified. Make/production assurance and team/contribution/board/recording/submission gates remain pending; see current handoff."
+      "blocker": "User-reported visual smoke only; individual functional, isolation/edge/restart, human code/security review, Make/production assurance, contribution/reflection/recording and submission gates remain. Merge and Issue synchronization verified; private board CLI verification reported; grader access pending."
     }
   ],
   "blockers": [
     {
       "id": "B01",
-      "description": "Stage 4 read-only snapshot confirms repository Project capability only. Project tools unavailable, gh absent; actual board URL/items/fields/status mapping and authorization required.",
+      "description": "Issue synchronization verified; Project board created under robertsjulian per user-reported CLI verification. Private grader access and cross-owner formal repository linking limitation remain; historical board maintenance not established.",
       "task_ids": [
         "S3-04",
         "S3-20"
@@ -1410,7 +1469,7 @@
     {
       "date": "2026-12-04",
       "author": "Codex",
-      "change": "User explicitly authorized Stage 2 and local commits only. Sequential AI implementation claims S3-05\u201314,17,19; no human assignments inferred. S3-04 team dates/board remains pending and does not block authorized local work."
+      "change": "User explicitly authorized Stage 2 and local commits only. Sequential AI implementation claims S3-05–14,17,19; no human assignments inferred. S3-04 team dates/board remains pending and does not block authorized local work."
     },
     {
       "date": "2026-12-04",
@@ -1445,7 +1504,7 @@
     {
       "date": "2026-12-05",
       "author": "Codex",
-      "change": "Stage 3 reproduced and corrected V01\u2013V10: missing task allocations, orphaned-course race, completion lost update, exclusion/identity work amplification, unsupported overrides, action/date guards, stale exam approval, topic omission and capacity mismatch. Before-fix runs retained. No authorization bypass demonstrated, no human review or manual/production acceptance inferred."
+      "change": "Stage 3 reproduced and corrected V01–V10: missing task allocations, orphaned-course race, completion lost update, exclusion/identity work amplification, unsupported overrides, action/date guards, stale exam approval, topic omission and capacity mismatch. Before-fix runs retained. No authorization bypass demonstrated, no human review or manual/production acceptance inferred."
     },
     {
       "date": "2026-12-05",
@@ -1481,6 +1540,11 @@
       "date": "2026-12-08",
       "author": "Codex",
       "change": "Claim documentation-only S3-14/20/21 handoff at b669309 on sprint3/final-delivery, PR #29; reread historical Issue #27 and current #2/#3/#4/#19/#25. Julian explicitly confirms boot/authenticated access/visual inspection with no obvious errors, not individual functional checks. Actual run timestamp/terminal transcript unavailable. Preserve historical evidence/statuses/points/burndown; no verified completion. User authorizes documentation push and draft PR update only."
+    },
+    {
+      "date": "2026-12-08",
+      "author": "ChatGPT (AI documentation assistance)",
+      "change": "PR #29 merged at 16bdc825 with explicit Julian authorization. Seven Issue updates and seven new follow-ups verified; private Project board creation and 14-item state reported by Codex CLI via Julian. Reconciled current submission documentation; no new verified task credit, rubric points, burndown, recordings, deployment or submission."
     }
   ],
   "stage2_report": "docs/sprint3/stage2-report.md",
@@ -1535,8 +1599,8 @@
       "V10"
     ],
     "recordings": {
-      "product_required_minutes": "5\u201310",
-      "team_process_required_minutes": "7\u201310",
+      "product_required_minutes": "5–10",
+      "team_process_required_minutes": "7–10",
       "prepared_plans": "8:30 and 8:45; five unassigned slots each",
       "recorded": false
     },
@@ -1650,5 +1714,76 @@
     "integration": "docs/sprint3/final/integration-handoff.md",
     "authority": "documentation commit/push to sprint3/final-delivery and PR #29 body update only; preserve draft; no merge/deploy/issues/board/submission",
     "verified_task_credit_added": 0
+  },
+  "closeout": {
+    "recorded_on": "2026-12-08",
+    "merge_sha": "16bdc8259eeb23b81103a28d8980ae7ceb9708a4",
+    "pull_request": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29",
+    "issues_updated": [
+      2,
+      3,
+      4,
+      9,
+      18,
+      19,
+      25
+    ],
+    "issues_created": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "issue_verification": "GitHub connector re-read; all 14 open",
+    "project": {
+      "url": "https://github.com/users/robertsjulian/projects/1",
+      "created_at": "2026-12-08T20:46:10-05:00",
+      "source": "User-reported Codex CLI verification; connector cannot inspect private board",
+      "visibility": "private",
+      "formal_repository_link": false,
+      "items": 14,
+      "status_mapping": {
+        "Awaiting acceptance": {
+          "P1": [
+            19
+          ],
+          "P2": [
+            2,
+            3,
+            4
+          ]
+        },
+        "Blocked": {
+          "P1": [
+            30,
+            32,
+            33
+          ]
+        },
+        "Outstanding": {
+          "P1": [
+            34,
+            36
+          ],
+          "P2": [
+            31,
+            35
+          ],
+          "P3": [
+            9,
+            18,
+            25
+          ]
+        }
+      }
+    },
+    "evidence": "docs/sprint3/final/closeout.md",
+    "submission_index": "docs/sprint3/final/SUBMISSION.md",
+    "verified_task_credit_added": 0,
+    "submission": "pending",
+    "deployment": "not performed"
   }
 }
