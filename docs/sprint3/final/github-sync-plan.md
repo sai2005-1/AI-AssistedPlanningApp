@@ -1,6 +1,9 @@
 # Proposed GitHub synchronization — authorization required
 
-**No remote modifications executed.** The [read-only snapshot](../evidence/stage4/github-snapshot.json)
+**Historical proposal baseline; no Issue/Project modifications executed.**
+Current branch publication and PR #29 are documented in the
+[December 8 integration handoff](integration-handoff.md). Existing issue/body
+hashes below are historical and must be refreshed before any authorized write. The [read-only snapshot](../evidence/stage4/github-snapshot.json)
 was observed at 2026-12-06 01:45 UTC (December 5 local). Repository:
 [sai2005-1/AI-AssistedPlanningApp](https://github.com/sai2005-1/AI-AssistedPlanningApp).
 There are nine open issues in the retrieved repository issue list. `has_projects`

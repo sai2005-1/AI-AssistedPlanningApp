@@ -1,8 +1,8 @@
 {
   "tracker_version": "1.0.0",
   "created_on": "2026-12-04",
-  "last_updated_on": "2026-12-05",
-  "state": "external_review_corrections_verified_locally_human_acceptance_pending",
+  "last_updated_on": "2026-12-08",
+  "state": "local_visual_smoke_user_reported_individual_acceptance_pending",
   "assignment": {
     "name": "ITSC 3155 Signal Sprint 3",
     "total_points": 100,
@@ -988,19 +988,24 @@
         "docs/sprint3/final/verification.md",
         "docs/sprint3/evidence/stage4/closing-checks.txt",
         "docs/sprint3/external-review-report.md",
-        "docs/sprint3/evidence/external-review/final-results.json"
+        "docs/sprint3/evidence/external-review/final-results.json",
+        "docs/sprint3/final/manual-smoke-report.md",
+        "docs/sprint3/final/integration-handoff.md",
+        "docs/sprint3/evidence/manual-handoff/github-snapshot.json"
       ],
       "github_issues": [],
-      "pull_requests": [],
+      "pull_requests": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
+      ],
       "commits": [
         "91c79fb",
         "97c4968",
         "02e26aa",
         "96ed820"
       ],
-      "last_updated_on": "2026-12-05",
+      "last_updated_on": "2026-12-08",
       "branch": "sprint3/final-delivery",
-      "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending."
+      "blocker": "Julian reports successful local emulator boot, authenticated access and visual smoke only. Individual functional, isolation/edge/restart checks and human code/security review remain unverified. Make/production assurance and team/contribution/board/recording/submission gates remain pending; see current handoff."
     },
     {
       "id": "S3-15",
@@ -1289,18 +1294,23 @@
         "docs/sprint3/final/julian-checklist.md",
         "docs/sprint3/evidence/stage4/closing-checks.txt",
         "docs/sprint3/external-review-report.md",
-        "docs/sprint3/evidence/external-review/final-results.json"
+        "docs/sprint3/evidence/external-review/final-results.json",
+        "docs/sprint3/final/manual-smoke-report.md",
+        "docs/sprint3/final/integration-handoff.md",
+        "docs/sprint3/evidence/manual-handoff/github-snapshot.json"
       ],
       "github_issues": [],
-      "pull_requests": [],
+      "pull_requests": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
+      ],
       "commits": [
         "91c79fb",
         "97c4968",
         "02e26aa",
         "96ed820"
       ],
-      "last_updated_on": "2026-12-05",
-      "blocker": "Three targeted external-review defects reproduced/corrected with passing local regression/full emulator evidence. Human review, affected real browser/production acceptance and existing team/policy/original-criteria gates remain pending.",
+      "last_updated_on": "2026-12-08",
+      "blocker": "Julian reports successful local emulator boot, authenticated access and visual smoke only. Individual functional, isolation/edge/restart checks and human code/security review remain unverified. Make/production assurance and team/contribution/board/recording/submission gates remain pending; see current handoff.",
       "branch": "sprint3/final-delivery"
     },
     {
@@ -1338,15 +1348,20 @@
         "docs/sprint3/evidence/stage3/18-preview-observations.txt",
         "docs/sprint3/final/manual-acceptance-checklist.md",
         "docs/sprint3/evidence/stage4/final-results.json",
-        "docs/sprint3/evidence/stage4/closing-checks.txt"
+        "docs/sprint3/evidence/stage4/closing-checks.txt",
+        "docs/sprint3/final/manual-smoke-report.md",
+        "docs/sprint3/final/integration-handoff.md",
+        "docs/sprint3/evidence/manual-handoff/github-snapshot.json"
       ],
       "github_issues": [],
-      "pull_requests": [],
+      "pull_requests": [
+        "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29"
+      ],
       "commits": [
         "02e26aa"
       ],
-      "last_updated_on": "2026-12-05",
-      "blocker": "Final build retry still stops before compilation on unavailable Figma environment ID. Existing browser/CLI/preview blockers remain; production route verification and actual signed-in/restart acceptance unperformed. No deployment authorized."
+      "last_updated_on": "2026-12-08",
+      "blocker": "Julian reports successful local emulator boot, authenticated access and visual smoke only. Individual functional, isolation/edge/restart checks and human code/security review remain unverified. Make/production assurance and team/contribution/board/recording/submission gates remain pending; see current handoff."
     }
   ],
   "blockers": [
@@ -1375,7 +1390,7 @@
     },
     {
       "id": "B04",
-      "description": "figma CLI unavailable in shell; production route and authenticated browser delivery unverified in this audit.",
+      "description": "Local boot/authenticated visual smoke now user-reported successful; individual browser criteria/restart and Make/production verification remain unverified. See final/manual-smoke-report.md.",
       "task_ids": [
         "S3-21"
       ]
@@ -1461,6 +1476,11 @@
       "date": "2026-12-05",
       "author": "Codex",
       "change": "96ed820 corrects all three reproduced external-review defects: transactionally removes obsolete allocations, requires explicitly flexible app-generated blocks for moves/Undo, and rejects unsupported RDATE before persistence. New before logs: 8 unit/UI plus 3 emulator failures; final 376 ordinary/0 expected failures/23 emulator passes. All quality gates pass; Make build remains blocked. No manual/human acceptance or verified-hour burn invented. Branch-only push authorized after secret scan."
+    },
+    {
+      "date": "2026-12-08",
+      "author": "Codex",
+      "change": "Claim documentation-only S3-14/20/21 handoff at b669309 on sprint3/final-delivery, PR #29; reread historical Issue #27 and current #2/#3/#4/#19/#25. Julian explicitly confirms boot/authenticated access/visual inspection with no obvious errors, not individual functional checks. Actual run timestamp/terminal transcript unavailable. Preserve historical evidence/statuses/points/burndown; no verified completion. User authorizes documentation push and draft PR update only."
     }
   ],
   "stage2_report": "docs/sprint3/stage2-report.md",
@@ -1607,5 +1627,28 @@
     "manual_acceptance": "not performed",
     "build": "blocked on Make context",
     "push": "authorized for sprint3/final-delivery only after secret scan"
+  },
+  "manual_integration_handoff": {
+    "recorded_on": "2026-12-08",
+    "actor": "Codex (AI documentation assistance)",
+    "tasks": [
+      "S3-14",
+      "S3-20",
+      "S3-21"
+    ],
+    "baseline_commit": "b669309f26fc487adfa9ebeb11a7078a17133fd1",
+    "branch": "sprint3/final-delivery",
+    "pull_request": "https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29",
+    "tester": "Julian (user-reported)",
+    "run_timestamp": null,
+    "runtime": "pnpm dev:emulator; authenticated local browser; actual service transcript unavailable",
+    "result": "successful local boot and visual smoke; no obvious errors reported",
+    "individual_functional_checks": "unverified",
+    "retained_database_restart": "unverified",
+    "production": "unverified; historical Make context block unresolved",
+    "report": "docs/sprint3/final/manual-smoke-report.md",
+    "integration": "docs/sprint3/final/integration-handoff.md",
+    "authority": "documentation commit/push to sprint3/final-delivery and PR #29 body update only; preserve draft; no merge/deploy/issues/board/submission",
+    "verified_task_credit_added": 0
   }
 }

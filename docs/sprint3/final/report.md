@@ -1,5 +1,21 @@
 # Signal — Sprint 3 final report
 
+## December 8 manual evidence and integration update
+
+Julian reports successful `pnpm dev:emulator` boot, authenticated browser access
+and visual inspection of all feature areas with no obvious errors observed.
+This is a **user-reported local visual smoke test**. Individual functional checks,
+account isolation, edge cases, retained-database restart and production remain
+unverified. The run timestamp and independent terminal HEAD were not supplied;
+the referenced terminal output is unavailable for inspection. Review baseline:
+`b669309f26fc487adfa9ebeb11a7078a17133fd1`.
+
+See [actual report](manual-smoke-report.md) and
+[integration handoff / merge and submission gates](integration-handoff.md).
+No individual acceptance row or task is promoted to verified. Earlier checkpoint
+statements below retain their historical context; current local boot access
+supersedes earlier claims that no local browser could be reached.
+
 Prepared December 5, 2026. Local delivery branch: `sprint3/final-delivery`.
 This report consolidates Stages 1–4 against baseline `9dba86d`. Stage 3 closed at `0029a09`; Stage 4 ended at `c6d7655`.
 A user-authorized external-review follow-up corrected three reproduced integrity

@@ -1,5 +1,21 @@
 # Final verification record — current correction rerun
 
+## December 8 manual evidence and integration update
+
+Julian reports successful `pnpm dev:emulator` boot, authenticated browser access
+and visual inspection of all feature areas with no obvious errors observed.
+This is a **user-reported local visual smoke test**. Individual functional checks,
+account isolation, edge cases, retained-database restart and production remain
+unverified. The run timestamp and independent terminal HEAD were not supplied;
+the referenced terminal output is unavailable for inspection. Review baseline:
+`b669309f26fc487adfa9ebeb11a7078a17133fd1`.
+
+See [actual report](manual-smoke-report.md) and
+[integration handoff / merge and submission gates](integration-handoff.md).
+No individual acceptance row or task is promoted to verified. Earlier checkpoint
+statements below retain their historical context; current local boot access
+supersedes earlier claims that no local browser could be reached.
+
 Current source **`96ed820`** follows the reproduced findings at published `c6d7655`.
 [Current full results](../evidence/external-review/final-results.json),
 [normal/quality log](../evidence/external-review/05-final-checks.txt) and
@@ -45,7 +61,7 @@ The build reports `Environment ID could not be resolved`. The platform-owned
 Make connection/lifecycle is unavailable here; no dummy environment values,
 backend initialization, auth relaxation or config rewrite was used. The Stage 3
 [preview observations](../evidence/stage3/18-preview-observations.txt) also record
-unavailable browser/CLI and refused preview connection. Production route-table,
+unavailable browser/CLI and refused preview connection. Julian’s later local emulator visual smoke is recorded above. Production route-table,
 public-route and applicable image checks have not been completed. S3-21 remains
 blocked. Do not describe the build as successful or as a proven application defect.
 
@@ -56,10 +72,10 @@ blocked. Do not describe the build as successful or as a proven application defe
 - **Emulator:** actual synthetic persistence/auth/rules, independent quota clients,
   concurrent imports and controlled race regressions. Emulator output includes
   metadata lookup warnings; successful tests do not certify cloud credentials.
-- **Manual acceptance:** zero current independently recorded demonstrations.
+- **Manual acceptance:** Julian’s reported local boot/authenticated visual smoke is documented above; zero criterion-level demonstrations.
   [Checklist](manual-acceptance-checklist.md) remains unchecked; original-criteria
   gaps remain in the [matrix](../acceptance-matrix.md).
-- **Production assurance:** build/Make, browser sessions, egress/TLS, deployed
+- **Production assurance:** build/Make, production browser sessions, egress/TLS, deployed
   IAM/rules/indexes, provider retention/billing and final route verification pending.
 
 No valid test/control was removed or weakened. Positive move fixtures now explicitly
@@ -69,3 +85,6 @@ remain unchanged. [Package validation](../evidence/stage4/package-validation.txt
 checks link targets, rubric totals, recorded chart values, script timing, tracker
 consistency and application-source preservation. These checks validate packaging,
 not actual video recording, professor approval or deployed operation.
+
+Documentation-only handoff checks are recorded in
+[validation evidence](../evidence/manual-handoff/validation.txt).

@@ -1,5 +1,21 @@
 # Sprint 3 user-story acceptance matrix — external-review follow-up
 
+## December 8 manual evidence and integration update
+
+Julian reports successful `pnpm dev:emulator` boot, authenticated browser access
+and visual inspection of all feature areas with no obvious errors observed.
+This is a **user-reported local visual smoke test**. Individual functional checks,
+account isolation, edge cases, retained-database restart and production remain
+unverified. The run timestamp and independent terminal HEAD were not supplied;
+the referenced terminal output is unavailable for inspection. Review baseline:
+`b669309f26fc487adfa9ebeb11a7078a17133fd1`.
+
+See [actual report](final/manual-smoke-report.md) and
+[integration handoff / merge and submission gates](final/integration-handoff.md).
+No individual acceptance row or task is promoted to verified. Earlier checkpoint
+statements below retain their historical context; current local boot access
+supersedes earlier claims that no local browser could be reached.
+
 Updated after the external review of `c6d7655`; correction source `96ed820`.
 [Current results](evidence/external-review/final-results.json) and
 [reproduction report](external-review-report.md) supersede affected claims.

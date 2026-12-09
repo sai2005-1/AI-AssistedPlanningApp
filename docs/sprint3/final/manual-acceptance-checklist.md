@@ -1,6 +1,24 @@
-# Remaining manual acceptance — no checks completed here
+# Manual acceptance — local visual smoke reported; individual checks pending
 
-All boxes are deliberately unchecked. Automated tests are separate evidence;
+## December 8 manual evidence and integration update
+
+Julian reports successful `pnpm dev:emulator` boot, authenticated browser access
+and visual inspection of all feature areas with no obvious errors observed.
+This is a **user-reported local visual smoke test**. Individual functional checks,
+account isolation, edge cases, retained-database restart and production remain
+unverified. The run timestamp and independent terminal HEAD were not supplied;
+the referenced terminal output is unavailable for inspection. Review baseline:
+`b669309f26fc487adfa9ebeb11a7078a17133fd1`.
+
+See [actual report](manual-smoke-report.md) and
+[integration handoff / merge and submission gates](integration-handoff.md).
+No individual acceptance row or task is promoted to verified. Earlier checkpoint
+statements below retain their historical context; current local boot access
+supersedes earlier claims that no local browser could be reached.
+
+- [x] Julian reports successful local boot, authenticated access and visual smoke inspection; see the limited report above.
+
+All individual acceptance boxes below remain unchecked. Automated tests are separate evidence;
 these checks require actual human observation. Use synthetic local accounts and
 record the SHA, runtime mode, date/time/zone, exact steps, expected and observed
 result, supporting capture, tester and reviewer for each attempted check. A failed

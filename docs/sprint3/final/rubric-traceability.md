@@ -1,5 +1,21 @@
 # Final rubric traceability matrix
 
+## December 8 manual evidence and integration update
+
+Julian reports successful `pnpm dev:emulator` boot, authenticated browser access
+and visual inspection of all feature areas with no obvious errors observed.
+This is a **user-reported local visual smoke test**. Individual functional checks,
+account isolation, edge cases, retained-database restart and production remain
+unverified. The run timestamp and independent terminal HEAD were not supplied;
+the referenced terminal output is unavailable for inspection. Review baseline:
+`b669309f26fc487adfa9ebeb11a7078a17133fd1`.
+
+See [actual report](manual-smoke-report.md) and
+[integration handoff / merge and submission gates](integration-handoff.md).
+No individual acceptance row or task is promoted to verified. Earlier checkpoint
+statements below retain their historical context; current local boot access
+supersedes earlier claims that no local browser could be reached.
+
 Rubric supplied by the user: four deliverables totaling **100 possible points**.
 This is evidence coverage, **not predicted or awarded grades**. Every tracker
 `points_awarded` value remains null; no task is promoted to verified by packaging.
@@ -18,7 +34,7 @@ The full course instructions/AI policy must still be checked by the team.
 
 | ID | Criterion | Possible points | Supporting evidence | Outstanding requirements |
 | --- | --- | ---: | --- | --- |
-| R05 | User stories and functionality | 20 | [62-row acceptance matrix](../acceptance-matrix.md), [report](report.md#implementation-progress) | 37 automated / 7 unverified / 10 partial / 8 blocked; no current manual demonstrations. Original gaps and design acceptance remain. |
+| R05 | User stories and functionality | 20 | [62-row acceptance matrix](../acceptance-matrix.md), [report](report.md#implementation-progress) | 37 automated / 7 unverified / 10 partial / 8 blocked; local visual smoke reported only. Original gaps and design acceptance remain. |
 | R06 | Code quality, integration and testing | 15 | [Final rerun](verification.md), [critical review](../stage3-review.md), [source correction](../evidence/stage4/local-commits.txt) | Human review, full browser workflow/restart and Make production-delivery checks. |
 | R07 | Individual GitHub commit contributions | 5 | [Actual local log and five-person worksheet](contribution-evidence.md) | Not established: five real, meaningful Sprint 3 contributions with confirmed identities and approved remote evidence. |
 

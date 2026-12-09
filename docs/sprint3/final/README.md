@@ -1,5 +1,21 @@
 # Signal Sprint 3 — final submission package
 
+## December 8 manual evidence and integration update
+
+Julian reports successful `pnpm dev:emulator` boot, authenticated browser access
+and visual inspection of all feature areas with no obvious errors observed.
+This is a **user-reported local visual smoke test**. Individual functional checks,
+account isolation, edge cases, retained-database restart and production remain
+unverified. The run timestamp and independent terminal HEAD were not supplied;
+the referenced terminal output is unavailable for inspection. Review baseline:
+`b669309f26fc487adfa9ebeb11a7078a17133fd1`.
+
+See [actual report](manual-smoke-report.md) and
+[integration handoff / merge and submission gates](integration-handoff.md).
+No individual acceptance row or task is promoted to verified. Earlier checkpoint
+statements below retain their historical context; current local boot access
+supersedes earlier claims that no local browser could be reached.
+
 **Local documentation package complete; submission readiness is conditional.**
 Prepared December 5, 2026 on `sprint3/final-delivery`, branched from Stage 3
 `0029a09`. Current application source is `96ed820` after the three confirmed external-review
@@ -18,7 +34,7 @@ so evidence links continue to work. Full course format/AI rules require confirma
 | Security analysis | [Current McCumber analysis](security-analysis.md) | Six concerns, consequences/severity, 27 Cube intersections, prioritized mitigations and residual risks; [history](../security-analysis.md) preserved |
 | Rubric traceability | [All 13 criteria](rubric-traceability.md) | Exact 20/40/20/20 possible-point grouping; no awarded grades |
 | Verification | [Results and assurance boundaries](verification.md) | 376 ordinary / 0 expected failures / 23 emulator passes; build blocked by Make context |
-| Acceptance | [62-row matrix](../acceptance-matrix.md) | 37 automated, 7 implemented/unverified, 10 partial, 8 blocked; zero current manual demonstrations |
+| Acceptance | [62-row matrix](../acceptance-matrix.md) | 37 automated, 7 implemented/unverified, 10 partial, 8 blocked; local visual smoke reported; individual checks pending |
 | Sprint backlog and tracker | [Backlog](../backlog.md), [progress.json](../progress.json) | Human acceptance/ownership gates remain explicit |
 | Actual burndown | [Chart](burndown.svg), [source CSV](../burndown.csv) | Two observed dates; core estimate 68h, zero human-verified completion; added scope unestimated |
 | GitHub synchronization | [Proposed exact operations](github-sync-plan.md), [structured plan](github-sync-plan.json) | Fourteen issue-body drafts; read-only snapshot; remote writes require authorization |
