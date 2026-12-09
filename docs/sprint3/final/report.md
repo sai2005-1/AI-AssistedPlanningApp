@@ -1,34 +1,8 @@
 # Signal — Sprint 3 final report
 
-## December 8 closeout — current status
+**ITSC 3155 · Fall 2026 · December 8, 2026**
 
-[PR #29](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29) was merged into `main` with history preserved at [`16bdc825`](https://github.com/sai2005-1/AI-AssistedPlanningApp/commit/16bdc8259eeb23b81103a28d8980ae7ceb9708a4). GitHub Issues #2, #3, #4, #9, #18, #19 and #25 were updated and #30–36 created; all 14 were re-read as open with the current evidence. [Signal — Sprint 3](https://github.com/users/robertsjulian/projects/1) was created on December 8, 2026, at 8:46:10 PM EST, according to the user's Codex CLI verification. It contains 14 unique open items with recorded priorities/statuses. The board is private; formal repository linking was rejected because the owners differ. Its overview links the repository and its items reference repository issues. The board is a late-sprint snapshot, not evidence of historical board maintenance. The private board was not independently accessible to this connector.
-
-Recorded verification remains 376 ordinary passes, zero expected failures and 23 separate emulator passes at source `96ed820`; Julian reported successful local boot, authenticated access and visual inspection, not individual functional acceptance. Retained-database restart, production/Make assurance, original acceptance gaps, human review, five-person contribution evidence, team reflections and recording links remain unresolved or unconfirmed. No additional verified hours, rubric points, deployment or coursework submission are claimed.
-
-See [submission page](SUBMISSION.md) and [closeout evidence](closeout.md). Earlier checkpoint statements below describe the state at the time, not current authorization or remote status.
-
-## December 8 manual evidence and integration update
-
-Julian reports successful `pnpm dev:emulator` boot, authenticated browser access
-and visual inspection of all feature areas with no obvious errors observed.
-This is a **user-reported local visual smoke test**. Individual functional checks,
-account isolation, edge cases, retained-database restart and production remain
-unverified. The run timestamp and independent terminal HEAD were not supplied;
-the referenced terminal output is unavailable for inspection. Review baseline:
-`b669309f26fc487adfa9ebeb11a7078a17133fd1`.
-
-See [actual report](manual-smoke-report.md) and
-[integration handoff / merge and submission gates](integration-handoff.md).
-No individual acceptance row or task is promoted to verified. Earlier checkpoint
-statements below retain their historical context; current local boot access
-supersedes earlier claims that no local browser could be reached.
-
-Prepared December 5, 2026. Local delivery branch: `sprint3/final-delivery`.
-This report consolidates Stages 1–4 against baseline `9dba86d`. Stage 3 closed at `0029a09`; Stage 4 ended at `c6d7655`.
-A user-authorized external-review follow-up corrected three reproduced integrity
-defects at `96ed820`; [full findings](../external-review-report.md) retain before/after evidence. **The local package is assembled; submission,
-manual acceptance and production assurance remain pending.**
+Sprint 3 was integrated into `main` through [PR #29](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29) on December 8. The final recorded test run passed 376 ordinary tests and 23 separate Firebase emulator tests, with no expected failures. Julian successfully accessed the authenticated local application and visually inspected its features. Detailed functional browser acceptance and production verification remain open.
 
 ## Project and sprint objectives
 
@@ -41,10 +15,7 @@ account isolation and the four main workflow stories.
 
 Stage 1 established an audit and planning baseline. Stage 2 implemented calendar,
 authorization and workflow improvements. Stage 3 critically tested the changes,
-reproduced defects and corrected them. Stage 4 consolidates evidence, compares it
-with the rubric, and prepares proposed GitHub updates and recording scripts.
-These are local engineering checkpoints, not a claim of four team-approved
-iterations or historical GitHub board activity.
+reproduced defects and corrected them. Stage 4 consolidated the evidence, prepared recording scripts and organized outstanding work. A subsequent review corrected three further defects at `96ed820` before integration. These stages describe engineering checkpoints, not separate team-approved sprint iterations.
 
 ## Implementation progress
 
@@ -61,7 +32,7 @@ row deletion and incomplete-date warnings. Current import functionality does
 not fulfill those requirements merely because the old issues are closed. The
 [62-row acceptance matrix](../acceptance-matrix.md) records 37 automated,
 7 implemented but unverified, 10 partial and 8 outstanding/blocked criteria.
-**No criterion has been certified by a current manual demonstration.**
+The local visual smoke test did not establish individual functional acceptance.
 
 ## Security and McCumber's Cube
 
@@ -94,7 +65,7 @@ privacy certification.
 
 ## Technical challenges and engineering decisions
 
-Independent review found integration defects that broad passing counts had missed.
+An additional AI-assisted review found integration defects that broad passing counts had missed.
 A focus block could overlap time already allocated to a task; a course could be
 deleted between validation and task creation; general replanning could overwrite
 a concurrent completion. Shared schedule inputs and transaction-bound checks
@@ -149,45 +120,20 @@ browser checks remain blocked; no dummy secrets or replacement backend were used
 
 ## Sprint management and contributions
 
-The authoritative [tracker](../progress.json) contains 21 work items and 13 rubric
-criteria. No task is marked fully verified without required human review, and all
-awarded-point fields remain null. The [burndown](burndown.svg) plots only the two
+The [tracker](../progress.json) contains 21 work items with linked evidence and acceptance criteria. The [burndown](burndown.svg) plots only the two
 recorded observations: 68 estimated core hours remaining on December 4 and 5,
 with zero human-verified completion credit. These are provisional scope estimates,
 not actual hours spent. Additional exam/rescheduling scope remains unestimated;
-sprint dates and capacity are not team-confirmed. The flat chart honestly exposes
-the verification gate instead of manufacturing an ideal trend.
+sprint dates and capacity are not team-confirmed. The flat chart reflects the remaining verification work.
 
-The [historical synchronization plan](github-sync-plan.md) recorded nine open issues before closeout. [PR #29](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29) was merged into `main` with history preserved at [`16bdc825`](https://github.com/sai2005-1/AI-AssistedPlanningApp/commit/16bdc8259eeb23b81103a28d8980ae7ceb9708a4). GitHub Issues #2, #3, #4, #9, #18, #19 and #25 were updated and #30–36 created; all 14 were re-read as open with the current evidence. [Signal — Sprint 3](https://github.com/users/robertsjulian/projects/1) was created on December 8, 2026, at 8:46:10 PM EST, according to the user's Codex CLI verification. It contains 14 unique open items with recorded priorities/statuses. The board is private; formal repository linking was rejected because the owners differ. Its overview links the repository and its items reference repository issues. The board is a late-sprint snapshot, not evidence of historical board maintenance. The private board was not independently accessible to this connector.
+Seven existing Issues were updated and seven follow-up Issues were created. The [Project board](https://github.com/users/robertsjulian/projects/1) was created on December 8 and contains 14 open, prioritized items. Its overview references the repository, although GitHub did not permit formal linking across owners. The board is private and records the outstanding work at closeout, not historical sprint activity. The [closeout record](closeout.md) lists the status and priority of each item. Existing assignments and Sprint 2 history were retained.
 
-Closed Sprint 2 issues and historical evidence remain preserved. Existing assignments were retained; no item was marked Done without acceptance. See [closeout evidence](closeout.md) for the status/priority mapping.
-
-The supplied roster is Julian, Sai, Tyler, Chris and Cos. Proposed speaking roles
-are distinct from contribution evidence. All nine pre-Stage-4 local Sprint 3
-commits carry author metadata `robertsjulian`; that is not evidence of five
-contributors or a confirmed mapping of GitHub accounts to students. Each member
-must supply real meaningful work and traceable commits/reviews under course rules.
-The [contribution worksheet](contribution-evidence.md) leaves missing fields open.
+The team consists of Julian, Sai, Tyler, Chris and Cos. The inspected pre-Stage-4 commit log lists `robertsjulian` as author of all nine commits. Individual Sprint 3 contributions from all five members have not been established; the [contribution record](contribution-evidence.md) distinguishes commit evidence from presentation roles.
 
 ## Reflection, next steps and AI attribution
 
-The engineering lesson from the evidence is that meaningful integration tests
-must model races and boundaries, not merely count passing functions. Explicit
-acceptance gaps prevented closed issues and source presence from being mistaken
-for delivered user experiences. Bounded feature scope and existing transactions
-kept corrections reviewable, while unavailable platform access limited end-to-end
-assurance. These are AI-assisted engineering observations, **not invented team
-retrospective statements**. Each student must add their own actual reflection.
+The most important engineering lesson was that integration testing must exercise concurrency, authorization and data boundaries rather than rely on passing unit tests alone. Additional review exposed scheduling and relationship-integrity problems that the earlier test suite had missed. Using the existing Firebase transactions and limiting the scope of corrections made those changes easier to validate.
 
-Next priorities are human review, restored approved runtime context, synthetic
-manual acceptance, original-criteria decisions, five-person contribution evidence
-and both recordings. The [personal checklist](julian-checklist.md) and
-[submission index](README.md) identify the remaining actions. Remote merge and Issue/Project synchronization are recorded above. Deployment and coursework submission remain separate actions. ChatGPT assisted the authorized merge, Issue synchronization and closeout documentation; Codex assisted the board creation and verification reported by Julian. Review and understand all AI-assisted work.
+The next priorities are individual browser acceptance, independent review of the security controls, and verification in the approved Make environment. Remaining design and compatibility gaps are documented in the acceptance matrix and Project board. These observations summarize the engineering work; individual team reflections remain unconfirmed.
 
-OpenAI Codex assisted the audit, implementation, test generation/execution,
-critical review, synthetic fixtures, evidence consolidation and script drafting
-in response to the staged user requests. This report and scripts are AI-assisted
-drafts requiring student verification and adaptation. The same assistant helped
-Stages 2 and 3; human independent review is still missing. No Copilot Agent Mode,
-Figma MCP use, manual demo, teammate authorship or instructor approval is inferred.
-The full course AI policy has not been provided and must be checked before use.
+Codex assisted the audit, implementation, test generation and execution, security review, fixtures, documentation and recording preparation. ChatGPT assisted subsequent source review, integration, Issue synchronization and documentation reconciliation. Codex also assisted Project board administration. The same AI-assisted workflow contributed to implementation and review; independent human code review has not been recorded.

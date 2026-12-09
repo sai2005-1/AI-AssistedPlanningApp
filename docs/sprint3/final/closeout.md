@@ -1,6 +1,6 @@
 # Sprint 3 — December 8 integration and tracking closeout
 
-[PR #29](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29) was merged into `main` with history preserved at [`16bdc825`](https://github.com/sai2005-1/AI-AssistedPlanningApp/commit/16bdc8259eeb23b81103a28d8980ae7ceb9708a4). GitHub Issues #2, #3, #4, #9, #18, #19 and #25 were updated and #30–36 created; all 14 were re-read as open with the current evidence. [Signal — Sprint 3](https://github.com/users/robertsjulian/projects/1) was created on December 8, 2026, at 8:46:10 PM EST, according to the user's Codex CLI verification. It contains 14 unique open items with recorded priorities/statuses. The board is private; formal repository linking was rejected because the owners differ. Its overview links the repository and its items reference repository issues. The board is a late-sprint snapshot, not evidence of historical board maintenance. The private board was not independently accessible to this connector.
+[PR #29](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29) was merged into `main` with history preserved at [`16bdc825`](https://github.com/sai2005-1/AI-AssistedPlanningApp/commit/16bdc8259eeb23b81103a28d8980ae7ceb9708a4). GitHub Issues #2, #3, #4, #9, #18, #19 and #25 were updated and #30–36 created; all 14 were re-read as open with the current evidence. [Signal — Sprint 3](https://github.com/users/robertsjulian/projects/1) was created on December 8, 2026, at 8:46:10 PM EST, according to Julian's Codex CLI verification. It contains 14 unique open items with recorded priorities/statuses. The board is private; formal repository linking was rejected because the owners differ. Its overview links the repository and its items reference repository issues. The board is a late-sprint snapshot, not evidence of historical board maintenance. Board details are based on the CLI verification supplied by Julian.
 
 ## Board snapshot (user-reported Codex CLI verification)
 
@@ -13,7 +13,7 @@
 | Outstanding | P2 | #31, #35 |
 | Outstanding | P3 | #9, #18, #25 |
 
-No item marked Done; no historical activity or new burndown observation invented. Existing assignments and Sprint 2 history preserved. Board access must be confirmed for grading or supplemented with an actual screenshot/export.
+All items remain open; the board records the closeout state. No new burndown observation was added. Existing assignments and Sprint 2 history preserved. Board access must be confirmed for grading or supplemented with an actual screenshot/export.
 
 ## Live Issue mapping (GitHub re-read)
 
@@ -40,6 +40,6 @@ NEW-S3-CALENDAR → #30; NEW-S3-PARSER → #31; NEW-S3-AI-POLICY → #32; NEW-S3
 
 ## Assurance boundary
 
-Recorded verification remains 376 ordinary passes, zero expected failures and 23 separate emulator passes at source `96ed820`; Julian reported successful local boot, authenticated access and visual inspection, not individual functional acceptance. Retained-database restart, production/Make assurance, original acceptance gaps, human review, five-person contribution evidence, team reflections and recording links remain unresolved or unconfirmed. No additional verified hours, rubric points, deployment or coursework submission are claimed.
+Recorded verification remains 376 ordinary passes, zero expected failures and 23 separate emulator passes at source `96ed820`; Julian reported successful local boot, authenticated access and visual inspection, not individual functional acceptance. Retained-database restart, production/Make assurance, original acceptance gaps, human review, five-person contribution evidence, team reflections and recording links remain unresolved or unconfirmed. No additional verified hours were recorded; production deployment was not performed.
 
-The merge was explicitly authorized by Julian and proceeded without recorded formal teammate approval. The Issue evidence was independently re-read using the GitHub connector; the board details were supplied by Julian from Codex's CLI verification, not independently inspected. ChatGPT assisted these administrative updates. No application code changes, deployment or personal submission in this closeout.
+Julian authorized the merge; formal teammate approval was not recorded. Issue states were checked directly on GitHub. Board details were supplied from Codex's CLI verification. ChatGPT assisted these administrative updates; application code was unchanged.

@@ -1,3 +1,24 @@
+# Sprint 3 backlog
+
+## Current status — December 8
+
+Sprint 3 is merged into main through [PR #29](https://github.com/sai2005-1/AI-AssistedPlanningApp/pull/29). Seven existing Issues were updated and seven follow-ups created. The [Project board](https://github.com/users/robertsjulian/projects/1) consolidates the 14 open items at closeout.
+
+| Priority | Status | Issues |
+| --- | --- | --- |
+| P1 | Awaiting acceptance | #19 |
+| P1 | Blocked | #30, #32, #33 |
+| P1 | Outstanding | #34, #36 |
+| P2 | Awaiting acceptance | #2, #3, #4 |
+| P2 | Outstanding | #31, #35 |
+| P3 | Outstanding | #9, #18, #25 |
+
+See [closeout evidence](final/closeout.md) for Issue links, assignments and board access limitations. Implementation and acceptance are tracked separately: passing tests and the visual smoke test do not close original user stories. The [tracker](progress.json) preserves all 21 tasks and their evidence; the [burndown](final/burndown.svg) preserves the two recorded observations.
+
+The following sections are historical planning and implementation checkpoints. Their earlier remote status, estimates and proposed actions describe the state at the time.
+
+---
+
 # Current targeted-review disposition
 
 All three external-review hypotheses at published `c6d7655` reproduced and were

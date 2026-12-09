@@ -1,20 +1,10 @@
-# Final verification record — current correction rerun
+# Final verification record
 
-## December 8 manual evidence and integration update
+## Local application inspection
 
-Julian reports successful `pnpm dev:emulator` boot, authenticated browser access
-and visual inspection of all feature areas with no obvious errors observed.
-This is a **user-reported local visual smoke test**. Individual functional checks,
-account isolation, edge cases, retained-database restart and production remain
-unverified. The run timestamp and independent terminal HEAD were not supplied;
-the referenced terminal output is unavailable for inspection. Review baseline:
-`b669309f26fc487adfa9ebeb11a7078a17133fd1`.
+On December 8, Julian reported successful local boot using `pnpm dev:emulator`, authenticated access and visual inspection of all feature areas, with no obvious errors. The exact run timestamp and terminal HEAD were not retained. Individual functional checks, account isolation, edge cases and retained-database restart remain unverified. See the [manual smoke report](manual-smoke-report.md).
 
-See [actual report](manual-smoke-report.md) and
-[integration handoff / merge and submission gates](integration-handoff.md).
-No individual acceptance row or task is promoted to verified. Earlier checkpoint
-statements below retain their historical context; current local boot access
-supersedes earlier claims that no local browser could be reached.
+## Automated and emulator verification
 
 Current source **`96ed820`** follows the reproduced findings at published `c6d7655`.
 [Current full results](../evidence/external-review/final-results.json),
@@ -54,16 +44,14 @@ reconciles stored logs and the original expected-failure count.
 | `pnpm test:isolation` | Exit 0 | Existing 22 dedicated test files; no embedded tests |
 | `pnpm exec tsc --noEmit --incremental false` | Exit 0 | Whole-project static type check |
 | `git diff --check` | Exit 0 | Tracked diff whitespace; package audit checks newly created documentation too |
-| `node scripts/validate-sprint3-progress.mjs` | Exit 0 | 21 tasks, 13 criteria, 100 possible points; structural consistency, not awarded grades |
+| `node scripts/validate-sprint3-progress.mjs` | Exit 0 | Tracker structure, dependencies and evidence consistency at the recorded test checkpoint |
 | `pnpm build` | Exit 1; blocked before compilation | Figma environment ID unavailable in ordinary shell |
 
-The build reports `Environment ID could not be resolved`. The platform-owned
-Make connection/lifecycle is unavailable here; no dummy environment values,
-backend initialization, auth relaxation or config rewrite was used. The Stage 3
+The build reports `Environment ID could not be resolved`. The Make environment was unavailable during testing; the existing configuration was preserved. The Stage 3
 [preview observations](../evidence/stage3/18-preview-observations.txt) also record
 unavailable browser/CLI and refused preview connection. Julian’s later local emulator visual smoke is recorded above. Production route-table,
 public-route and applicable image checks have not been completed. S3-21 remains
-blocked. Do not describe the build as successful or as a proven application defect.
+blocked. This is an environment-related build limitation; compilation was not reached.
 
 ## Assurance boundaries
 

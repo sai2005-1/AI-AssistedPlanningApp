@@ -21,7 +21,7 @@ High means potential cross-boundary disclosure or substantial service interrupti
 Medium means meaningful correctness, privacy or cost impact with prerequisites.
 These qualitative engineering judgments are neither CVSS scores nor demonstrated
 production exploitation. P1 is a release/review gate; P2 follows core safeguards.
-No residual risk has a fabricated human acceptance.
+Residual risks remain subject to human review.
 
 | ID / concern | Consequences and severity | Implemented mitigation and evidence | Residual risk / priority and next owner |
 | --- | --- | --- | --- |
@@ -62,5 +62,4 @@ Required human decisions: approved destination/HTTPS policy; operator egress and
 resource restrictions; least-privilege service credentials/rules/indexes; provider
 privacy/budget/retention/cleanup policy; supported ICS subset and legacy migration;
 and the original exam timing contract. Legacy unmarked study blocks stay fixed; no migration or import-flexibility UI is added. Owners remain unassigned until confirmed.
-[Proposed follow-up issues](github-sync-plan.md) keep these risks in the backlog.
-Do not close security tasks based only on this document or claim complete SSRF prevention.
+[Follow-up issues](closeout.md) track these remaining risks. The implemented controls reduce SSRF risk but have not been verified in production.
